@@ -20,15 +20,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.AddBox
-import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.LocalShipping
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Verified
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.AddBox
+import androidx.compose.material.icons.outlined.CameraAlt
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.LocalShipping
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -346,7 +346,7 @@ internal fun GateDeliveriesTab(
                                 contentPadding = PaddingValues(0.dp),
                                 modifier = Modifier.size(48.dp)
                             ) {
-                                Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Poprzedni dzień", tint = TextPrimary)
+                                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, contentDescription = "Poprzedni dzień", tint = TextPrimary)
                             }
                             Box(
                                 modifier = Modifier
@@ -371,7 +371,7 @@ internal fun GateDeliveriesTab(
                                 contentPadding = PaddingValues(0.dp),
                                 modifier = Modifier.size(48.dp)
                             ) {
-                                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Następny dzień", tint = TextPrimary)
+                                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = "Następny dzień", tint = TextPrimary)
                             }
                         }
                         if (distinctPrincipals.isNotEmpty()) {
@@ -453,7 +453,7 @@ internal fun GateDeliveriesTab(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(Icons.Filled.LocalShipping, contentDescription = null, tint = TextMuted, modifier = Modifier.size(30.dp))
+                        Icon(Icons.Outlined.LocalShipping, contentDescription = null, tint = TextMuted, modifier = Modifier.size(30.dp))
                         Text(
                             text = when (workSegment) {
                                 GateWorkSegment.PENDING -> "Brak oczekujących dostaw / awizacji"
@@ -858,7 +858,7 @@ private fun GateDeliverySegmentCard(
                         .testTag("gate_delete_delivery_card_${delivery.id}")
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.DeleteOutline,
+                        imageVector = Icons.Outlined.DeleteOutline,
                         contentDescription = "Usuń przesyłkę ${delivery.reference}",
                         tint = MicroStatusError,
                         modifier = Modifier.size(18.dp)
@@ -932,7 +932,7 @@ private fun GateDeliverySegmentCard(
                         GateQuickActionButton(
                             label = delivery.ramp?.let { "NA RAMPĘ ($it)" } ?: "NA RAMPĘ",
                             accent = ButtonPrimaryBg,
-                            icon = Icons.Filled.LocalShipping,
+                            icon = Icons.Outlined.LocalShipping,
                             filled = true,
                             enabled = !busy,
                             modifier = Modifier.weight(1f),
@@ -954,7 +954,7 @@ private fun GateDeliverySegmentCard(
                         GateQuickActionButton(
                             label = "+ PALETA",
                             accent = ButtonPrimaryBg,
-                            icon = Icons.Filled.AddBox,
+                            icon = Icons.Outlined.AddBox,
                             filled = true,
                             enabled = !busy,
                             modifier = Modifier.weight(1f),
@@ -964,7 +964,7 @@ private fun GateDeliverySegmentCard(
                         GateQuickActionButton(
                             label = "ZDJĘCIE",
                             accent = ChromePlatinum,
-                            icon = Icons.Filled.CameraAlt,
+                            icon = Icons.Outlined.CameraAlt,
                             enabled = !busy,
                             modifier = Modifier.weight(1f),
                             onClick = onQuickPhoto
@@ -972,7 +972,7 @@ private fun GateDeliverySegmentCard(
                         GateQuickActionButton(
                             label = "ZAMKNIJ",
                             accent = TextPrimary,
-                            icon = Icons.Filled.Lock,
+                            icon = Icons.Outlined.Lock,
                             enabled = !busy,
                             modifier = Modifier.weight(1f),
                             onClick = onQuickClose
@@ -999,7 +999,7 @@ private fun GateDeliverySegmentCard(
                         GateQuickActionButton(
                             label = "RAPORT 100%",
                             accent = ButtonPrimaryBg,
-                            icon = Icons.Filled.Verified,
+                            icon = Icons.Outlined.Verified,
                             filled = true,
                             enabled = !busy,
                             modifier = Modifier.weight(1f),
@@ -1171,7 +1171,7 @@ private fun GateCreateDeliveryDialog(
                         Text("Utworzona awizacja pojawi się w zakładce OCZEKUJĄCE.", color = TextMuted, fontSize = 10.5.sp)
                     }
                     IconButton(onClick = onDismiss, modifier = Modifier.size(48.dp)) {
-                        Icon(Icons.Filled.Close, contentDescription = "Zamknij okno", tint = TextPrimary)
+                        Icon(Icons.Outlined.Close, contentDescription = "Zamknij okno", tint = TextPrimary)
                     }
                 }
 

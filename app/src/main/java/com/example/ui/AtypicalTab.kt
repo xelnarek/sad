@@ -1,5 +1,6 @@
 package com.example.ui
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -16,14 +17,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.CloudDone
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -69,7 +70,7 @@ import androidx.compose.foundation.border
 import com.example.ui.components.colorForSnapshotState
 import com.example.ui.components.uhdGlassSurface
 import com.example.ui.theme.BorderActive
-import com.example.ui.theme.BorderDark
+import com.example.ui.theme.*
 import com.example.ui.theme.BorderLight
 import com.example.ui.theme.ButtonPrimaryBg
 import com.example.ui.theme.ButtonPrimaryText
@@ -90,15 +91,6 @@ import com.example.viewmodel.AppViewModel
 import com.example.viewmodel.AtypicalViewModel
 import kotlinx.coroutines.launch
 
-private val T1Panel = SurfaceDark
-private val T1PanelRaised = SurfaceVariantDark
-private val T1Border = BorderDark
-private val T1Text = TextPrimary
-private val T1Muted = TextMuted
-private val T1Accent = ChromePlatinum
-private val T1Warning = MicroStatusWarning
-private val T1Green = MicroStatusLive
-private val T1Red = MicroStatusError
 
 private data class T1GroupUi(
     val groupId: String,
@@ -112,17 +104,17 @@ fun AtypicalTab(
     appViewModel: AppViewModel,
     t1ViewModel: AtypicalViewModel = appViewModel.atypicalViewModel
 ) {
-    val records by t1ViewModel.records.collectAsState()
-    val pendingCount by t1ViewModel.pendingCount.collectAsState()
-    val isSyncing by t1ViewModel.isSyncing.collectAsState()
-    val syncState by t1ViewModel.syncState.collectAsState()
-    val syncError by t1ViewModel.syncError.collectAsState()
-    val isCloudAuthenticated by t1ViewModel.isCloudAuthenticated.collectAsState()
-    val streamHealth by t1ViewModel.streamHealth.collectAsState()
-    val networkInfo by appViewModel.networkTransportInfo.collectAsState()
-    val cloudEnabled by appViewModel.isCloudOnline.collectAsState()
-    val isAdmin by appViewModel.isAdminState.collectAsState()
-    val activeUser by appViewModel.activeUser.collectAsState()
+    val records by t1ViewModel.records.collectAsStateWithLifecycle()
+    val pendingCount by t1ViewModel.pendingCount.collectAsStateWithLifecycle()
+    val isSyncing by t1ViewModel.isSyncing.collectAsStateWithLifecycle()
+    val syncState by t1ViewModel.syncState.collectAsStateWithLifecycle()
+    val syncError by t1ViewModel.syncError.collectAsStateWithLifecycle()
+    val isCloudAuthenticated by t1ViewModel.isCloudAuthenticated.collectAsStateWithLifecycle()
+    val streamHealth by t1ViewModel.streamHealth.collectAsStateWithLifecycle()
+    val networkInfo by appViewModel.networkTransportInfo.collectAsStateWithLifecycle()
+    val cloudEnabled by appViewModel.isCloudOnline.collectAsStateWithLifecycle()
+    val isAdmin by appViewModel.isAdminState.collectAsStateWithLifecycle()
+    val activeUser by appViewModel.activeUser.collectAsStateWithLifecycle()
     val cloudScope = rememberCoroutineScope()
 
     var documentNumber by remember { mutableStateOf("") }
@@ -203,7 +195,7 @@ fun AtypicalTab(
                     .fillMaxWidth()
                     .uhdGlassSurface(
                         shape = RoundedCornerShape(14.dp),
-                        accentColor = T1Border
+                        accentColor = SteelBorder
                     )
             ) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -211,12 +203,12 @@ fun AtypicalTab(
                         Column(Modifier.weight(1f)) {
                             Text(
                                 "REJESTR T1 / MRN",
-                                color = T1Text,
+                                color = SteelTextPrimary,
                                 fontFamily = SpaceGroteskFontFamily,
                                 fontSize = 17.sp,
                                 fontWeight = FontWeight.Bold
                             )
-                            Text("Osobny rejestr paczek nietypowych", color = T1Muted, fontSize = 11.sp)
+                            Text("Osobny rejestr paczek nietypowych", color = SteelTextMuted, fontSize = 11.sp)
                         }
                         IconButton(
                             onClick = {
@@ -225,14 +217,14 @@ fun AtypicalTab(
                             },
                             modifier = Modifier.size(48.dp)
                         ) {
-                            Icon(Icons.Filled.Refresh, contentDescription = "Synchronizuj T1", tint = T1Accent)
+                            Icon(Icons.Outlined.Refresh, contentDescription = "Synchronizuj T1", tint = SteelAccent)
                         }
                     }
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(10.dp))
-                            .background(T1PanelRaised)
+                            .background(SteelSurface2)
                             .padding(horizontal = 10.dp, vertical = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
@@ -244,14 +236,14 @@ fun AtypicalTab(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Icon(
-                                imageVector = if (streamHealth.isServerConfirmed && pendingCount == 0) Icons.Filled.CloudDone else Icons.Filled.Refresh,
+                                imageVector = if (streamHealth.isServerConfirmed && pendingCount == 0) Icons.Outlined.CloudDone else Icons.Outlined.Refresh,
                                 contentDescription = null,
-                                tint = if (pendingCount > 0) T1Warning else streamAccent,
+                                tint = if (pendingCount > 0) SteelWarning else streamAccent,
                                 modifier = Modifier.size(16.dp)
                             )
                             Text(
                                 text = "$syncState • ${networkInfo.transportKind.shortBadge}",
-                                color = T1Text,
+                                color = SteelTextPrimary,
                                 fontSize = 10.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.weight(1f),
@@ -267,17 +259,17 @@ fun AtypicalTab(
                             )
                             Text(
                                 "KOLEJKA $pendingCount",
-                                color = if (pendingCount > 0) T1Warning else T1Muted,
+                                color = if (pendingCount > 0) SteelWarning else SteelTextMuted,
                                 fontFamily = JetBrainsMonoFontFamily,
                                 fontSize = 10.5.sp,
                                 fontWeight = FontWeight.Bold
                             )
-                            if (isSyncing) Text("...", color = T1Warning, fontWeight = FontWeight.Bold)
+                            if (isSyncing) Text("SYNC", color = SteelWarning, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
                         }
                         if (streamHealth.hasPendingWrites) {
                             Text(
                                 text = "Zapis SDK Firestore w toku (!hasPendingWrites oczekuje na ACK serwera)",
-                                color = T1Warning,
+                                color = SteelWarning,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -340,21 +332,21 @@ fun AtypicalTab(
                                             )
                                         }
                                     },
-                                    border = BorderStroke(1.dp, T1Accent.copy(alpha = 0.6f)),
+                                    border = BorderStroke(1.dp, SteelAccent.copy(alpha = 0.6f)),
                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                                     modifier = Modifier
                                         .heightIn(min = 48.dp)
                                         .testTag("t1_browser_google_button")
                                 ) {
-                                    Text("PRZEGLĄDARKA", color = T1Accent, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                    Text("PRZEGLĄDARKA", color = SteelAccent, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
                     }
-                    if (syncError.isNotBlank()) Text(syncError, color = T1Red, fontSize = 10.sp)
+                    if (syncError.isNotBlank()) Text(syncError, color = SteelDanger, fontSize = 10.sp)
                     Text(
                         "Każda fizyczna paczka otrzymuje własny numer KK-NST. Jeden dokument może grupować wiele paczek.",
-                        color = T1Muted,
+                        color = SteelTextMuted,
                         fontSize = 10.sp,
                         lineHeight = 14.sp
                     )
@@ -368,13 +360,13 @@ fun AtypicalTab(
                     .fillMaxWidth()
                     .uhdGlassSurface(
                         shape = RoundedCornerShape(14.dp),
-                        accentColor = T1Border
+                        accentColor = SteelBorder
                     )
             ) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
                     Text(
                         "DODAJ DOKUMENT",
-                        color = T1Accent,
+                        color = SteelAccent,
                         fontFamily = SpaceGroteskFontFamily,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
@@ -436,7 +428,7 @@ fun AtypicalTab(
                         )
                     }
 
-                    if (formError.isNotBlank()) Text(formError, color = T1Red, fontSize = 10.sp)
+                    if (formError.isNotBlank()) Text(formError, color = SteelDanger, fontSize = 10.sp)
 
                     Button(
                         onClick = {
@@ -470,11 +462,11 @@ fun AtypicalTab(
                         colors = ButtonDefaults.buttonColors(
                             containerColor = ButtonPrimaryBg,
                             contentColor = ButtonPrimaryText,
-                            disabledContainerColor = T1Border,
-                            disabledContentColor = T1Muted
+                            disabledContainerColor = SteelBorder,
+                            disabledContentColor = SteelTextMuted
                         )
                     ) {
-                        Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(17.dp))
+                        Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(17.dp))
                         Spacer(Modifier.width(7.dp))
                         Text("ZAPISZ DOKUMENT I UTWÓRZ PACZKI", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
@@ -488,7 +480,7 @@ fun AtypicalTab(
                     .fillMaxWidth()
                     .uhdGlassSurface(
                         shape = RoundedCornerShape(14.dp),
-                        accentColor = T1Border
+                        accentColor = SteelBorder
                     )
                     .padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -506,7 +498,7 @@ fun AtypicalTab(
                                 modifier = Modifier.size(48.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Filled.Close,
+                                    imageVector = Icons.Outlined.Close,
                                     contentDescription = "Wyczyść wyszukiwanie",
                                     tint = TextSecondary,
                                     modifier = Modifier.size(16.dp)
@@ -528,12 +520,12 @@ fun AtypicalTab(
                             onClick = { statusFilter = filter },
                             modifier = Modifier.heightIn(min = 48.dp),
                             colors = FilterChipDefaults.filterChipColors(
-                                containerColor = T1Panel,
+                                containerColor = SteelSurface1,
                                 labelColor = TextSecondary,
-                                selectedContainerColor = T1PanelRaised,
-                                selectedLabelColor = T1Text
+                                selectedContainerColor = SteelSurface2,
+                                selectedLabelColor = SteelTextPrimary
                             ),
-                            border = BorderStroke(1.dp, if (chipSelected) BorderActive else T1Border),
+                            border = BorderStroke(1.dp, if (chipSelected) BorderActive else SteelBorder),
                             label = {
                                 Text(
                                     when (filter) {
@@ -549,7 +541,7 @@ fun AtypicalTab(
                 }
                 Text(
                     "DOKUMENTY: ${filteredGroups.size}   •   PACZKI: ${filteredGroups.sumOf { it.visible.size }}",
-                    color = T1Muted,
+                    color = SteelTextMuted,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -564,7 +556,7 @@ fun AtypicalTab(
                         .fillMaxWidth()
                         .uhdGlassSurface(
                             shape = RoundedCornerShape(14.dp),
-                            accentColor = T1Border
+                            accentColor = SteelBorder
                         )
                 ) {
                     Column(
@@ -573,9 +565,9 @@ fun AtypicalTab(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.Search,
+                            imageVector = Icons.Outlined.Search,
                             contentDescription = null,
-                            tint = T1Muted,
+                            tint = SteelTextMuted,
                             modifier = Modifier.size(28.dp)
                         )
                         Text(
@@ -585,7 +577,7 @@ fun AtypicalTab(
                             fontSize = 12.5.sp,
                             fontWeight = FontWeight.Bold
                         )
-                        Text("Dodaj dokument lub zmień kryteria wyszukiwania.", color = T1Muted, fontSize = 11.sp)
+                        Text("Dodaj dokument lub zmień kryteria wyszukiwania.", color = SteelTextMuted, fontSize = 11.sp)
                         if (hasActiveFilters) {
                             OutlinedButton(
                                 onClick = {
@@ -595,7 +587,7 @@ fun AtypicalTab(
                                 border = BorderStroke(1.dp, BorderLight),
                                 modifier = Modifier.heightIn(min = 48.dp)
                             ) {
-                                Icon(Icons.Filled.Close, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                                Icon(Icons.Outlined.Close, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text("WYCZYŚĆ FILTRY", color = ChromePlatinum, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                             }
@@ -639,13 +631,13 @@ fun AtypicalTab(
     if (editingGroup != null) {
         AlertDialog(
             onDismissRequest = { editingGroupId = null },
-            title = { Text("EDYTUJ DOKUMENT", color = T1Text, fontWeight = FontWeight.Bold) },
+            title = { Text("EDYTUJ DOKUMENT", color = SteelTextPrimary, fontWeight = FontWeight.Bold) },
             text = {
                 Column(
                     modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text("Zmiana obejmie wszystkie paczki należące do tego dokumentu.", color = T1Muted, fontSize = 11.sp)
+                    Text("Zmiana obejmie wszystkie paczki należące do tego dokumentu.", color = SteelTextMuted, fontSize = 11.sp)
                     OutlinedTextField(
                         value = editDocumentNumber,
                         onValueChange = { editDocumentNumber = it },
@@ -707,8 +699,8 @@ fun AtypicalTab(
     if (deleteId != null) {
         AlertDialog(
             onDismissRequest = { deleteTargetId = null },
-            title = { Text("USUNĄĆ PACZKĘ?", color = T1Text, fontWeight = FontWeight.Bold) },
-            text = { Text("Operacja zostanie zapisana w kolejce i usunięcie zostanie wysłane do Firestore po połączeniu.", color = T1Muted) },
+            title = { Text("USUNĄĆ PACZKĘ?", color = SteelTextPrimary, fontWeight = FontWeight.Bold) },
+            text = { Text("Operacja zostanie zapisana w kolejce i usunięcie zostanie wysłane do Firestore po połączeniu.", color = SteelTextMuted) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -718,7 +710,7 @@ fun AtypicalTab(
                         deleteTargetId = null
                     },
                     enabled = isAdmin || activeUser.isNotBlank(),
-                    colors = ButtonDefaults.buttonColors(containerColor = T1Red, contentColor = OnNeonInk),
+                    colors = ButtonDefaults.buttonColors(containerColor = SteelDanger, contentColor = OnNeonInk),
                     modifier = Modifier.heightIn(min = 48.dp)
                 ) { Text("USUŃ", fontWeight = FontWeight.ExtraBold) }
             },
@@ -755,15 +747,9 @@ private fun T1DocumentCard(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(
-                elevation = 3.dp,
-                shape = RoundedCornerShape(14.dp),
-                ambientColor = Color.Black.copy(alpha = 0.28f),
-                spotColor = Color.Black.copy(alpha = 0.34f)
-            )
             .clip(RoundedCornerShape(14.dp))
-            .background(T1Panel)
-            .border(1.dp, if (expanded) BorderActive else T1Border, RoundedCornerShape(14.dp))
+            .background(SteelSurface1)
+            .border(1.dp, if (expanded) BorderActive else SteelBorder, RoundedCornerShape(14.dp))
     ) {
         Column {
             Column(
@@ -775,7 +761,7 @@ private fun T1DocumentCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         first.documentNumber,
-                        color = T1Text,
+                        color = SteelTextPrimary,
                         fontFamily = JetBrainsMonoFontFamily,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
@@ -783,16 +769,16 @@ private fun T1DocumentCard(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                    Text(if (expanded) "ZWIŃ  ▴" else "ROZWIŃ  ▾", color = T1Accent, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                    Text(if (expanded) "ZWIŃ  ▴" else "ROZWIŃ  ▾", color = SteelAccent, fontSize = 9.sp, fontWeight = FontWeight.Bold)
                 }
-                Text("${first.documentType}  •  ${first.carrierSide}", color = T1Muted, fontSize = 10.sp)
+                Text("${first.documentType}  •  ${first.carrierSide}", color = SteelTextMuted, fontSize = 10.sp)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("PACZKI: ${group.all.size}", color = T1Text, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                    Text("NA STANIE: $inWarehouse", color = T1Green, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                    Text("WYDANE: $released", color = T1Muted, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                    Text("PACZKI: ${group.all.size}", color = SteelTextPrimary, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                    Text("NA STANIE: $inWarehouse", color = SteelSuccess, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                    Text("WYDANE: $released", color = SteelTextMuted, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                 }
                 if (group.visible.size < group.all.size) {
-                    Text("FILTR POKAZUJE ${group.visible.size} Z ${group.all.size} PACZEK", color = T1Accent, fontSize = 9.sp)
+                    Text("FILTR POKAZUJE ${group.visible.size} Z ${group.all.size} PACZEK", color = SteelAccent, fontSize = 9.sp)
                 }
             }
 
@@ -805,9 +791,9 @@ private fun T1DocumentCard(
                         onClick = onEditGroup,
                         modifier = Modifier.heightIn(min = 48.dp)
                     ) {
-                        Icon(Icons.Filled.Edit, contentDescription = null, tint = T1Accent, modifier = Modifier.size(14.dp))
+                        Icon(Icons.Outlined.Edit, contentDescription = null, tint = SteelAccent, modifier = Modifier.size(14.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text("EDYTUJ DOKUMENT", color = T1Accent, fontSize = 9.sp)
+                        Text("EDYTUJ DOKUMENT", color = SteelAccent, fontSize = 9.sp)
                     }
                 }
 
@@ -816,18 +802,18 @@ private fun T1DocumentCard(
                         modifier = Modifier.fillMaxWidth()
                             .padding(horizontal = 10.dp, vertical = 6.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .background(T1PanelRaised)
+                            .background(SteelSurface2)
                             .padding(10.dp),
                         verticalArrangement = Arrangement.spacedBy(7.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
-                                Text(record.id, color = T1Accent, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                                Text("PACZKA ${record.packageIndex} / ${record.packageTotal}", color = T1Muted, fontSize = 9.sp)
+                                Text(record.id, color = SteelAccent, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                Text("PACZKA ${record.packageIndex} / ${record.packageTotal}", color = SteelTextMuted, fontSize = 9.sp)
                             }
                             Text(
                                 record.status,
-                                color = if (record.status == AtypicalViewModel.STATUS_IN_WAREHOUSE) T1Green else T1Muted,
+                                color = if (record.status == AtypicalViewModel.STATUS_IN_WAREHOUSE) SteelSuccess else SteelTextMuted,
                                 fontSize = 9.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -860,7 +846,7 @@ private fun T1DocumentCard(
                             ) {
                                 Text(
                                     if (record.status == AtypicalViewModel.STATUS_IN_WAREHOUSE) "OZNACZ WYDANĄ" else "PRZYWRÓĆ",
-                                    color = T1Accent,
+                                    color = SteelAccent,
                                     fontSize = 9.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -870,13 +856,13 @@ private fun T1DocumentCard(
                                 modifier = Modifier.heightIn(min = 48.dp),
                                 contentPadding = PaddingValues(horizontal = 7.dp, vertical = 4.dp)
                             ) {
-                                Icon(Icons.Filled.Image, contentDescription = null, tint = T1Muted, modifier = Modifier.size(13.dp))
+                                Icon(Icons.Outlined.Image, contentDescription = null, tint = SteelTextMuted, modifier = Modifier.size(13.dp))
                                 Spacer(Modifier.width(3.dp))
-                                Text(if (record.photoUri.isBlank()) "ZDJĘCIE" else "ZMIEŃ ZDJĘCIE", color = T1Muted, fontSize = 9.sp)
+                                Text(if (record.photoUri.isBlank()) "ZDJĘCIE" else "ZMIEŃ ZDJĘCIE", color = SteelTextMuted, fontSize = 9.sp)
                             }
                             Spacer(Modifier.weight(1f))
                             IconButton(onClick = { onDelete(record.id) }, modifier = Modifier.size(48.dp)) {
-                                Icon(Icons.Filled.DeleteOutline, contentDescription = "Usuń paczkę", tint = T1Red, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Outlined.DeleteOutline, contentDescription = "Usuń paczkę", tint = SteelDanger, modifier = Modifier.size(18.dp))
                             }
                         }
                     }
@@ -896,25 +882,25 @@ private fun T1ChoiceField(
 ) {
     var expanded by remember { mutableStateOf(false) }
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(label, color = T1Muted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+        Text(label, color = SteelTextMuted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
         Box {
             OutlinedButton(
                 onClick = { expanded = true },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
-                border = BorderStroke(1.dp, T1Border)
+                border = BorderStroke(1.dp, SteelBorder)
             ) {
-                Text(value, color = T1Text, fontSize = 10.sp, maxLines = 1)
+                Text(value, color = SteelTextPrimary, fontSize = 10.sp, maxLines = 1)
             }
             DropdownMenu(
                 expanded = expanded,
                 onDismissRequest = { expanded = false },
-                containerColor = T1PanelRaised,
-                border = BorderStroke(1.dp, T1Border)
+                containerColor = SteelSurface2,
+                border = BorderStroke(1.dp, SteelBorder)
             ) {
                 options.forEach { option ->
                     DropdownMenuItem(
-                        text = { Text(option, fontSize = 12.sp, color = T1Text) },
+                        text = { Text(option, fontSize = 12.sp, color = SteelTextPrimary) },
                         onClick = {
                             onValueChange(option)
                             expanded = false
@@ -928,13 +914,13 @@ private fun T1ChoiceField(
 
 @Composable
 private fun t1TextFieldColors() = OutlinedTextFieldDefaults.colors(
-    focusedTextColor = T1Text,
-    unfocusedTextColor = T1Text,
+    focusedTextColor = SteelTextPrimary,
+    unfocusedTextColor = SteelTextPrimary,
     focusedContainerColor = SurfaceInput,
     unfocusedContainerColor = SurfaceInput,
-    focusedBorderColor = T1Accent,
+    focusedBorderColor = SteelAccent,
     unfocusedBorderColor = BorderLight.copy(alpha = 0.75f),
-    focusedLabelColor = T1Accent,
+    focusedLabelColor = SteelAccent,
     unfocusedLabelColor = TextSecondary.copy(alpha = 0.9f),
-    cursorColor = T1Accent
+    cursorColor = SteelAccent
 )

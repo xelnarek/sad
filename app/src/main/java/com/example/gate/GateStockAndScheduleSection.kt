@@ -9,9 +9,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Inventory2
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -140,7 +140,7 @@ internal fun GateWarehouseStockTable(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Icon(Icons.Filled.Inventory2, contentDescription = null, tint = TextMuted, modifier = Modifier.size(28.dp))
+                Icon(Icons.Outlined.Inventory2, contentDescription = null, tint = TextMuted, modifier = Modifier.size(28.dp))
                 Text("Brak przesyłek na stanie magazynowym dla wybranych filtrów", color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 if (hasActiveFilters) {
                     OutlinedButton(
@@ -454,7 +454,7 @@ internal fun GateHourlyMovementSchedule(
                 contentPadding = PaddingValues(horizontal = 10.dp),
                 modifier = Modifier.height(48.dp)
             ) {
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Poprzedni dzień", tint = TextPrimary)
+                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, contentDescription = "Poprzedni dzień", tint = TextPrimary)
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(dayDateStr, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 12.sp)
@@ -479,7 +479,7 @@ internal fun GateHourlyMovementSchedule(
                 contentPadding = PaddingValues(horizontal = 10.dp),
                 modifier = Modifier.height(48.dp)
             ) {
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Następny dzień", tint = TextPrimary)
+                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = "Następny dzień", tint = TextPrimary)
             }
         }
 

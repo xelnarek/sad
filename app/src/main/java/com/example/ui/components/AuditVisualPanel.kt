@@ -13,13 +13,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.TrendingUp
-import androidx.compose.material.icons.filled.AccountTree
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.automirrored.outlined.TrendingUp
+import androidx.compose.material.icons.outlined.AccountTree
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -156,13 +156,13 @@ fun AuditVisualSection(
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             val topTabs = listOf(
-                Triple(0, "WYKRESY & TCO", Icons.Filled.BarChart),
-                Triple(1, "SCHEMATY", Icons.Filled.AccountTree),
-                Triple(2, "RYNEK & ŹRÓDŁA", Icons.Filled.Public)
+                Triple(0, "WYKRESY & TCO", Icons.Outlined.BarChart),
+                Triple(1, "SCHEMATY", Icons.Outlined.AccountTree),
+                Triple(2, "RYNEK & ŹRÓDŁA", Icons.Outlined.Public)
             )
             val bottomTabs = listOf(
-                Triple(3, "ZADATKI & KOSZT", Icons.AutoMirrored.Filled.TrendingUp),
-                Triple(4, "FAKTY & BRAKI", Icons.Filled.AutoAwesome)
+                Triple(3, "ZADATKI & KOSZT", Icons.AutoMirrored.Outlined.TrendingUp),
+                Triple(4, "FAKTY & BRAKI", Icons.Outlined.AutoAwesome)
             )
             listOf(topTabs, bottomTabs).forEach { rowTabs ->
                 Row(
@@ -483,7 +483,7 @@ internal fun AuditValuationWbsPane() {
                     AuditChartBar("Gate CFS, Paczki & T1/MRN", "Menu Pulpit, <- MENU, Alejki, Wagi, AwbValidator, T1", 19.80f, "19 800 zł (90h)", MonochromeTier2),
                     AuditChartBar("Firebase AI, UX 48dp, ML Kit & Audio", "AI Logic, Zwijany Header, FlowRow, 6-PCM + TTS", 15.65f, "15 650 zł (70h)", MonochromeTier3),
                     AuditChartBar("Zebra ZPL II, LAN :8080 & Web", "TCP 9100, ~HS, LocalWebServer + admin_panel.html", 9.90f, "9 900 zł (45h)", MonochromeTier4),
-                    AuditChartBar("Vault AES-GCM, Reguły & Testy", "Keystore, App Check, testy JVM i emulatora Firestore w CI", 9.20f, "9 200 zł (40h)", MonochromeTier5)
+                    AuditChartBar("Vault AES-GCM, Reguły & Testy", "Keystore, weryfikacja projektu, testy JVM i emulatora Firestore", 9.20f, "9 200 zł (40h)", MonochromeTier5)
                 )
             }
 
@@ -531,7 +531,7 @@ private fun AuditNewTechnologiesPane() {
             ),
             AuditTechHighlight(
                 title = "Fakt: Sync Multi-User (allowPrune), Dual-App & IMAP STARTTLS",
-                subtitle = "Propagacja usunięć Gate/Dispatch (allowPrune + ochrona Outbox), tłumienie wyczyszczonych paczek (clearCutoffTimestamp), oddzielne isImapSyncing, literały IMAP {bytes} + STARTTLS 143 oraz Firebase AI Logic (gemini-helium -> 3.5-flash-lite + ML Kit offline).",
+                subtitle = "Propagacja usunięć Gate/Dispatch (ochrona kolejki lokalnej), tłumienie wyczyszczonych paczek, oddzielne isImapSyncing, literały IMAP + STARTTLS 143 oraz hybrydowy OCR chmura + ML Kit offline.",
                 badge = "WDROŻONO",
                 accent = ChromeSilver,
                 isWarning = false
@@ -581,7 +581,7 @@ private fun AuditNewTechnologiesPane() {
                         modifier = Modifier.weight(1f)
                     ) {
                         Icon(
-                            imageVector = if (item.isWarning) Icons.Filled.Warning else Icons.Filled.CheckCircle,
+                            imageVector = if (item.isWarning) Icons.Outlined.Warning else Icons.Outlined.CheckCircle,
                             contentDescription = null,
                             tint = item.accent,
                             modifier = Modifier.size(14.dp)

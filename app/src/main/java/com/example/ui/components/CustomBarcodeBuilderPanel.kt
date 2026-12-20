@@ -18,13 +18,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.ArrowDownward
+import androidx.compose.material.icons.outlined.ArrowUpward
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -260,7 +260,7 @@ fun CustomBarcodeBuilderPanel(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Icon(Icons.Filled.Add, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(13.dp))
+                    Icon(Icons.Outlined.Add, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(13.dp))
                     Text(type.label, color = TextPrimary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                 }
             }
@@ -318,7 +318,7 @@ fun CustomBarcodeBuilderPanel(
                             modifier = Modifier.size(48.dp)
                         ) {
                             Icon(
-                                if (block.isVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
+                                if (block.isVisible) Icons.Outlined.Visibility else Icons.Outlined.VisibilityOff,
                                 contentDescription = "Widoczność bloku",
                                 tint = if (block.isVisible) ChromePlatinum else TextSecondary,
                                 modifier = Modifier.size(16.dp)
@@ -329,26 +329,26 @@ fun CustomBarcodeBuilderPanel(
                             enabled = idx > 0,
                             modifier = Modifier.size(48.dp)
                         ) {
-                            Icon(Icons.Filled.ArrowUpward, contentDescription = "Przesuń w górę", tint = TextSecondary, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.ArrowUpward, contentDescription = "Przesuń w górę", tint = TextSecondary, modifier = Modifier.size(16.dp))
                         }
                         IconButton(
                             onClick = { moveBlock(idx, 1) },
                             enabled = idx < design.blocks.lastIndex,
                             modifier = Modifier.size(48.dp)
                         ) {
-                            Icon(Icons.Filled.ArrowDownward, contentDescription = "Przesuń w dół", tint = TextSecondary, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.ArrowDownward, contentDescription = "Przesuń w dół", tint = TextSecondary, modifier = Modifier.size(16.dp))
                         }
                         IconButton(
                             onClick = { duplicateBlock(idx) },
                             modifier = Modifier.size(48.dp)
                         ) {
-                            Icon(Icons.Filled.ContentCopy, contentDescription = "Duplikuj blok", tint = TextSecondary, modifier = Modifier.size(15.dp))
+                            Icon(Icons.Outlined.ContentCopy, contentDescription = "Duplikuj blok", tint = TextSecondary, modifier = Modifier.size(15.dp))
                         }
                         IconButton(
                             onClick = { deleteBlock(block.id) },
                             modifier = Modifier.size(48.dp)
                         ) {
-                            Icon(Icons.Filled.Delete, contentDescription = "Usuń blok", tint = MicroStatusError, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.Delete, contentDescription = "Usuń blok", tint = MicroStatusError, modifier = Modifier.size(16.dp))
                         }
                     }
                 }

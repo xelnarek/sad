@@ -15,22 +15,22 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.AddBox
-import androidx.compose.material.icons.filled.AdminPanelSettings
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.CloudOff
-import androidx.compose.material.icons.filled.Dashboard
-import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.Inventory2
-import androidx.compose.material.icons.filled.LocalShipping
-import androidx.compose.material.icons.filled.MoveToInbox
-import androidx.compose.material.icons.filled.Outbox
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.ViewModule
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
+import androidx.compose.material.icons.outlined.AddBox
+import androidx.compose.material.icons.outlined.AdminPanelSettings
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.Dashboard
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.outlined.LocalShipping
+import androidx.compose.material.icons.outlined.MoveToInbox
+import androidx.compose.material.icons.outlined.Outbox
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.ViewModule
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -273,7 +273,7 @@ internal fun GateDashboardTab(
                     )
                 }
                 Icon(
-                    imageVector = Icons.Filled.ChevronRight,
+                    imageVector = Icons.Outlined.ChevronRight,
                     contentDescription = "Szczegóły połączenia i synchronizacji",
                     tint = TextMuted,
                     modifier = Modifier.size(18.dp)
@@ -404,7 +404,7 @@ internal fun GateDashboardTab(
                                     .heightIn(min = 48.dp)
                                     .testTag("dashboard_office_create_delivery_btn")
                             ) {
-                                Icon(Icons.Filled.AddBox, contentDescription = null, tint = ButtonPrimaryText, modifier = Modifier.size(16.dp))
+                                Icon(Icons.Outlined.AddBox, contentDescription = null, tint = ButtonPrimaryText, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(
                                     text = "NOWA AWIZACJA",
@@ -426,7 +426,7 @@ internal fun GateDashboardTab(
                                     .heightIn(min = 48.dp)
                                     .testTag("dashboard_open_stock_btn")
                             ) {
-                                Icon(Icons.Filled.Inventory2, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(15.dp))
+                                Icon(Icons.Outlined.Inventory2, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(15.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(
                                     text = "STANY MAGAZYNOWE",
@@ -450,7 +450,7 @@ internal fun GateDashboardTab(
                                     .heightIn(min = 48.dp)
                                     .testTag("dashboard_warehouse_open_dispatches_btn")
                             ) {
-                                Icon(Icons.Filled.LocalShipping, contentDescription = null, tint = ButtonPrimaryText, modifier = Modifier.size(16.dp))
+                                Icon(Icons.Outlined.LocalShipping, contentDescription = null, tint = ButtonPrimaryText, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(
                                     text = "ZAŁADUNKI / WYDANIA",
@@ -472,7 +472,7 @@ internal fun GateDashboardTab(
                                     .heightIn(min = 48.dp)
                                     .testTag("dashboard_open_schedule_btn")
                             ) {
-                                Icon(Icons.Filled.Schedule, contentDescription = null, tint = ButtonPrimaryText, modifier = Modifier.size(15.dp))
+                                Icon(Icons.Outlined.Schedule, contentDescription = null, tint = ButtonPrimaryText, modifier = Modifier.size(15.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(
                                     text = "HARMONOGRAM 8-20",
@@ -588,7 +588,7 @@ internal fun GateDashboardTab(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Icon(Icons.Filled.LocalShipping, contentDescription = null, tint = if (pendingDeliveries.isNotEmpty()) MicroStatusWarning else TextSecondary, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Outlined.LocalShipping, contentDescription = null, tint = if (pendingDeliveries.isNotEmpty()) MicroStatusWarning else TextSecondary, modifier = Modifier.size(18.dp))
                                 Column {
                                     Text("BIURO → MAGAZYN", color = TextSecondary, fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold)
                                     Text("${pendingDeliveries.size} do przyjęcia", color = TextPrimary, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
@@ -613,7 +613,7 @@ internal fun GateDashboardTab(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 Icon(
-                                    Icons.Filled.Description,
+                                    Icons.Outlined.Description,
                                     contentDescription = null,
                                     tint = if (summary.exportToReport > 0) MicroStatusWarning else MicroStatusLive,
                                     modifier = Modifier.size(18.dp)
@@ -658,7 +658,7 @@ internal fun GateDashboardTab(
                         ) {
                             Text("OTWÓRZ", color = TextPrimary, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                             Spacer(Modifier.width(4.dp))
-                            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(14.dp))
+                            Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(14.dp))
                         }
                     }
                 ) {
@@ -691,7 +691,7 @@ internal fun GateDashboardTab(
                         ) {
                             Text("DOSTAWY EX", color = TextPrimary, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                             Spacer(Modifier.width(4.dp))
-                            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(14.dp))
+                            Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(14.dp))
                         }
                     }
                 ) {
@@ -762,7 +762,7 @@ internal fun GateDashboardTab(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Icon(Icons.Filled.LocalShipping, contentDescription = null, tint = devanningAccent, modifier = Modifier.size(20.dp))
+                            Icon(Icons.Outlined.LocalShipping, contentDescription = null, tint = devanningAccent, modifier = Modifier.size(20.dp))
                             Column {
                                 Text(
                                     text = "ROZFORMOWANIA (IMPORT DEVANNING)",
@@ -818,7 +818,7 @@ internal fun GateDashboardTab(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(18.dp))
                         Text(
                             text = "Brak przesyłek z zadeklarowanym towarem ADR na magazynie.",
                             color = TextSecondary,
@@ -882,7 +882,7 @@ internal fun GateDashboardTab(
                                     }
                                 }
                                 Icon(
-                                    imageVector = Icons.Filled.ChevronRight,
+                                    imageVector = Icons.Outlined.ChevronRight,
                                     contentDescription = "Otwórz dostawę ADR",
                                     tint = MicroStatusWarning,
                                     modifier = Modifier.size(18.dp)
@@ -1015,13 +1015,13 @@ internal fun GlobalAdrDiamondBadge(modifier: Modifier = Modifier) {
                 .size(24.dp)
                 .rotate(45f)
                 .background(AdrAmber, RoundedCornerShape(3.dp))
-                .border(1.5.dp, Color.Black, RoundedCornerShape(3.dp))
+                .border(1.dp, com.example.ui.theme.SteelOnAccent, RoundedCornerShape(3.dp))
         )
         Text(
             text = "ADR",
-            color = Color.Black,
+            color = com.example.ui.theme.SteelOnAccent,
             fontSize = 9.5.sp,
-            fontWeight = FontWeight.Black
+            fontWeight = FontWeight.Bold
         )
     }
 }
@@ -1087,7 +1087,7 @@ private fun GlobalAlertBannerTile(
             )
         }
         Icon(
-            imageVector = if (codeBadge == "EX") Icons.Filled.Warning else Icons.Filled.ChevronRight,
+            imageVector = if (codeBadge == "EX") Icons.Outlined.Warning else Icons.Outlined.ChevronRight,
             contentDescription = null,
             tint = badgeBg,
             modifier = Modifier.size(17.dp)
@@ -1151,23 +1151,31 @@ private fun GateHomeModuleLauncherGrid(
                         }
                         val countBadge: String? = countInt.takeIf { it > 0 }?.toString()
                         val tabIcon = when (tab) {
-                            GateTab.DASHBOARD -> Icons.Filled.Dashboard
-                            GateTab.DELIVERIES -> Icons.Filled.MoveToInbox
-                            GateTab.DISPATCHES -> Icons.Filled.Outbox
-                            GateTab.REGISTRY -> Icons.Filled.ViewModule
-                            GateTab.TRANSPORT -> Icons.Filled.LocalShipping
-                            GateTab.TEAM_AND_LOG -> Icons.Filled.AdminPanelSettings
+                            GateTab.DASHBOARD -> Icons.Outlined.Dashboard
+                            GateTab.DELIVERIES -> Icons.Outlined.MoveToInbox
+                            GateTab.DISPATCHES -> Icons.Outlined.Outbox
+                            GateTab.REGISTRY -> Icons.Outlined.ViewModule
+                            GateTab.TRANSPORT -> Icons.Outlined.LocalShipping
+                            GateTab.TEAM_AND_LOG -> Icons.Outlined.AdminPanelSettings
+                        }
+                        val tileSubtitle = when (tab) {
+                            GateTab.DASHBOARD -> "Alerty i KPI"
+                            GateTab.DELIVERIES -> "Przyjęcia CFS"
+                            GateTab.DISPATCHES -> "Załadunek i wyjazd"
+                            GateTab.REGISTRY -> "Palety i lokacje"
+                            GateTab.TRANSPORT -> "Pojazdy i rampy"
+                            GateTab.TEAM_AND_LOG -> "Role i dziennik"
                         }
                         val tileShape = RoundedCornerShape(12.dp)
                         Column(
                             modifier = Modifier
                                 .weight(1f)
-                                .heightIn(min = 78.dp)
+                                .heightIn(min = 82.dp)
                                 .clip(tileShape)
-                                .background(if (isCurrent) SurfaceCardHighlight else SurfaceDark)
+                                .background(if (isCurrent) SteelSurface2 else SteelSurface1)
                                 .border(
                                     width = if (isCurrent) 1.5.dp else 1.dp,
-                                    color = if (isCurrent) ChromePlatinum else BorderDark,
+                                    color = if (isCurrent) SteelAccent else SteelBorder,
                                     shape = tileShape
                                 )
                                 .clickable {
@@ -1190,46 +1198,59 @@ private fun GateHomeModuleLauncherGrid(
                                     Icon(
                                         imageVector = tabIcon,
                                         contentDescription = null,
-                                        tint = if (isCurrent) TextPrimary else TextSecondary,
+                                        tint = if (isCurrent) SteelAccent else SteelTextSecondary,
                                         modifier = Modifier.size(18.dp)
                                     )
                                     Text(
                                         text = code,
-                                        color = TextMuted,
+                                        color = SteelTextMuted,
                                         fontFamily = JetBrainsMonoFontFamily,
                                         fontSize = 10.5.sp,
-                                        fontWeight = FontWeight.Bold
+                                        fontWeight = FontWeight.Medium
                                     )
                                 }
                                 if (countBadge != null) {
                                     Box(
                                         modifier = Modifier
-                                            .clip(RoundedCornerShape(999.dp))
-                                            .background(SurfaceDarkElevated)
-                                            .border(1.dp, MicroStatusWarning.copy(alpha = 0.7f), RoundedCornerShape(999.dp))
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .background(if (tab == GateTab.TEAM_AND_LOG) SteelDangerSoft else SteelWarningSoft)
+                                            .border(
+                                                1.dp,
+                                                (if (tab == GateTab.TEAM_AND_LOG) SteelDanger else SteelWarning).copy(alpha = 0.45f),
+                                                RoundedCornerShape(8.dp)
+                                            )
                                             .padding(horizontal = 7.dp, vertical = 2.dp)
                                     ) {
                                         Text(
                                             text = countBadge,
-                                            color = MicroStatusWarning,
+                                            color = if (tab == GateTab.TEAM_AND_LOG) SteelDanger else SteelWarning,
                                             fontFamily = JetBrainsMonoFontFamily,
                                             fontSize = 10.sp,
-                                            fontWeight = FontWeight.Bold
+                                            fontWeight = FontWeight.SemiBold
                                         )
                                     }
                                 }
                             }
-                            Spacer(Modifier.height(8.dp))
-                            Text(
-                                text = tab.title,
-                                color = TextPrimary,
-                                fontFamily = SpaceGroteskFontFamily,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                lineHeight = 15.sp,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                            Spacer(Modifier.height(6.dp))
+                            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                                Text(
+                                    text = tab.title,
+                                    color = SteelTextPrimary,
+                                    fontFamily = PlusJakartaSansFontFamily,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    lineHeight = 16.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    text = tileSubtitle,
+                                    color = SteelTextMuted,
+                                    fontSize = 10.5.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
                     }
                     repeat(columns - rowTabs.size) {
@@ -1310,7 +1331,7 @@ private fun GatePulpitCloudConnectBanner(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.Filled.CloudOff,
+                imageVector = Icons.Outlined.CloudOff,
                 contentDescription = null,
                 tint = MicroStatusWarning,
                 modifier = Modifier.size(18.dp)
@@ -1512,7 +1533,7 @@ private fun GateDashboardUnifiedPackagesSection(
                 placeholder = { Text("Szukaj ref., tablicy, przewoźnika, rampy...", color = TextMuted, fontSize = 11.5.sp) },
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Filled.Search,
+                        imageVector = Icons.Outlined.Search,
                         contentDescription = null,
                         tint = ChromeSilver,
                         modifier = Modifier.size(16.dp)

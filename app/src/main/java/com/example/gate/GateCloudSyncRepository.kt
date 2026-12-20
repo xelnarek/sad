@@ -21,19 +21,23 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 import java.io.File
+import java.util.Collections
 
 private const val MAX_PHOTO_DOWNLOAD_BYTES = 5L * 1024L * 1024L
 private const val TOKEN_REFRESH_THROTTLE_MS = 5_000L
@@ -591,9 +595,17 @@ class GateCloudSyncRepository(context: Context) {
         }
 
         val outboxRecoveryFlow = flow<GateRealtimeUpdate> {
-            // Recover queued GATE writes even when one snapshot listener is still reconnecting.
+            // Wake immediately when local outbox receives a write (180ms coalesce window),
+            // with a short 6s fallback heartbeat if a previous attempt needs retry.
             while (currentCoroutineContext().isActive) {
-                delay(20_000L)
+                val triggered = withTimeoutOrNull(6_000L) {
+                    store.outboxEvents.first()
+                }
+                if (triggered != null) {
+                    // Drain brief burst of rapid scans before flushing
+                    delay(180L)
+                }
+                if (!currentCoroutineContext().isActive) break
                 if (wipeInProgress) continue
                 val user = auth.currentUser
                 if (com.example.data.DeviceAuthManager.isVerifiedGoogleUser(user) && user != null) {
@@ -620,6 +632,7 @@ class GateCloudSyncRepository(context: Context) {
                         handleFirestoreError(error, "OUTBOX_RETRY", "gate_outbox")
                     }
                 }
+                if (triggered == null && !currentCoroutineContext().isActive) break
             }
         }
 
@@ -668,8 +681,8 @@ class GateCloudSyncRepository(context: Context) {
         source: String,
         markDisconnected: suspend (failedWithError: Boolean) -> GateRealtimeUpdate
     ): Flow<GateRealtimeUpdate> = flow {
-        val networkRetryDelaysMs = longArrayOf(2000L, 5000L, 10000L, 30000L)
-        val permissionRetryDelaysMs = longArrayOf(10000L, 30000L, 60000L, 120000L)
+        val networkRetryDelaysMs = longArrayOf(1000L, 2500L, 5000L, 15000L)
+        val permissionRetryDelaysMs = longArrayOf(8000L, 20000L, 45000L, 90000L)
         var retryAttempt = 0
         var tokenRefreshTriedAfterDeny = false
 
@@ -771,25 +784,121 @@ class GateCloudSyncRepository(context: Context) {
         var uploadedPhotos = 0
         var photoWarnings = 0
 
-        // 1. Push transactional outbox items to Firestore in order
-        val outboxItems = store.listPendingOutbox(200)
-        for (item in outboxItems) {
-            try {
-                pushOutboxItem(store, item, uid)
-                store.markOutboxDone(item.id)
-                pushedOps++
-            } catch (ce: CancellationException) {
-                throw ce
-            } catch (e: Exception) {
-                handleFirestoreError(e, item.operation, "${item.entityType}/${item.entityId}")
-                store.markOutboxFailed(item.id, e.message ?: "Błąd synchronizacji")
+        // 1. Coalesce outbox items by (entityType, entityId), keeping the latest operation per document
+        // and recording superseded outbox IDs so they are cleared in one SQLite transaction.
+        val rawOutboxItems = store.listPendingOutbox(400)
+        val doneIds = Collections.synchronizedList(mutableListOf<String>())
+        val latestByKey = LinkedHashMap<String, GateOutboxItem>()
+        for (item in rawOutboxItems) {
+            val key = "${item.entityType}/${item.entityId}"
+            val prev = latestByKey.put(key, item)
+            if (prev != null) {
+                doneIds.add(prev.id)
+            }
+        }
+        val coalescedItems = latestByKey.values.toList()
+
+        // Ordered dependency phases preserve Firestore referential integrity while allowing high concurrency
+        val phase1Parents = coalescedItems.filter {
+            it.operation != GateStore.OP_DELETE && (
+                it.entityType == GateStore.ENTITY_DELIVERY ||
+                    it.entityType == GateStore.ENTITY_DISPATCH ||
+                    it.entityType == GateStore.ENTITY_TRANSPORT ||
+                    it.entityType == "driver"
+                )
+        }
+        val phase2Children = coalescedItems.filter {
+            it.operation != GateStore.OP_DELETE && (
+                it.entityType == GateStore.ENTITY_UNIT ||
+                    it.entityType == GateStore.ENTITY_DISPATCH_UNIT ||
+                    it.entityType == GateStore.ENTITY_PHOTO ||
+                    it.entityType == GateStore.ENTITY_REOPEN
+                )
+        }
+        val phase3AuditUpserts = coalescedItems.filter {
+            it.operation != GateStore.OP_DELETE && it.entityType == GateStore.ENTITY_AUDIT
+        }
+        val phase4Deletes = coalescedItems.filter { it.operation == GateStore.OP_DELETE }
+
+        val opSemaphore = Semaphore(6)
+        suspend fun runPhaseParallel(items: List<GateOutboxItem>) {
+            if (items.isEmpty()) return
+            coroutineScope {
+                items.map { item ->
+                    async {
+                        opSemaphore.withPermit {
+                            try {
+                                pushOutboxItem(store, item, uid)
+                                doneIds.add(item.id)
+                            } catch (ce: CancellationException) {
+                                throw ce
+                            } catch (e: Exception) {
+                                handleFirestoreError(e, item.operation, "${item.entityType}/${item.entityId}")
+                                store.markOutboxFailed(item.id, e.message ?: "Błąd synchronizacji")
+                            }
+                        }
+                    }
+                }.forEach { it.await() }
             }
         }
 
-        // 2. Upload pending local JPEG photos to Firebase Storage & update Firestore doc
+        runPhaseParallel(phase1Parents)
+        runPhaseParallel(phase2Children)
+
+        // Audit upserts are append-only UUID docs -> send in Firestore WriteBatch chunks (up to 400 ops/commit)
+        if (phase3AuditUpserts.isNotEmpty()) {
+            val auditById = runCatching { store.listAudit(1000).associateBy { it.id } }.getOrDefault(emptyMap())
+            phase3AuditUpserts.chunked(400).forEach { chunk ->
+                val batch = firestore.batch()
+                val batchIds = mutableListOf<String>()
+                chunk.forEach { item ->
+                    val ev = auditById[item.entityId]
+                    if (ev == null) {
+                        batchIds.add(item.id)
+                    } else {
+                        val docRef = firestore.collection(COL_AUDIT).document(item.entityId)
+                        val data = buildMap<String, Any> {
+                            ev.deliveryId?.trim()?.takeIf { it.isNotBlank() }?.let { put("deliveryId", it.take(140)) }
+                            ev.unitCode?.trim()?.takeIf { it.isNotBlank() }?.let { put("unitCode", it.take(120)) }
+                            put("action", ev.action.trim().ifBlank { "EVENT" }.take(80))
+                            put("details", ev.details.trim().take(1000))
+                            put("createdAt", ev.createdAt.coerceAtLeast(0L))
+                            put("createdByUid", uid)
+                            put("serverCreatedAt", FieldValue.serverTimestamp())
+                        }
+                        batch.set(docRef, data)
+                        batchIds.add(item.id)
+                    }
+                }
+                try {
+                    batch.commit().await()
+                    doneIds.addAll(batchIds)
+                } catch (ce: CancellationException) {
+                    throw ce
+                } catch (_: Exception) {
+                    // Fallback to individual writes so one bad audit entry cannot stall the queue
+                    runPhaseParallel(chunk)
+                }
+            }
+        }
+
+        runPhaseParallel(phase4Deletes)
+
+        val uniqueDoneIds = doneIds.distinct()
+        if (uniqueDoneIds.isNotEmpty()) {
+            store.markOutboxBatchDone(uniqueDoneIds)
+            pushedOps = uniqueDoneIds.size
+        }
+
+        // 2. Upload pending local JPEG photos concurrently (max 3 simultaneous uploads)
         val pendingPhotos = store.listPendingPhotoUploads()
-        for (photo in pendingPhotos) {
-            val localFile = resolveGatePhotoFile(appContext, photo.relativePath) ?: continue
+        val photoSemaphore = Semaphore(3)
+        if (pendingPhotos.isNotEmpty()) {
+            val photoResults = coroutineScope {
+                pendingPhotos.map { photo ->
+                    async {
+                        photoSemaphore.withPermit {
+            val localFile = resolveGatePhotoFile(appContext, photo.relativePath) ?: return@withPermit Pair(0, 0)
             val targetPath = photo.storagePath?.takeIf { it.isNotBlank() }
                 ?: buildGateStoragePath(photo.deliveryId, photo.id)
             try {
@@ -826,15 +935,21 @@ class GateCloudSyncRepository(context: Context) {
                     }
                 }
 
-                store.updatePhotoSyncState(photo.id, GateSyncStatus.SYNCED, targetPath, downloadUrl)
-                uploadedPhotos++
-            } catch (ce: CancellationException) {
-                throw ce
-            } catch (e: Exception) {
-                handleFirestoreError(e, "UPLOAD", targetPath)
-                store.updatePhotoSyncState(photo.id, GateSyncStatus.ERROR, targetPath, photo.remoteUrl)
-                photoWarnings++
+                            store.updatePhotoSyncState(photo.id, GateSyncStatus.SYNCED, targetPath, downloadUrl)
+                            Pair(1, 0)
+                        } catch (ce: CancellationException) {
+                            throw ce
+                        } catch (e: Exception) {
+                            handleFirestoreError(e, "UPLOAD", targetPath)
+                            store.updatePhotoSyncState(photo.id, GateSyncStatus.ERROR, targetPath, photo.remoteUrl)
+                            Pair(0, 1)
+                        }
+                        }
+                    }
+                }.map { it.await() }
             }
+            uploadedPhotos = photoResults.sumOf { it.first }
+            photoWarnings = photoResults.sumOf { it.second }
         }
 
         return Triple(pushedOps, uploadedPhotos, photoWarnings)

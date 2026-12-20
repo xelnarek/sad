@@ -27,32 +27,30 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.Fullscreen
-import androidx.compose.material.icons.filled.FullscreenExit
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.automirrored.outlined.List
+import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Fullscreen
+import androidx.compose.material.icons.outlined.FullscreenExit
+import androidx.compose.material.icons.outlined.Group
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.PhotoCamera
-import androidx.compose.material.icons.filled.Print
-import androidx.compose.material.icons.filled.QrCode2
-import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Summarize
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.filled.Sync
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.PhotoCamera
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.QrCode2
+import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Summarize
+import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.Sync
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -102,7 +100,7 @@ sealed class Screen(
     data object Scan : Screen(
         route = "scan",
         title = "SKANUJ",
-        icon = Icons.Filled.QrCodeScanner,
+        icon = Icons.Outlined.QrCodeScanner,
         accentColor = SegmentEmerald,
         barObsidianColor = BarScanObsidian,
         barGraphiteColor = BarScanGraphite,
@@ -111,7 +109,7 @@ sealed class Screen(
     data object Import : Screen(
         route = "import",
         title = "BUFOR",
-        icon = Icons.Filled.PhotoCamera,
+        icon = Icons.Outlined.PhotoCamera,
         accentColor = SegmentCyan,
         barObsidianColor = BarImportObsidian,
         barGraphiteColor = BarImportGraphite,
@@ -119,8 +117,8 @@ sealed class Screen(
     )
     data object Atypical : Screen(
         route = "t1",
-        title = "IMPORT",
-        icon = Icons.Filled.Description,
+        title = "T1/MRN",
+        icon = Icons.Outlined.Description,
         accentColor = SegmentAmber,
         barObsidianColor = BarT1Obsidian,
         barGraphiteColor = BarT1Graphite,
@@ -129,7 +127,7 @@ sealed class Screen(
     data object Database : Screen(
         route = "db",
         title = "BAZA",
-        icon = Icons.AutoMirrored.Filled.List,
+        icon = Icons.AutoMirrored.Outlined.List,
         accentColor = SegmentViolet,
         barObsidianColor = BarDbObsidian,
         barGraphiteColor = BarDbGraphite,
@@ -138,7 +136,7 @@ sealed class Screen(
     data object Summary : Screen(
         route = "summary",
         title = "RAPORT",
-        icon = Icons.Filled.Summarize,
+        icon = Icons.Outlined.Summarize,
         accentColor = SegmentCoral,
         barObsidianColor = BarReportObsidian,
         barGraphiteColor = BarReportGraphite,
@@ -147,7 +145,7 @@ sealed class Screen(
     data object WebAdmin : Screen(
         route = "web",
         title = "WEB",
-        icon = Icons.Filled.Language,
+        icon = Icons.Outlined.Language,
         accentColor = SegmentOrchid,
         barObsidianColor = BarWebObsidian,
         barGraphiteColor = BarWebGraphite,
@@ -209,7 +207,7 @@ fun SectorWidgetPanel(viewModel: AppViewModel, onClose: (() -> Unit)? = null) {
 
             if (onClose != null) {
                 IconButton(onClick = onClose, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.Filled.Close, contentDescription = "Zamknij panel", tint = TextSecondary, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Outlined.Close, contentDescription = "Zamknij panel", tint = TextSecondary, modifier = Modifier.size(18.dp))
                 }
             }
         }
@@ -255,7 +253,7 @@ fun SectorWidgetPanel(viewModel: AppViewModel, onClose: (() -> Unit)? = null) {
                                         letterSpacing = 0.4.sp
                                     )
                                     if (isComplete) {
-                                        Icon(Icons.Filled.Check, contentDescription = null, tint = MicroStatusLive, modifier = Modifier.size(12.dp))
+                                        Icon(Icons.Outlined.Check, contentDescription = null, tint = MicroStatusLive, modifier = Modifier.size(12.dp))
                                     }
                                 }
                                 Spacer(modifier = Modifier.height(6.dp))
@@ -449,46 +447,57 @@ fun MainScreen(
                                         onClick = { navigateTo(screen) },
                                         modifier = Modifier.testTag("paczki_tab_${screen.route}"),
                                         icon = {
-                                            BadgedBox(
-                                                badge = {
-                                                    if (badgeCount > 0) {
-                                                        Badge(
-                                                            containerColor = if (isSelected) ChromeBarText else ChromeBarElevated,
-                                                            contentColor = if (isSelected) ChromeBarSurface else ChromeBarText
-                                                        ) {
-                                                            Text(
-                                                                text = if (badgeCount > 99) "99+" else badgeCount.toString(),
-                                                                fontFamily = JetBrainsMonoFontFamily,
-                                                                fontSize = 9.sp,
-                                                                fontWeight = FontWeight.Bold
-                                                            )
+                                            Column(
+                                                horizontalAlignment = Alignment.CenterHorizontally,
+                                                verticalArrangement = Arrangement.spacedBy(3.dp)
+                                            ) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .width(24.dp)
+                                                        .height(2.dp)
+                                                        .background(if (isSelected) SteelAccent else Color.Transparent, RoundedCornerShape(1.dp))
+                                                )
+                                                BadgedBox(
+                                                    badge = {
+                                                        if (badgeCount > 0) {
+                                                            Badge(
+                                                                containerColor = if (isSelected) SteelAccent else SteelSurface2,
+                                                                contentColor = if (isSelected) SteelOnAccent else SteelTextPrimary
+                                                            ) {
+                                                                Text(
+                                                                    text = if (badgeCount > 99) "99+" else badgeCount.toString(),
+                                                                    fontFamily = JetBrainsMonoFontFamily,
+                                                                    fontSize = 9.sp,
+                                                                    fontWeight = FontWeight.SemiBold
+                                                                )
+                                                            }
                                                         }
                                                     }
+                                                ) {
+                                                    Icon(
+                                                        imageVector = screen.icon,
+                                                        contentDescription = screen.title,
+                                                        modifier = Modifier.size(22.dp)
+                                                    )
                                                 }
-                                            ) {
-                                                Icon(
-                                                    imageVector = screen.icon,
-                                                    contentDescription = screen.title,
-                                                    modifier = Modifier.size(20.dp)
-                                                )
                                             }
                                         },
                                         label = {
                                             Text(
                                                 text = screen.title,
                                                 fontSize = 10.sp,
-                                                fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Medium,
+                                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                                                 maxLines = 1,
                                                 softWrap = false,
                                                 overflow = TextOverflow.Ellipsis
                                             )
                                         },
                                         colors = NavigationBarItemDefaults.colors(
-                                            selectedIconColor = ChromeBarText,
-                                            selectedTextColor = ChromeBarText,
-                                            indicatorColor = ChromeBarIndicator,
-                                            unselectedIconColor = ChromeBarMuted,
-                                            unselectedTextColor = ChromeBarMuted
+                                            selectedIconColor = SteelAccent,
+                                            selectedTextColor = SteelTextPrimary,
+                                            indicatorColor = Color.Transparent,
+                                            unselectedIconColor = SteelTextMuted,
+                                            unselectedTextColor = SteelTextMuted
                                         )
                                     )
                                 }
@@ -514,28 +523,70 @@ fun MainScreen(
                             Spacer(Modifier.height(8.dp))
                             allItems.forEach { screen ->
                                 val isSelected = currentRoute == screen.route
+                                val badgeCount = when (screen) {
+                                    Screen.Import -> stagingCount
+                                    Screen.Database -> inboundCount
+                                    else -> 0
+                                }
                                 NavigationRailItem(
                                     selected = isSelected,
                                     modifier = Modifier.testTag("paczki_tab_${screen.route}"),
                                     onClick = { navigateTo(screen) },
                                     icon = {
-                                        Icon(
-                                            imageVector = screen.icon,
-                                            contentDescription = screen.title,
-                                            tint = if (isSelected) ChromeBarText else ChromeBarMuted
-                                        )
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .width(2.dp)
+                                                    .height(22.dp)
+                                                    .background(
+                                                        if (isSelected) SteelAccent else Color.Transparent,
+                                                        RoundedCornerShape(1.dp)
+                                                    )
+                                            )
+                                            BadgedBox(
+                                                badge = {
+                                                    if (badgeCount > 0) {
+                                                        Badge(
+                                                            containerColor = if (isSelected) SteelAccent else SteelSurface2,
+                                                            contentColor = if (isSelected) SteelOnAccent else SteelTextPrimary
+                                                        ) {
+                                                            Text(
+                                                                text = if (badgeCount > 99) "99+" else badgeCount.toString(),
+                                                                fontFamily = JetBrainsMonoFontFamily,
+                                                                fontSize = 9.sp,
+                                                                fontWeight = FontWeight.SemiBold
+                                                            )
+                                                        }
+                                                    }
+                                                }
+                                            ) {
+                                                Icon(
+                                                    imageVector = screen.icon,
+                                                    contentDescription = screen.title,
+                                                    modifier = Modifier.size(22.dp)
+                                                )
+                                            }
+                                        }
                                     },
                                     label = {
                                         Text(
                                             text = screen.title,
                                             fontSize = 10.sp,
-                                            fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Medium,
-                                            color = if (isSelected) ChromeBarText else ChromeBarMuted,
-                                            maxLines = 1
+                                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                                            maxLines = 1,
+                                            softWrap = false,
+                                            overflow = TextOverflow.Ellipsis
                                         )
                                     },
                                     colors = NavigationRailItemDefaults.colors(
-                                        indicatorColor = ChromeBarIndicator
+                                        selectedIconColor = SteelAccent,
+                                        selectedTextColor = SteelTextPrimary,
+                                        indicatorColor = Color.Transparent,
+                                        unselectedIconColor = SteelTextMuted,
+                                        unselectedTextColor = SteelTextMuted
                                     )
                                 )
                             }
@@ -614,7 +665,7 @@ fun MainScreen(
             title = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Icon(
-                        Icons.Filled.Group,
+                        Icons.Outlined.Group,
                         contentDescription = null,
                         tint = if (isLive) TextPrimary else MicroStatusError,
                         modifier = Modifier.size(20.dp)
@@ -763,7 +814,7 @@ fun MainScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Icon(Icons.Filled.Person, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Outlined.Person, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
                     Text("PROFIL I KONTO GOOGLE", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = TextPrimary)
                 }
             },
@@ -854,7 +905,7 @@ fun MainScreen(
                                         },
                                         modifier = Modifier.size(48.dp)
                                     ) {
-                                        Icon(Icons.Filled.Edit, contentDescription = "Edytuj e-mail", tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                                        Icon(Icons.Outlined.Edit, contentDescription = "Edytuj e-mail", tint = ChromePlatinum, modifier = Modifier.size(16.dp))
                                     }
                                 }
                             }
@@ -875,7 +926,7 @@ fun MainScreen(
                             .fillMaxWidth()
                             .height(48.dp)
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                        Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text("PRZEŁĄCZ OPERATORA (CHMURA LIVE)", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                     }
@@ -1004,7 +1055,7 @@ private fun PaczkiSingleTopBar(
                         fontSize = 13.sp
                     )
                 },
-                leadingIcon = { Icon(Icons.Filled.Print, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
+                leadingIcon = { Icon(Icons.Outlined.Print, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
                 onClick = {
                     showZebraMenu = false
                     viewModel.openPrinterConfigDialog()
@@ -1012,7 +1063,7 @@ private fun PaczkiSingleTopBar(
             )
             DropdownMenuItem(
                 text = { Text("Kody i etykiety Zebra", color = TextPrimary, fontSize = 13.sp) },
-                leadingIcon = { Icon(Icons.Filled.QrCode2, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
+                leadingIcon = { Icon(Icons.Outlined.QrCode2, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
                 onClick = {
                     showZebraMenu = false
                     viewModel.openManualPrintEditor()
@@ -1022,7 +1073,7 @@ private fun PaczkiSingleTopBar(
         overflowMenuContent = {
             DropdownMenuItem(
                 text = { Text("Ustawienia", color = TextPrimary, fontSize = 13.sp) },
-                leadingIcon = { Icon(Icons.Filled.Settings, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
+                leadingIcon = { Icon(Icons.Outlined.Settings, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
                 onClick = {
                     showOverflowMenu = false
                     onOpenSettings()
@@ -1031,7 +1082,7 @@ private fun PaczkiSingleTopBar(
             )
             DropdownMenuItem(
                 text = { Text("Historia zdarzeń", color = TextPrimary, fontSize = 13.sp) },
-                leadingIcon = { Icon(Icons.Filled.History, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
+                leadingIcon = { Icon(Icons.Outlined.History, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
                 onClick = {
                     showOverflowMenu = false
                     onOpenAuditLog()
@@ -1039,7 +1090,7 @@ private fun PaczkiSingleTopBar(
             )
             DropdownMenuItem(
                 text = { Text(if (showSectorWidget) "Ukryj statystyki sektorów" else "Statystyki sektorów", color = TextPrimary, fontSize = 13.sp) },
-                leadingIcon = { Icon(Icons.Filled.BarChart, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
+                leadingIcon = { Icon(Icons.Outlined.BarChart, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
                 onClick = {
                     showOverflowMenu = false
                     onToggleSectorWidget()
@@ -1049,7 +1100,7 @@ private fun PaczkiSingleTopBar(
                 text = { Text(if (isFullScreen) "Wyjdź z pełnego ekranu" else "Pełny ekran", color = TextPrimary, fontSize = 13.sp) },
                 leadingIcon = {
                     Icon(
-                        if (isFullScreen) Icons.Filled.FullscreenExit else Icons.Filled.Fullscreen,
+                        if (isFullScreen) Icons.Outlined.FullscreenExit else Icons.Outlined.Fullscreen,
                         contentDescription = null,
                         tint = TextSecondary,
                         modifier = Modifier.size(18.dp)
@@ -1062,7 +1113,7 @@ private fun PaczkiSingleTopBar(
             )
             DropdownMenuItem(
                 text = { Text("Panel WWW (Control Tower)", color = TextPrimary, fontSize = 13.sp) },
-                leadingIcon = { Icon(Icons.Filled.Language, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
+                leadingIcon = { Icon(Icons.Outlined.Language, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
                 onClick = {
                     showOverflowMenu = false
                     onOpenWebAdmin()
@@ -1071,7 +1122,7 @@ private fun PaczkiSingleTopBar(
             )
             DropdownMenuItem(
                 text = { Text("Profil i konto Google", color = TextPrimary, fontSize = 13.sp) },
-                leadingIcon = { Icon(Icons.Filled.Person, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
+                leadingIcon = { Icon(Icons.Outlined.Person, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
                 onClick = {
                     showOverflowMenu = false
                     onOpenProfile()
@@ -1080,7 +1131,7 @@ private fun PaczkiSingleTopBar(
             HorizontalDivider(color = BorderDark)
             DropdownMenuItem(
                 text = { Text("Przełącz na Global", color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) },
-                leadingIcon = { Icon(Icons.Filled.SwapHoriz, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(18.dp)) },
+                leadingIcon = { Icon(Icons.Outlined.SwapHoriz, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(18.dp)) },
                 onClick = {
                     showOverflowMenu = false
                     onSwitchToGlobal()
@@ -1089,7 +1140,7 @@ private fun PaczkiSingleTopBar(
             )
             DropdownMenuItem(
                 text = { Text("Wyloguj", color = MicroStatusError, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) },
-                leadingIcon = { Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(18.dp)) },
+                leadingIcon = { Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(18.dp)) },
                 onClick = {
                     showOverflowMenu = false
                     onLogout()
@@ -1181,18 +1232,17 @@ private fun PaczkiInlineSyncBanner(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 4.dp)
-                .shadow(3.dp, RoundedCornerShape(9.dp), ambientColor = Color.Black.copy(alpha = 0.28f))
-                .clip(RoundedCornerShape(9.dp))
+                .clip(RoundedCornerShape(10.dp))
                 .background(SurfaceDark)
-                .border(1.dp, bannerAccent.copy(alpha = 0.65f), RoundedCornerShape(9.dp))
+                .border(1.dp, bannerAccent.copy(alpha = 0.55f), RoundedCornerShape(10.dp))
                 .clickable(onClick = onOpenOnlineUsers)
-                .padding(horizontal = 8.dp, vertical = 4.dp)
+                .padding(horizontal = 10.dp, vertical = 6.dp)
                 .testTag(if (totalPendingSyncCount > 0) "offline_queue_banner" else "inline_cloud_diagnostic_banner"),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Icon(
-                imageVector = if (bannerAccent == MicroStatusError) Icons.Filled.Warning else Icons.Filled.Sync,
+                imageVector = if (bannerAccent == MicroStatusError) Icons.Outlined.Warning else Icons.Outlined.Sync,
                 contentDescription = "Diagnostyka chmury",
                 tint = bannerAccent,
                 modifier = Modifier.size(15.dp)

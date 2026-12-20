@@ -8,12 +8,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Assessment
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.outlined.Assessment
+import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -101,7 +101,7 @@ internal fun GateEditDossierDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Filled.Edit, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Outlined.Edit, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text("KARTOTEKA PRZESYŁKI CFS", color = ChromePlatinum, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
                         Text("Przesyłka ${delivery.reference} • ${delivery.kind.name}", color = TextMuted, fontSize = 10.5.sp)
@@ -333,7 +333,7 @@ internal fun GateCirReportDialog(
         shape = RoundedCornerShape(18.dp),
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Filled.Checklist, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(22.dp))
+                Icon(Icons.Outlined.Checklist, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(22.dp))
                 Column {
                     Text("RAPORT C.I.R.", color = ChromePlatinum, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
                     Text("Kontrola stanu przesyłki ${delivery.reference}", color = TextMuted, fontSize = 10.5.sp)
@@ -402,7 +402,7 @@ internal fun GateAdminReportDialog(
         shape = RoundedCornerShape(18.dp),
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Filled.Assessment, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(22.dp))
+                Icon(Icons.Outlined.Assessment, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(22.dp))
                 Column {
                     Text("DANE RAPORTU ADMINISTRACJI", color = ChromePlatinum, fontWeight = FontWeight.ExtraBold, fontSize = 13.5.sp)
                     Text("Weryfikacja 100% i przekazanie do spedycji", color = TextMuted, fontSize = 10.5.sp)
@@ -454,7 +454,7 @@ internal fun GateAdminReportDialog(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Filled.Warning, contentDescription = null, tint = MicroStatusWarning, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.Warning, contentDescription = null, tint = MicroStatusWarning, modifier = Modifier.size(16.dp))
                         Text(
                             text = "Rozbieżność ilościowa ($sign$unitDiscrepancy szt.) zostanie uwzględniona w raporcie.",
                             color = MicroStatusWarning,
@@ -506,7 +506,7 @@ internal fun GateRelocateDeliveryDialog(
         shape = RoundedCornerShape(18.dp),
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Filled.SwapHoriz, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(22.dp))
+                Icon(Icons.Outlined.SwapHoriz, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(22.dp))
                 Column {
                     Text("ZMIEŃ LOKACJĘ MAGAZYNOWĄ", color = ChromePlatinum, fontWeight = FontWeight.ExtraBold, fontSize = 13.5.sp)
                     Text("Przesyłka ${delivery.reference} • Obecnie: ${delivery.alley}", color = TextMuted, fontSize = 10.5.sp)
@@ -606,7 +606,7 @@ internal fun GateUnitSealDialog(
         shape = RoundedCornerShape(18.dp),
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Filled.Lock, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
+                Icon(Icons.Outlined.Lock, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
                 Column {
                     Text("PLOMBA I PARAMETRY PALETY", color = ChromePlatinum, fontWeight = FontWeight.ExtraBold, fontSize = 13.5.sp)
                     Text(
@@ -656,7 +656,7 @@ internal fun GateUnitSealDialog(
                     GateTextField(
                         value = packageCount,
                         onValueChange = { packageCount = it.filter(Char::isDigit) },
-                        label = "Ilość opakowań",
+                        label = "Liczba opakowań",
                         modifier = Modifier.weight(1f),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                     )

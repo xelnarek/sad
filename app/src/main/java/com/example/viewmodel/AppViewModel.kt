@@ -1377,7 +1377,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
         val cleanOld = renameFrom?.trim()?.takeIf { it.isNotBlank() }
         val isRenaming = cleanOld != null && !cleanOld.equals(cleanNew, ignoreCase = true)
-        if (cleanOld != null && hasOperatorPin(cleanOld) && !isAdmin() && (isRenaming || updatePin)) {
+        if (cleanOld != null && hasOperatorPin(cleanOld) && (isRenaming || updatePin)) {
             val supplied = currentPin?.trim().orEmpty()
             if (supplied.length != 4 || !verifyOperatorPin(cleanOld, supplied)) {
                 return false

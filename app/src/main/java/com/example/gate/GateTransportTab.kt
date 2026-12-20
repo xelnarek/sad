@@ -34,15 +34,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.ConfirmationNumber
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.DirectionsCar
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.LocalShipping
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Warehouse
+import androidx.compose.material.icons.automirrored.outlined.ExitToApp
+import androidx.compose.material.icons.outlined.Block
+import androidx.compose.material.icons.outlined.ConfirmationNumber
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.DirectionsCar
+import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.LocalShipping
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Warehouse
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
@@ -230,7 +230,7 @@ internal fun GateTransportTab(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Icon(Icons.Filled.Schedule, contentDescription = null, tint = MicroStatusLive, modifier = Modifier.size(16.dp))
+                                Icon(Icons.Outlined.Schedule, contentDescription = null, tint = MicroStatusLive, modifier = Modifier.size(16.dp))
                                 Text(
                                     text = "Najbliższy wolny slot: ${nearestFreeSlot.ramp} • ${formatSlotRange(nearestFreeSlot.startTime, nearestFreeSlot.endTime)}",
                                     color = ChromePlatinum,
@@ -362,7 +362,7 @@ internal fun GateTransportTab(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(Icons.Filled.Schedule, contentDescription = null, tint = MicroStatusLive, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.Schedule, contentDescription = null, tint = MicroStatusLive, modifier = Modifier.size(16.dp))
                         Text(
                             text = "Najbliższa wolna rampa: ${nearestFreeSlot.ramp} • ${formatSlotRange(nearestFreeSlot.startTime, nearestFreeSlot.endTime)}",
                             color = TextSecondary,
@@ -392,7 +392,7 @@ internal fun GateTransportTab(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(Icons.Filled.LocalShipping, contentDescription = null, tint = TextMuted, modifier = Modifier.size(30.dp))
+                        Icon(Icons.Outlined.LocalShipping, contentDescription = null, tint = TextMuted, modifier = Modifier.size(30.dp))
                         Text(
                             text = when (workSegment) {
                                 GateWorkSegment.PENDING -> "Brak pojazdów oczekujących na bramie"
@@ -643,7 +643,7 @@ private fun GateTransportSegmentCard(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.weight(1f)
             ) {
-                Icon(Icons.Filled.DirectionsCar, contentDescription = null, tint = statusColor, modifier = Modifier.size(18.dp))
+                Icon(Icons.Outlined.DirectionsCar, contentDescription = null, tint = statusColor, modifier = Modifier.size(18.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = visit.licensePlate,
@@ -680,7 +680,7 @@ private fun GateTransportSegmentCard(
                         .testTag("gate_transport_delete_${visit.id}")
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.DeleteOutline,
+                        imageVector = Icons.Outlined.DeleteOutline,
                         contentDescription = "Usuń transport ${visit.licensePlate}",
                         tint = MicroStatusError,
                         modifier = Modifier.size(18.dp)
@@ -705,7 +705,7 @@ private fun GateTransportSegmentCard(
             )
             if (visit.referenceNumber.isNotBlank()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.ConfirmationNumber, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(13.dp))
+                    Icon(Icons.Outlined.ConfirmationNumber, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(13.dp))
                     Text(visit.referenceNumber, color = ChromePlatinum, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                 }
             }
@@ -744,7 +744,7 @@ private fun GateTransportSegmentCard(
                         label = "POŁĄCZ PAKIET",
                         accent = ButtonPrimaryBg,
                         filled = true,
-                        icon = Icons.Filled.Link,
+                        icon = Icons.Outlined.Link,
                         enabled = !busy,
                         onClick = { onConfirmSuggestedLink(delivery, dispatch) }
                     )
@@ -772,7 +772,7 @@ private fun GateTransportSegmentCard(
                         label = "NA RAMPĘ",
                         accent = ButtonPrimaryBg,
                         filled = true,
-                        icon = Icons.Filled.Warehouse,
+                        icon = Icons.Outlined.Warehouse,
                         enabled = !busy,
                         modifier = Modifier.weight(1.1f),
                         testTagName = "gate_transport_assign_ramp_${visit.id}",
@@ -782,7 +782,7 @@ private fun GateTransportSegmentCard(
                 GateQuickActionButton(
                     label = if (delivery != null || dispatch != null) "ZMIEŃ POW." else "POWIĄŻ",
                     accent = ChromeSilver,
-                    icon = Icons.Filled.Link,
+                    icon = Icons.Outlined.Link,
                     enabled = !busy,
                     modifier = Modifier.weight(0.95f),
                     testTagName = "gate_transport_link_${visit.id}",
@@ -792,7 +792,7 @@ private fun GateTransportSegmentCard(
                     GateQuickActionButton(
                         label = "BLOKUJ",
                         accent = MicroStatusWarning,
-                        icon = Icons.Filled.Block,
+                        icon = Icons.Outlined.Block,
                         enabled = !busy,
                         modifier = Modifier.weight(0.85f),
                         testTagName = "gate_transport_block_${visit.id}",
@@ -802,7 +802,7 @@ private fun GateTransportSegmentCard(
                 GateQuickActionButton(
                     label = "WYJAZD",
                     accent = MicroStatusError,
-                    icon = Icons.AutoMirrored.Filled.ExitToApp,
+                    icon = Icons.AutoMirrored.Outlined.ExitToApp,
                     enabled = !busy,
                     modifier = Modifier.weight(0.9f),
                     testTagName = "gate_transport_checkout_${visit.id}",

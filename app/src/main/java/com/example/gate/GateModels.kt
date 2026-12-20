@@ -40,12 +40,12 @@ enum class GatePhotoCategory(val label: String) {
 }
 
 enum class GateTab(val title: String) {
-    DASHBOARD("PULPIT"),
-    DELIVERIES("DOSTAWY"),
-    DISPATCHES("WYDANIA"),
-    REGISTRY("STANY / SLOTY"),
-    TRANSPORT("TRANSPORT"),
-    TEAM_AND_LOG("LOG / ROLE")
+    DASHBOARD("Pulpit"),
+    DELIVERIES("Dostawy"),
+    DISPATCHES("Wydania"),
+    REGISTRY("Stany"),
+    TRANSPORT("Brama"),
+    TEAM_AND_LOG("Zespół i log")
 }
 
 enum class GateDeliveryModeFilter(val label: String) {
@@ -538,10 +538,7 @@ fun computeGlobalDashboardSummary(
     // Export completed (either closedAt != null OR actualUnits >= plannedUnits && plannedUnits > 0) without admin report
     // Demo/test deliveries never fire production alerts
     val liveExportDeliveries = exportDeliveries.filterNot { it.isDemoOrTest() }
-    val unreportedExports = liveExportDeliveries.filter { d ->
-        val isFormingDone = d.closedAt != null || (d.plannedUnits > 0 && d.actualUnits >= d.plannedUnits)
-        isFormingDone && d.reportSentAt == null
-    }
+    val unreportedExports = liveExportDeliveries.filter { isExportMissingReport(it) }
     val dateFmt = gateSummaryIsoDateFormat.get()!!
     val timeFmt = gateSummaryTimeFormat.get()!!
     val unreportedAlerts = unreportedExports.map { d ->
@@ -718,6 +715,12 @@ fun findNearestFreeSlot(
         if (candidate != null) return candidate
     }
     return null
+}
+
+fun isExportMissingReport(delivery: GateDelivery): Boolean {
+    if (delivery.kind != GateDeliveryKind.EXPORT || delivery.isDemoOrTest()) return false
+    val isFormingDone = delivery.closedAt != null || (delivery.plannedUnits > 0 && delivery.actualUnits >= delivery.plannedUnits)
+    return isFormingDone && delivery.reportSentAt == null
 }
 
 fun computeDeliveryTimeliness(

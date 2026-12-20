@@ -1,5 +1,6 @@
 package com.example
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.os.Build
 import android.os.Bundle
 import android.view.Display
@@ -109,7 +110,7 @@ class MainActivity : ComponentActivity() {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val context = LocalContext.current
                     val coroutineScope = androidx.compose.runtime.rememberCoroutineScope()
-                    val isLoggedIn by appViewModel.isLoggedIn.collectAsState()
+                    val isLoggedIn by appViewModel.isLoggedIn.collectAsStateWithLifecycle()
                     var selectedModule by rememberSaveable { mutableStateOf(appViewModel.getSavedWorkspaceModule()) }
                     var hasExplicitlyLoggedOut by rememberSaveable { mutableStateOf(false) }
 
@@ -166,22 +167,22 @@ class MainActivity : ComponentActivity() {
                     ) { workspaceState ->
                         if (workspaceState != "LOGIN") {
                             if (workspaceState == "GATE") {
-                            val gateRolesRev by appViewModel.gateRolesRevision.collectAsState()
-                            val activeUser by appViewModel.activeUser.collectAsState()
-                            val userEmail by appViewModel.userEmail.collectAsState()
-                            val isAdmin by appViewModel.isAdminState.collectAsState()
-                            val allowedUsers by appViewModel.allowedUsers.collectAsState()
-                            val zebraConfig by appViewModel.zebraConfig.collectAsState()
-                            val zebraTemplates by appViewModel.labelTemplates.collectAsState()
-                            val activePrintDraft by appViewModel.activePrintDraft.collectAsState()
-                            val showPrinterConfigDialog by appViewModel.showPrinterConfigDialog.collectAsState()
-                            val printerStatus by appViewModel.printerStatus.collectAsState()
-                            val audioEnabled by appViewModel.audioEnabled.collectAsState()
-                            val activeUsersCount by appViewModel.activeUsersCount.collectAsState()
-                            val isNetworkOnline by appViewModel.isNetworkOnline.collectAsState()
-                            val networkTransportInfo by appViewModel.networkTransportInfo.collectAsState()
-                            val cloudConnectionStatus by appViewModel.cloudConnectionStatus.collectAsState()
-                            val onlineUsersList by appViewModel.onlineUsersList.collectAsState()
+                            val gateRolesRev by appViewModel.gateRolesRevision.collectAsStateWithLifecycle()
+                            val activeUser by appViewModel.activeUser.collectAsStateWithLifecycle()
+                            val userEmail by appViewModel.userEmail.collectAsStateWithLifecycle()
+                            val isAdmin by appViewModel.isAdminState.collectAsStateWithLifecycle()
+                            val allowedUsers by appViewModel.allowedUsers.collectAsStateWithLifecycle()
+                            val zebraConfig by appViewModel.zebraConfig.collectAsStateWithLifecycle()
+                            val zebraTemplates by appViewModel.labelTemplates.collectAsStateWithLifecycle()
+                            val activePrintDraft by appViewModel.activePrintDraft.collectAsStateWithLifecycle()
+                            val showPrinterConfigDialog by appViewModel.showPrinterConfigDialog.collectAsStateWithLifecycle()
+                            val printerStatus by appViewModel.printerStatus.collectAsStateWithLifecycle()
+                            val audioEnabled by appViewModel.audioEnabled.collectAsStateWithLifecycle()
+                            val activeUsersCount by appViewModel.activeUsersCount.collectAsStateWithLifecycle()
+                            val isNetworkOnline by appViewModel.isNetworkOnline.collectAsStateWithLifecycle()
+                            val networkTransportInfo by appViewModel.networkTransportInfo.collectAsStateWithLifecycle()
+                            val cloudConnectionStatus by appViewModel.cloudConnectionStatus.collectAsStateWithLifecycle()
+                            val onlineUsersList by appViewModel.onlineUsersList.collectAsStateWithLifecycle()
                             var showGateSettingsSheet by remember { mutableStateOf(false) }
 
                             val usersList = remember(allowedUsers, activeUser) {

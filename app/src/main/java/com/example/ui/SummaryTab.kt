@@ -1,5 +1,6 @@
 package com.example.ui
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -30,27 +31,27 @@ import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Sync
-import androidx.compose.material.icons.filled.Upload
-import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.outlined.Upload
+import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
@@ -93,16 +94,16 @@ fun SummaryTab(
     viewModel: AppViewModel,
     onOpenSettings: () -> Unit = {}
 ) {
-    val inboundPackages by viewModel.inboundPackages.collectAsState()
-    val historyPackages by viewModel.historyPackages.collectAsState()
-    val isGeneratingAuditPdf by viewModel.isGeneratingAuditPdf.collectAsState()
-    val isSendingReportEmail by viewModel.isSendingReportEmail.collectAsState()
+    val inboundPackages by viewModel.inboundPackages.collectAsStateWithLifecycle()
+    val historyPackages by viewModel.historyPackages.collectAsStateWithLifecycle()
+    val isGeneratingAuditPdf by viewModel.isGeneratingAuditPdf.collectAsStateWithLifecycle()
+    val isSendingReportEmail by viewModel.isSendingReportEmail.collectAsStateWithLifecycle()
 
-    val activeUser by viewModel.activeUser.collectAsState()
-    val isNetworkOnline by viewModel.isNetworkOnline.collectAsState()
-    val cloudConnectionStatus by viewModel.cloudConnectionStatus.collectAsState()
-    val cloudDiagnosticError by viewModel.cloudDiagnosticError.collectAsState()
-    val cooldownUntilMs by viewModel.aiCooldownUntilMs.collectAsState()
+    val activeUser by viewModel.activeUser.collectAsStateWithLifecycle()
+    val isNetworkOnline by viewModel.isNetworkOnline.collectAsStateWithLifecycle()
+    val cloudConnectionStatus by viewModel.cloudConnectionStatus.collectAsStateWithLifecycle()
+    val cloudDiagnosticError by viewModel.cloudDiagnosticError.collectAsStateWithLifecycle()
+    val cooldownUntilMs by viewModel.aiCooldownUntilMs.collectAsStateWithLifecycle()
     val cloudAuthScope = rememberCoroutineScope()
 
     val totalPackages = remember(inboundPackages, historyPackages) { inboundPackages.size + historyPackages.size }
@@ -116,9 +117,9 @@ fun SummaryTab(
     }
     val sectorGroups = remember(historyPackages) { historyPackages.groupBy { it.dest } }
 
-    val isAdmin by viewModel.isAdminState.collectAsState()
-    val userEmail by viewModel.userEmail.collectAsState()
-    val imapUserVal by viewModel.imapUser.collectAsState()
+    val isAdmin by viewModel.isAdminState.collectAsStateWithLifecycle()
+    val userEmail by viewModel.userEmail.collectAsStateWithLifecycle()
+    val imapUserVal by viewModel.imapUser.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var jsonImportText by remember { mutableStateOf("") }
     var showImportModal by remember { mutableStateOf(false) }
@@ -220,11 +221,11 @@ fun SummaryTab(
         }
 
         item(key = "summary_network") {
-            val networkTransportInfo by viewModel.networkTransportInfo.collectAsState()
-            val realtimeStreamsHealth by viewModel.realtimeStreamsHealth.collectAsState()
-            val pendingLocalPackageSyncCount by viewModel.pendingLocalPackageSyncCount.collectAsState()
-            val pendingAtypicalCount by viewModel.atypicalViewModel.pendingCount.collectAsState()
-            val activeUsersCount by viewModel.activeUsersCount.collectAsState()
+            val networkTransportInfo by viewModel.networkTransportInfo.collectAsStateWithLifecycle()
+            val realtimeStreamsHealth by viewModel.realtimeStreamsHealth.collectAsStateWithLifecycle()
+            val pendingLocalPackageSyncCount by viewModel.pendingLocalPackageSyncCount.collectAsStateWithLifecycle()
+            val pendingAtypicalCount by viewModel.atypicalViewModel.pendingCount.collectAsStateWithLifecycle()
+            val activeUsersCount by viewModel.activeUsersCount.collectAsStateWithLifecycle()
 
             Text(
                 "Analityka i Diagnostyka Engine",
@@ -392,7 +393,7 @@ fun SummaryTab(
 
         item(key = "summary_diag") {
             // Diagnostics Panel
-            val testResults by viewModel.testResults.collectAsState()
+            val testResults by viewModel.testResults.collectAsStateWithLifecycle()
             val isDiagRunning = remember(testResults) { testResults.any { it.status == "RUNNING" } }
             Box(
                 modifier = Modifier
@@ -457,7 +458,7 @@ fun SummaryTab(
                                     .weight(1f)
                                     .height(48.dp)
                             ) {
-                                Icon(Icons.Filled.History, null, tint = SegmentCoral, modifier = Modifier.size(15.dp))
+                                Icon(Icons.Outlined.History, null, tint = SegmentCoral, modifier = Modifier.size(15.dp))
                                 Spacer(modifier = Modifier.width(5.dp))
                                 Text("REJESTR AUDYTU", fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
                             }
@@ -473,7 +474,7 @@ fun SummaryTab(
                                 shape = RoundedCornerShape(10.dp),
                                 modifier = Modifier.weight(1f).height(48.dp)
                             ) {
-                                Icon(Icons.Filled.PlayArrow, null, tint = OnNeonInk, modifier = Modifier.size(15.dp))
+                                Icon(Icons.Outlined.PlayArrow, null, tint = OnNeonInk, modifier = Modifier.size(15.dp))
                                 Spacer(modifier = Modifier.width(5.dp))
                                 Text(
                                     if (isDiagRunning) "TESTOWANIE..." else "TESTY",
@@ -627,7 +628,7 @@ fun SummaryTab(
 
         item(key = "summary_access") {
             // User Management Panel
-            val allowedUsers by viewModel.allowedUsers.collectAsState()
+            val allowedUsers by viewModel.allowedUsers.collectAsStateWithLifecycle()
             val canManageWorkspace = isAdmin || cloudConnectionStatus == "LIVE" || !userEmail.isNullOrBlank()
             Column(
                 modifier = Modifier
@@ -649,7 +650,7 @@ fun SummaryTab(
                         modifier = Modifier.weight(1f)
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.Person,
+                            imageVector = Icons.Outlined.Person,
                             contentDescription = "User Mgmt",
                             tint = ChromePlatinum,
                             modifier = Modifier.size(20.dp)
@@ -694,7 +695,7 @@ fun SummaryTab(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                Icon(Icons.Filled.Person, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(14.dp))
+                                Icon(Icons.Outlined.Person, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(14.dp))
                                 Text(user, color = TextPrimary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                                 if (canManageWorkspace && user != "Użytkownik" && user != "Użytkownik2") {
                                     IconButton(
@@ -702,7 +703,7 @@ fun SummaryTab(
                                         modifier = Modifier.size(48.dp)
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Filled.Delete,
+                                            imageVector = Icons.Outlined.Delete,
                                             contentDescription = "Usuń użytkownika $user",
                                             tint = MicroStatusError,
                                             modifier = Modifier.size(16.dp)
@@ -777,7 +778,7 @@ fun SummaryTab(
                         modifier = Modifier.weight(1f)
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.Code,
+                            imageVector = Icons.Outlined.Code,
                             contentDescription = "Code Decrypt",
                             tint = ChromePlatinum,
                             modifier = Modifier.size(20.dp)
@@ -810,7 +811,7 @@ fun SummaryTab(
                         modifier = Modifier.weight(1.3f).height(48.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Filled.ContentCopy, null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.ContentCopy, null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text("KOPIUJ KOD I BAZĘ", fontSize = 10.5.sp, color = OnNeonInk, fontWeight = FontWeight.Bold)
                     }
@@ -823,7 +824,7 @@ fun SummaryTab(
                         modifier = Modifier.weight(1f).height(48.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Filled.Visibility, null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.Visibility, null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(5.dp))
                         Text("PODGLĄD", fontSize = 10.5.sp, color = ChromePlatinum, fontWeight = FontWeight.Bold)
                     }
@@ -835,7 +836,7 @@ fun SummaryTab(
 
         item(key = "summary_reports") {
             // Centrum Raportów (Unified Dark Slate Card with Shimmer/Pulse Processing)
-            val isReportProcessing by viewModel.isReportProcessing.collectAsState()
+            val isReportProcessing by viewModel.isReportProcessing.collectAsStateWithLifecycle()
             val isReportBusy = isReportProcessing || isSendingReportEmail
             Box(
                 modifier = Modifier
@@ -904,7 +905,7 @@ fun SummaryTab(
                             shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
                         ) {
-                            Icon(Icons.Filled.Email, null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.Email, null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 if (isSendingReportEmail) "PRZYGOTOWANIE..." else "WYŚLIJ RAPORT E-MAIL",
@@ -929,7 +930,7 @@ fun SummaryTab(
                             shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
                         ) {
-                            Icon(Icons.Filled.Download, null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.Download, null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 if (isSendingReportEmail) "GENEROWANIE..." else "WYŚLIJ CSV E-MAIL",
@@ -951,7 +952,7 @@ fun SummaryTab(
                             shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp)
                         ) {
-                            Icon(Icons.Filled.ContentCopy, null, tint = ChromeSilver, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.ContentCopy, null, tint = ChromeSilver, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(5.dp))
                             Text("KOPIUJ TEKST", fontSize = 9.5.sp, color = TextPrimary, fontWeight = FontWeight.Bold)
                         }
@@ -969,7 +970,7 @@ fun SummaryTab(
                             shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp)
                         ) {
-                            Icon(Icons.Filled.Download, null, tint = ChromePlatinum, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.Download, null, tint = ChromePlatinum, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(5.dp))
                             Text("KOPIA JSON", fontSize = 9.5.sp, color = TextPrimary, fontWeight = FontWeight.Bold)
                         }
@@ -981,7 +982,7 @@ fun SummaryTab(
                             shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp)
                         ) {
-                            Icon(Icons.Filled.Upload, null, tint = ChromeSilver, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.Upload, null, tint = ChromeSilver, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(5.dp))
                             Text("PRZYWRÓĆ", fontSize = 9.5.sp, color = TextPrimary, fontWeight = FontWeight.Bold)
                         }
@@ -1039,7 +1040,7 @@ fun SummaryTab(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
+                            Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
                             Text(
                                 "AUDYT: BASELINE vs OBECNA WERSJA (18 STRON)",
                                 color = TextPrimary,
@@ -1075,7 +1076,7 @@ fun SummaryTab(
                             shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
                         ) {
-                            Icon(Icons.Filled.Download, null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.Download, null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(5.dp))
                             Text(if (isGeneratingAuditPdf) "TWORZENIE..." else "POBIERZ MASTER PDF", fontSize = 10.5.sp, color = OnNeonInk, fontWeight = FontWeight.Bold, maxLines = 1)
                         }
@@ -1092,7 +1093,7 @@ fun SummaryTab(
                             shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
                         ) {
-                            Icon(Icons.Filled.Email, null, tint = TextPrimary, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.Email, null, tint = TextPrimary, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(5.dp))
                             Text(if (isSendingReportEmail) "WYSYŁANIE..." else "WYŚLIJ NA E-MAIL", fontSize = 10.sp, color = TextPrimary, fontWeight = FontWeight.Bold)
                         }
@@ -1150,12 +1151,6 @@ fun SummaryTab(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 3.5.dp)
-                        .shadow(
-                            elevation = 3.dp,
-                            shape = RoundedCornerShape(12.dp),
-                            ambientColor = Color.Black.copy(alpha = 0.25f),
-                            spotColor = Color.Black.copy(alpha = 0.30f)
-                        )
                         .clip(RoundedCornerShape(12.dp))
                         .background(SurfaceDark)
                         .border(1.dp, BorderDark, RoundedCornerShape(12.dp)),
@@ -1203,12 +1198,6 @@ fun SummaryTab(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 48.dp)
-                    .shadow(
-                        elevation = 3.dp,
-                        shape = RoundedCornerShape(12.dp),
-                        ambientColor = Color.Black.copy(alpha = 0.25f),
-                        spotColor = Color.Black.copy(alpha = 0.30f)
-                    )
                     .clip(RoundedCornerShape(12.dp))
                     .background(SurfaceDark)
                     .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
@@ -1280,7 +1269,7 @@ fun SummaryTab(
             onDismissRequest = { showDecryptedCodeModal = false },
             title = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(Icons.Filled.Code, null, tint = ChromePlatinum)
+                    Icon(Icons.Outlined.Code, null, tint = ChromePlatinum)
                     Text("ODSZYFROWANY KOD I MANIFEST APKI", fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 }
             },
@@ -1327,8 +1316,8 @@ fun SummaryTab(
     }
 
     if (showSummaryUsersDialog) {
-        val activeUsersCount by viewModel.activeUsersCount.collectAsState()
-        val onlineUsersList by viewModel.onlineUsersList.collectAsState()
+        val activeUsersCount by viewModel.activeUsersCount.collectAsStateWithLifecycle()
+        val onlineUsersList by viewModel.onlineUsersList.collectAsStateWithLifecycle()
         val isLive = cloudConnectionStatus == "LIVE"
         val summaryNeedsAuthRecovery = com.example.ui.components.hasAuthOrPermissionDiagnostic(
             cloudConnectionStatus = cloudConnectionStatus,

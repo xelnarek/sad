@@ -17,16 +17,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.AddBox
-import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.LocalShipping
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Verified
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.CameraAlt
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -186,12 +184,6 @@ internal fun GateDeliveryDossierModal(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .shadow(
-                            elevation = 4.dp,
-                            shape = RoundedCornerShape(14.dp),
-                            ambientColor = Color.Black.copy(alpha = 0.28f),
-                            spotColor = Color.Black.copy(alpha = 0.34f)
-                        )
                         .clip(RoundedCornerShape(14.dp))
                         .background(SurfaceDark)
                         .border(1.dp, BorderDark, RoundedCornerShape(14.dp))
@@ -216,7 +208,7 @@ internal fun GateDeliveryDossierModal(
                                 .height(48.dp)
                                 .testTag("gate_dossier_back_button")
                         ) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Wróć do listy", modifier = Modifier.size(16.dp))
+                            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Wróć do listy", modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
                             Text("LISTA", fontSize = 11.sp, fontWeight = FontWeight.Black)
                         }
@@ -241,7 +233,7 @@ internal fun GateDeliveryDossierModal(
                                     .testTag("gate_delete_selected_delivery_button")
                             ) {
                                 Icon(
-                                    imageVector = Icons.Filled.DeleteOutline,
+                                    imageVector = Icons.Outlined.DeleteOutline,
                                     contentDescription = "Usuń przesyłkę ${delivery.reference}",
                                     tint = MicroStatusError,
                                     modifier = Modifier.size(19.dp)
@@ -274,12 +266,6 @@ internal fun GateDeliveryDossierModal(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .shadow(
-                            elevation = 3.dp,
-                            shape = RoundedCornerShape(12.dp),
-                            ambientColor = Color.Black.copy(alpha = 0.25f),
-                            spotColor = Color.Black.copy(alpha = 0.30f)
-                        )
                         .clip(RoundedCornerShape(12.dp))
                         .background(SurfaceInput)
                         .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
@@ -366,7 +352,7 @@ internal fun GateDeliveryDossierModal(
                                                 .height(48.dp)
                                                 .testTag("gate_assign_delivery_slot_btn")
                                         ) {
-                                            Icon(Icons.Filled.Schedule, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                                            Icon(Icons.Outlined.Schedule, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
                                             Spacer(Modifier.width(6.dp))
                                             Text(
                                                 text = if (delivery.slotStartTime != null) "ZMIEŃ OKNO CZASOWE RAMPY" else "ZAREZERWUJ SLOT RAMPY (E-BRAMA)",
@@ -507,7 +493,7 @@ internal fun GateDeliveryDossierModal(
                                         GateQuickActionButton(
                                             label = "ZAMKNIJ PRZYJĘCIE",
                                             accent = ChromePlatinum,
-                                            icon = Icons.Filled.Lock,
+                                            icon = Icons.Outlined.Lock,
                                             enabled = !busy,
                                             modifier = Modifier.weight(1f),
                                             testTagName = "gate_close_delivery_button",
@@ -517,7 +503,7 @@ internal fun GateDeliveryDossierModal(
                                             GateQuickActionButton(
                                                 label = "RAPORT 100%",
                                                 accent = ButtonPrimaryBg,
-                                                icon = Icons.Filled.Verified,
+                                                icon = Icons.Outlined.Verified,
                                                 filled = true,
                                                 enabled = !busy,
                                                 modifier = Modifier.weight(1f),
@@ -528,7 +514,7 @@ internal fun GateDeliveryDossierModal(
                                 } else if (delivery.closedAt != null) {
                                     GateStatusAccentCard(accent = if (delivery.reportSentAt != null) TextPrimary else TextSecondary, isArchiveMuted = true) {
                                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
+                                            Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
                                             Text(
                                                 text = "Obsługa zakończona ${formatGateDateTime(delivery.closedAt)}",
                                                 color = TextSecondary,
@@ -631,7 +617,7 @@ internal fun GateDeliveryDossierModal(
                                                         .border(1.dp, ChromePlatinum, RoundedCornerShape(12.dp))
                                                         .testTag("gate_scan_unit_code_button")
                                                 ) {
-                                                    Icon(Icons.Filled.QrCodeScanner, contentDescription = "Skanuj kod E-Bramy aparatem", tint = OnNeonInk)
+                                                    Icon(Icons.Outlined.QrCodeScanner, contentDescription = "Skanuj kod E-Bramy aparatem", tint = OnNeonInk)
                                                 }
                                             }
                                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -719,7 +705,7 @@ internal fun GateDeliveryDossierModal(
                                                 GateTextField(
                                                     value = unitPackageCount,
                                                     onValueChange = { unitPackageCount = it.filter(Char::isDigit) },
-                                                    label = "Ilość opakowań",
+                                                    label = "Liczba opakowań",
                                                     modifier = Modifier.weight(1f),
                                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                                                 )
@@ -878,7 +864,7 @@ internal fun GateDeliveryDossierModal(
                                                         verticalAlignment = Alignment.CenterVertically
                                                     ) {
                                                         Icon(
-                                                            imageVector = Icons.Filled.CameraAlt,
+                                                            imageVector = Icons.Outlined.CameraAlt,
                                                             contentDescription = null,
                                                             tint = if (tileEnabled) TextPrimary else TextMuted,
                                                             modifier = Modifier.size(16.dp)

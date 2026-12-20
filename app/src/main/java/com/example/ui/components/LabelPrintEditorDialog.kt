@@ -21,11 +21,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Print
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.Save
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -136,7 +136,7 @@ fun LabelPrintEditorDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(Icons.Filled.Print, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Outlined.Print, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
                     Column {
                         Text(
                             text = "EDYTOR ETYKIETY ZEBRA",
@@ -159,7 +159,7 @@ fun LabelPrintEditorDialog(
                         .size(48.dp)
                         .testTag("open_printer_config_button")
                 ) {
-                    Icon(Icons.Filled.Settings, contentDescription = "Ustawienia drukarki", tint = ChromeSilver)
+                    Icon(Icons.Outlined.Settings, contentDescription = "Ustawienia drukarki", tint = ChromeSilver)
                 }
                 IconButton(
                     onClick = onDismiss,
@@ -167,7 +167,7 @@ fun LabelPrintEditorDialog(
                         .size(48.dp)
                         .testTag("close_print_editor_button")
                 ) {
-                    Icon(Icons.Filled.Close, contentDescription = "Zamknij edytor", tint = TextSecondary)
+                    Icon(Icons.Outlined.Close, contentDescription = "Zamknij edytor", tint = TextSecondary)
                 }
             }
         },
@@ -205,7 +205,7 @@ fun LabelPrintEditorDialog(
                             Text(tpl.name, color = if (active) ChromePlatinum else TextPrimary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                             if (!tpl.isBuiltIn) {
                                 Icon(
-                                    Icons.Filled.Delete,
+                                    Icons.Outlined.Delete,
                                     contentDescription = "Usuń szablon",
                                     tint = MicroStatusError,
                                     modifier = Modifier
@@ -460,7 +460,7 @@ fun LabelPrintEditorDialog(
                         },
                         modifier = Modifier.heightIn(min = 48.dp)
                     ) {
-                        Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.Save, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
                         Text("ZAPISZ", fontSize = 10.sp)
                     }
@@ -475,7 +475,7 @@ fun LabelPrintEditorDialog(
                     .heightIn(min = 48.dp)
                     .testTag("print_label_confirm_button")
             ) {
-                Icon(Icons.Filled.Print, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(17.dp))
+                Icon(Icons.Outlined.Print, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(17.dp))
                 Spacer(modifier = Modifier.width(6.dp))
                 Text("DRUKUJ ZPL", color = OnNeonInk, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
             }

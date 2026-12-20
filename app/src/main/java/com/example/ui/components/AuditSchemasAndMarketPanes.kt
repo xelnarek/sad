@@ -7,12 +7,12 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.TrendingUp
-import androidx.compose.material.icons.filled.AccountTree
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.Verified
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.automirrored.outlined.TrendingUp
+import androidx.compose.material.icons.outlined.AccountTree
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.Verified
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -95,7 +95,7 @@ internal fun AuditSchemasPane() {
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(Icons.Filled.AccountTree, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
+                    Icon(Icons.Outlined.AccountTree, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
                     Text(
                         "SCHEMAT TOPOLOGII SYSTEMU (FULL SUITE v1.4)",
                         color = ChromePlatinum,
@@ -418,7 +418,7 @@ internal fun AuditMarketAndSourcesPane() {
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Icon(Icons.Filled.Public, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(14.dp))
+                Icon(Icons.Outlined.Public, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(14.dp))
                 Text("REJESTR ŹRÓDEŁ I METODOLOGIA RZETELNOŚCI", color = ChromePlatinum, fontSize = 9.8.sp, fontWeight = FontWeight.Bold)
             }
             sources.forEach { s ->
@@ -473,7 +473,7 @@ internal fun AuditPotentialAndCostPane() {
                 title = "AI Vision (Firebase AI Logic) & Izolacja Dual App",
                 score = 0.85f,
                 badge = "8.5 / 10",
-                summary = "Pipeline gemini-helium -> 3.5-flash-lite + Schema JSON + 720p/1080p CameraX oraz unikalne ID klonów Xiaomi Dual App dają unikalną elastyczność operacyjną.",
+                summary = "Hybrydowy pipeline OCR (chmura + lokalny fallback) + Schema JSON + 720p/1080p CameraX oraz unikalne ID klonów Xiaomi Dual App dają unikalną elastyczność operacyjną.",
                 nextStep = "Dalszy rozwój: ekstrakcja pełnych dokumentów CMR/AWB i kalibracja pewności na prawdziwych etykietach.",
                 accent = MonochromeTier2
             ),
@@ -520,7 +520,7 @@ internal fun AuditPotentialAndCostPane() {
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(Icons.AutoMirrored.Filled.TrendingUp, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                    Icon(Icons.AutoMirrored.Outlined.TrendingUp, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
                     Text("OCENA ZADATKÓW I POTENCJAŁU ROZWOJOWEGO", color = ChromePlatinum, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                 }
                 AuditTagBadge("POTENCJAŁ 8.2/10", ChromePlatinum)
@@ -555,7 +555,7 @@ internal fun AuditPotentialAndCostPane() {
                         modifier = Modifier.weight(1f)
                     ) {
                         Icon(
-                            imageVector = if (dim.score >= 0.75f) Icons.Filled.Verified else Icons.Filled.Warning,
+                            imageVector = if (dim.score >= 0.75f) Icons.Outlined.Verified else Icons.Outlined.Warning,
                             contentDescription = null,
                             tint = dim.accent,
                             modifier = Modifier.size(13.dp)
@@ -756,7 +756,7 @@ private fun MatrixHeaderCell(label: String, modifier: Modifier = Modifier) {
 private fun MatrixDotCell(supported: Boolean, modifier: Modifier = Modifier) {
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         Icon(
-            imageVector = if (supported) Icons.Filled.CheckCircle else Icons.Filled.Warning,
+            imageVector = if (supported) Icons.Outlined.CheckCircle else Icons.Outlined.Warning,
             contentDescription = if (supported) "Wspierane" else "Brak",
             tint = if (supported) ChromePlatinum else TextMuted.copy(alpha = 0.55f),
             modifier = Modifier.size(11.dp)

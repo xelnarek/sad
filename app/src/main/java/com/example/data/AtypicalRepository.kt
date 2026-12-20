@@ -87,7 +87,7 @@ class AtypicalRepository(
             ?: return flowOf(AtypicalRemoteSnapshot(emptyList(), isFromCache = true, isConnected = false,
                 errorMessage = "Firestore nie jest dostępny."))
 
-        val retryDelaysMs = longArrayOf(2000L, 5000L, 10000L, 30000L)
+        val retryDelaysMs = longArrayOf(1000L, 2000L, 4000L, 10000L)
         return flow {
             var retryAttempt = 0
             var tokenRefreshTried = false
@@ -97,7 +97,7 @@ class AtypicalRepository(
             // to reconnect after Google sign-in without requiring an app restart.
             while (currentCoroutineContext().isActive) {
                 if (!isAvailable()) {
-                    delay(5000L)
+                    delay(1500L)
                     continue
                 }
 

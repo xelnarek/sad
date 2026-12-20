@@ -16,22 +16,22 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.AdminPanelSettings
-import androidx.compose.material.icons.filled.CheckBox
-import androidx.compose.material.icons.filled.CheckBoxOutlineBlank
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Inventory2
-import androidx.compose.material.icons.filled.Print
-import androidx.compose.material.icons.filled.Scale
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.SelectAll
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.outlined.AdminPanelSettings
+import androidx.compose.material.icons.outlined.CheckBox
+import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
+import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.Scale
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.SelectAll
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -216,7 +216,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                     .padding(horizontal = 7.dp, vertical = 3.dp)
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Icon(Icons.Filled.AdminPanelSettings, contentDescription = null, tint = SegmentViolet, modifier = Modifier.size(11.dp))
+                                    Icon(Icons.Outlined.AdminPanelSettings, contentDescription = null, tint = SegmentViolet, modifier = Modifier.size(11.dp))
                                     Text("PEŁNY DOSTĘP", color = ChromePlatinum, fontSize = 9.5.sp, fontWeight = FontWeight.Bold)
                                 }
                             }
@@ -312,7 +312,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(
-                        Icons.Filled.Search,
+                        Icons.Outlined.Search,
                         contentDescription = "Szukaj",
                         tint = if (searchQuery.isNotBlank()) TextPrimary else TextMuted,
                         modifier = Modifier.size(18.dp)
@@ -347,7 +347,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                             onClick = { searchQuery = "" },
                             modifier = Modifier.size(48.dp)
                         ) {
-                            Icon(Icons.Filled.Close, contentDescription = "Wyczyść", tint = TextSecondary, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.Close, contentDescription = "Wyczyść", tint = TextSecondary, modifier = Modifier.size(16.dp))
                         }
                     }
                 }
@@ -471,12 +471,6 @@ fun DatabaseTab(viewModel: AppViewModel) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 52.dp)
-                    .shadow(
-                        elevation = 3.dp,
-                        shape = RoundedCornerShape(12.dp),
-                        ambientColor = Color.Black.copy(alpha = 0.28f),
-                        spotColor = Color.Black.copy(alpha = 0.34f)
-                    )
                     .clip(RoundedCornerShape(12.dp))
                     .background(SurfaceDark)
                     .border(BorderStroke(1.dp, BorderDark), RoundedCornerShape(12.dp))
@@ -587,7 +581,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                                Icon(Icons.Filled.AdminPanelSettings, contentDescription = null, tint = SegmentViolet, modifier = Modifier.size(13.dp))
+                                Icon(Icons.Outlined.AdminPanelSettings, contentDescription = null, tint = SegmentViolet, modifier = Modifier.size(13.dp))
                                 Text(
                                     "KOPIOWANIE AWB DLA ADMINISTRATORA",
                                     color = ChromeSilver,
@@ -619,7 +613,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                                 shape = RoundedCornerShape(8.dp)
                             ) {
-                                Icon(Icons.Filled.ContentCopy, "Kopiuj", tint = SegmentViolet, modifier = Modifier.size(13.dp))
+                                Icon(Icons.Outlined.ContentCopy, "Kopiuj", tint = SegmentViolet, modifier = Modifier.size(13.dp))
                                 Spacer(modifier = Modifier.width(5.dp))
                                 Text("KOPIUJ NUMERY (${filteredList.size})", color = TextPrimary, fontSize = 9.5.sp, fontWeight = FontWeight.Bold)
                             }
@@ -657,7 +651,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Filled.Description, contentDescription = null, tint = SegmentCoral, modifier = Modifier.size(14.dp))
+                        Icon(Icons.Outlined.Description, contentDescription = null, tint = SegmentCoral, modifier = Modifier.size(14.dp))
                         Spacer(modifier = Modifier.width(4.dp))
                         Text("RAPORT", color = TextPrimary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                     }
@@ -687,7 +681,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                             shape = RoundedCornerShape(10.dp)
                         ) {
                             Icon(
-                                Icons.Filled.Checklist,
+                                Icons.Outlined.Checklist,
                                 contentDescription = "Tryb zaznaczania zbiorczego",
                                 tint = if (isSelectionMode) OnNeonInk else SegmentViolet,
                                 modifier = Modifier.size(15.dp)
@@ -708,7 +702,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Icon(Icons.Filled.Print, contentDescription = "Drukuj serię etykiet", tint = OnNeonInk, modifier = Modifier.size(15.dp))
+                            Icon(Icons.Outlined.Print, contentDescription = "Drukuj serię etykiet", tint = OnNeonInk, modifier = Modifier.size(15.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text("DRUK (${filteredList.size})", color = OnNeonInk, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
                         }
@@ -725,7 +719,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Icon(Icons.Filled.Warning, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.Warning, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text("WYCZYŚĆ", color = MicroStatusError, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                         }
@@ -777,7 +771,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                     .heightIn(min = 48.dp)
                                     .testTag("db_bulk_select_all")
                             ) {
-                                Icon(Icons.Filled.SelectAll, contentDescription = null, tint = SegmentViolet, modifier = Modifier.size(14.dp))
+                                Icon(Icons.Outlined.SelectAll, contentDescription = null, tint = SegmentViolet, modifier = Modifier.size(14.dp))
                                 Spacer(Modifier.width(4.dp))
                                 Text(
                                     text = if (allVisibleSelected) "ODZNACZ WIDOCZNE" else "ZAZNACZ WIDOCZNE",
@@ -868,7 +862,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                         .heightIn(min = 48.dp)
                                         .testTag("db_bulk_delete_btn")
                                 ) {
-                                    Icon(Icons.Filled.Delete, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(14.dp))
+                                    Icon(Icons.Outlined.Delete, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(14.dp))
                                     Spacer(Modifier.width(4.dp))
                                     Text("USUŃ (${selectedIds.size})", color = MicroStatusError, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
                                 }
@@ -901,7 +895,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Icon(
-                            imageVector = if (hasActiveFilters) Icons.Filled.Search else Icons.Filled.Inventory2,
+                            imageVector = if (hasActiveFilters) Icons.Outlined.Search else Icons.Outlined.Inventory2,
                             contentDescription = null,
                             tint = TextMuted,
                             modifier = Modifier.size(28.dp)
@@ -926,7 +920,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                 border = BorderStroke(1.dp, BorderLight),
                                 modifier = Modifier.heightIn(min = 48.dp)
                             ) {
-                                Icon(Icons.Filled.Close, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                                Icon(Icons.Outlined.Close, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text("WYCZYŚĆ FILTRY", color = ChromePlatinum, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                             }
@@ -1012,7 +1006,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                                 .testTag("db_pkg_checkbox_${pkg.id}")
                                         ) {
                                             Icon(
-                                                imageVector = if (isSelected) Icons.Filled.CheckBox else Icons.Filled.CheckBoxOutlineBlank,
+                                                imageVector = if (isSelected) Icons.Outlined.CheckBox else Icons.Outlined.CheckBoxOutlineBlank,
                                                 contentDescription = if (isSelected) "Odznacz ${pkg.awb}" else "Zaznacz ${pkg.awb}",
                                                 tint = if (isSelected) SegmentViolet else ChromeSilver,
                                                 modifier = Modifier.size(20.dp)
@@ -1045,7 +1039,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                         modifier = Modifier.size(48.dp)
                                     ) {
                                         Icon(
-                                            Icons.Filled.ContentCopy,
+                                            Icons.Outlined.ContentCopy,
                                             contentDescription = "Kopiuj AWB",
                                             tint = ChromeSilver,
                                             modifier = Modifier.size(16.dp)
@@ -1176,7 +1170,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
-                                        Icon(Icons.Filled.Inventory2, contentDescription = null, tint = TextMuted, modifier = Modifier.size(11.dp))
+                                        Icon(Icons.Outlined.Inventory2, contentDescription = null, tint = TextMuted, modifier = Modifier.size(11.dp))
                                         Text("Colli: $colliText", color = TextPrimary, fontFamily = JetBrainsMonoFontFamily, fontSize = 9.5.sp, fontWeight = FontWeight.Bold)
                                     }
                                     Row(
@@ -1187,7 +1181,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
-                                        Icon(Icons.Filled.Scale, contentDescription = null, tint = TextMuted, modifier = Modifier.size(11.dp))
+                                        Icon(Icons.Outlined.Scale, contentDescription = null, tint = TextMuted, modifier = Modifier.size(11.dp))
                                         Text(weightText, color = TextPrimary, fontFamily = JetBrainsMonoFontFamily, fontSize = 9.5.sp, fontWeight = FontWeight.Bold)
                                     }
                                 }
@@ -1197,21 +1191,21 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                         onClick = { viewModel.openPrintEditorForPackage(pkg) },
                                         modifier = Modifier.size(48.dp)
                                     ) {
-                                        Icon(Icons.Filled.Print, "Drukuj etykietę", tint = ChromePlatinum, modifier = Modifier.size(18.dp))
+                                        Icon(Icons.Outlined.Print, "Drukuj etykietę", tint = ChromePlatinum, modifier = Modifier.size(18.dp))
                                     }
 
                                     IconButton(
                                         onClick = { activeTrackingPkg = pkg },
                                         modifier = Modifier.size(48.dp)
                                     ) {
-                                        Icon(Icons.AutoMirrored.Filled.OpenInNew, "Śledzenie", tint = ChromePlatinum, modifier = Modifier.size(17.dp))
+                                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, "Śledzenie", tint = ChromePlatinum, modifier = Modifier.size(17.dp))
                                     }
 
                                     IconButton(
                                         onClick = { activeDetailPkg = pkg },
                                         modifier = Modifier.size(48.dp)
                                     ) {
-                                        Icon(Icons.Filled.Info, "Detale", tint = ChromeSilver, modifier = Modifier.size(17.dp))
+                                        Icon(Icons.Outlined.Info, "Detale", tint = ChromeSilver, modifier = Modifier.size(17.dp))
                                     }
 
                                     if (isPiotrAdmin) {
@@ -1221,7 +1215,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                                 .size(48.dp)
                                                 .testTag("db_delete_pkg_${pkg.id}")
                                         ) {
-                                            Icon(Icons.Filled.Delete, "Usuń", tint = MicroStatusError, modifier = Modifier.size(17.dp))
+                                            Icon(Icons.Outlined.Delete, "Usuń", tint = MicroStatusError, modifier = Modifier.size(17.dp))
                                         }
                                     }
                                 }
@@ -1262,7 +1256,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                         modifier = Modifier.fillMaxWidth().height(48.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Filled.Print, "Drukuj", tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.Print, "Drukuj", tint = OnNeonInk, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text("EDYTUJ I DRUKUJ ETYKIETĘ (ZEBRA)", color = OnNeonInk, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                     }
@@ -1275,7 +1269,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                             modifier = Modifier.fillMaxWidth().height(48.dp),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Icon(Icons.Filled.ContentCopy, "Kopiuj", tint = ChromePlatinum, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.ContentCopy, "Kopiuj", tint = ChromePlatinum, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text("KOPIUJ TEN NUMER AWB (ADMIN)", color = ChromePlatinum, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                         }
@@ -1449,7 +1443,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                     colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
                     modifier = Modifier.heightIn(min = 48.dp)
                 ) {
-                    Icon(Icons.Filled.Print, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Outlined.Print, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text("DRUKUJ ($labelCount ETYKIET)", color = OnNeonInk, fontWeight = FontWeight.ExtraBold)
                 }

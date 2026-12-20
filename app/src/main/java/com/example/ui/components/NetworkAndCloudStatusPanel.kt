@@ -20,14 +20,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CloudOff
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.Lan
-import androidx.compose.material.icons.filled.NetworkCell
-import androidx.compose.material.icons.filled.Sync
-import androidx.compose.material.icons.filled.VpnLock
-import androidx.compose.material.icons.filled.Wifi
-import androidx.compose.material.icons.filled.WifiOff
+import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.Group
+import androidx.compose.material.icons.outlined.Lan
+import androidx.compose.material.icons.outlined.NetworkCell
+import androidx.compose.material.icons.outlined.Sync
+import androidx.compose.material.icons.outlined.VpnLock
+import androidx.compose.material.icons.outlined.Wifi
+import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
@@ -91,12 +91,12 @@ internal fun hasAuthOrPermissionDiagnostic(
 
 @Composable
 private fun transportIconForKind(kind: NetworkTransportKind) = when (kind) {
-    NetworkTransportKind.WIFI -> Icons.Filled.Wifi
-    NetworkTransportKind.CELLULAR -> Icons.Filled.NetworkCell
-    NetworkTransportKind.ETHERNET -> Icons.Filled.Lan
-    NetworkTransportKind.VPN -> Icons.Filled.VpnLock
-    NetworkTransportKind.OTHER -> Icons.Filled.Wifi
-    NetworkTransportKind.OFFLINE -> Icons.Filled.WifiOff
+    NetworkTransportKind.WIFI -> Icons.Outlined.Wifi
+    NetworkTransportKind.CELLULAR -> Icons.Outlined.NetworkCell
+    NetworkTransportKind.ETHERNET -> Icons.Outlined.Lan
+    NetworkTransportKind.VPN -> Icons.Outlined.VpnLock
+    NetworkTransportKind.OTHER -> Icons.Outlined.Wifi
+    NetworkTransportKind.OFFLINE -> Icons.Outlined.WifiOff
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -159,7 +159,7 @@ fun DetailedNetworkAndSnapshotCard(
                     imageVector = if (transportInfo.isOnline) {
                         transportIconForKind(transportInfo.transportKind)
                     } else {
-                        Icons.Filled.CloudOff
+                        Icons.Outlined.CloudOff
                     },
                     contentDescription = "Transport sieciowy",
                     tint = ChromePlatinum,
@@ -239,7 +239,7 @@ fun DetailedNetworkAndSnapshotCard(
                 accent = if (pendingAtypicalCount > 0) MicroStatusWarning else TextPrimary
             )
             MiniTelemetryTag(
-                label = "Gate Outbox",
+                label = "Kolejka Gate",
                 value = pendingGateOpsCount.toString(),
                 accent = if (pendingGateOpsCount > 0) MicroStatusWarning else TextPrimary
             )
@@ -335,7 +335,7 @@ fun DetailedNetworkAndSnapshotCard(
                             .heightIn(min = 48.dp)
                             .testTag("network_panel_refresh_button")
                     ) {
-                        Icon(Icons.Filled.Sync, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(14.dp))
+                        Icon(Icons.Outlined.Sync, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(14.dp))
                         Spacer(Modifier.width(5.dp))
                         Text(
                             text = "ODŚWIEŻ SYNC",
@@ -358,7 +358,7 @@ fun DetailedNetworkAndSnapshotCard(
                             .heightIn(min = 48.dp)
                             .testTag("network_panel_users_button")
                     ) {
-                        Icon(Icons.Filled.Group, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(14.dp))
+                        Icon(Icons.Outlined.Group, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(14.dp))
                         Spacer(Modifier.width(5.dp))
                         Text(
                             text = "ONLINE ($activeUsersCount)",

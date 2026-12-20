@@ -1,4 +1,4 @@
-const CACHE_NAME = "kapikluska-pwa-v1";
+const CACHE_NAME = "kapikluska-pwa-v3";
 const APP_SHELL = ["./manifest.webmanifest", "./icon.svg", "./offline.html"];
 
 self.addEventListener("install", (event) => {

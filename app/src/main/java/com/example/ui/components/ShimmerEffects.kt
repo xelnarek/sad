@@ -91,7 +91,7 @@ fun ShimmerSkeletonBar(
 fun ShimmerSkeletonCard(
     modifier: Modifier = Modifier,
     height: Dp = 96.dp,
-    shape: Shape = RoundedCornerShape(12.dp)
+    shape: Shape = RoundedCornerShape(14.dp)
 ) {
     Box(
         modifier = modifier

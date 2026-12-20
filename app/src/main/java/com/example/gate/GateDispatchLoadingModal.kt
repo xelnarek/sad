@@ -35,13 +35,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.LockOpen
-import androidx.compose.material.icons.filled.Print
-import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.RadioButtonUnchecked
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.LockOpen
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -165,12 +165,6 @@ internal fun GateDispatchLoadingModal(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .shadow(
-                            elevation = 4.dp,
-                            shape = RoundedCornerShape(14.dp),
-                            ambientColor = Color.Black.copy(alpha = 0.28f),
-                            spotColor = Color.Black.copy(alpha = 0.34f)
-                        )
                         .clip(RoundedCornerShape(14.dp))
                         .background(SurfaceDark)
                         .border(1.dp, BorderDark, RoundedCornerShape(14.dp))
@@ -191,7 +185,7 @@ internal fun GateDispatchLoadingModal(
                             .height(48.dp)
                             .testTag("gate_dispatch_loading_back_button")
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Powrót do listy", modifier = Modifier.size(16.dp))
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Powrót do listy", modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(4.dp))
                         Text("LISTA", fontSize = 11.sp, fontWeight = FontWeight.Black)
                     }
@@ -241,7 +235,7 @@ internal fun GateDispatchLoadingModal(
                                 .testTag("gate_delete_active_dispatch_button")
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.DeleteOutline,
+                                imageVector = Icons.Outlined.DeleteOutline,
                                 contentDescription = "Usuń wydanie ${dispatch.reference}",
                                 tint = MicroStatusError,
                                 modifier = Modifier.size(20.dp)
@@ -456,7 +450,7 @@ internal fun GateDispatchLoadingModal(
                                             .border(1.dp, ButtonPrimaryBg, RoundedCornerShape(12.dp))
                                             .testTag("gate_scan_load_camera_button")
                                     ) {
-                                        Icon(Icons.Filled.QrCodeScanner, contentDescription = "Skanuj załadunek aparatem", tint = ButtonPrimaryText)
+                                        Icon(Icons.Outlined.QrCodeScanner, contentDescription = "Skanuj załadunek aparatem", tint = ButtonPrimaryText)
                                     }
                                 }
 
@@ -508,7 +502,7 @@ internal fun GateDispatchLoadingModal(
                                     .height(48.dp)
                                     .testTag("gate_dispatch_manifest_zebra_button")
                             ) {
-                                Icon(Icons.Filled.Print, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                                Icon(Icons.Outlined.Print, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text("ETYKIETA ZBIORCZA ZEBRA (MANIFEST)", color = ChromePlatinum, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                             }
@@ -545,7 +539,7 @@ internal fun GateDispatchLoadingModal(
                                             .height(48.dp)
                                             .testTag("gate_reopen_dispatch_button")
                                     ) {
-                                        Icon(Icons.Filled.LockOpen, contentDescription = null, modifier = Modifier.size(16.dp))
+                                        Icon(Icons.Outlined.LockOpen, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(Modifier.width(6.dp))
                                         Text("OTWÓRZ PONOWNIE JAKO KIEROWNIK", fontWeight = FontWeight.Black, fontSize = 11.sp)
                                     }
@@ -590,7 +584,7 @@ internal fun GateDispatchLoadingModal(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 Icon(
-                                    imageVector = if (isLoaded) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked,
+                                    imageVector = if (isLoaded) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
                                     contentDescription = null,
                                     tint = unitAccent,
                                     modifier = Modifier.size(18.dp)

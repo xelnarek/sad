@@ -12,15 +12,16 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.DeleteForever
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.PictureAsPdf
-import androidx.compose.material.icons.filled.Print
-import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.Block
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.DeleteForever
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.PictureAsPdf
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -149,7 +150,7 @@ internal fun GateRegistryTab(
                             .height(48.dp)
                             .testTag("gate_export_csv_button")
                     ) {
-                        Icon(Icons.Filled.Download, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
+                        Icon(Icons.Outlined.Download, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(4.dp))
                         Text("CSV", color = ChromePlatinum, fontWeight = FontWeight.Bold, fontSize = 10.5.sp)
                     }
@@ -163,7 +164,7 @@ internal fun GateRegistryTab(
                             .height(48.dp)
                             .testTag("gate_export_pdf_button")
                     ) {
-                        Icon(Icons.Filled.PictureAsPdf, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
+                        Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(4.dp))
                         Text("PDF", color = ChromePlatinum, fontWeight = FontWeight.Bold, fontSize = 10.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
@@ -176,7 +177,7 @@ internal fun GateRegistryTab(
                             .height(48.dp)
                             .testTag("gate_zebra_config_button")
                     ) {
-                        Icon(Icons.Filled.Print, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
+                        Icon(Icons.Outlined.Print, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(4.dp))
                         Text(
                             text = if (zebraIp.isNotBlank()) "ZEBRA" else "IP ZEBRA",
@@ -201,7 +202,7 @@ internal fun GateRegistryTab(
                             .height(48.dp)
                             .testTag("gate_registry_wipe_all_button")
                     ) {
-                        Icon(Icons.Filled.DeleteForever, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(17.dp))
+                        Icon(Icons.Outlined.DeleteForever, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(17.dp))
                         Spacer(Modifier.width(6.dp))
                         Text("WYCZYŚĆ CAŁĄ BAZĘ GATE (WSZYSTKO)", color = MicroStatusError, fontWeight = FontWeight.ExtraBold, fontSize = 10.5.sp)
                     }
@@ -264,7 +265,7 @@ internal fun GateRegistryTab(
                                     .border(1.dp, ChromePlatinum, RoundedCornerShape(12.dp))
                                     .testTag("gate_registry_scan_search_button")
                             ) {
-                                Icon(Icons.Filled.QrCodeScanner, contentDescription = "Skanuj kod do wyszukania", tint = OnNeonInk)
+                                Icon(Icons.Outlined.QrCodeScanner, contentDescription = "Skanuj kod do wyszukania", tint = OnNeonInk)
                             }
                         }
 
@@ -299,7 +300,7 @@ internal fun GateRegistryTab(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Icon(Icons.Filled.Search, contentDescription = null, tint = TextMuted, modifier = Modifier.size(28.dp))
+                                Icon(Icons.Outlined.Search, contentDescription = null, tint = TextMuted, modifier = Modifier.size(28.dp))
                                 Text("Nie znaleziono jednostek w rejestrze KapiKluska Global", color = TextSecondary, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
                                 Text("Wpisz lub zeskanuj kod E-Bramy albo zmień filtr statusu.", color = TextMuted, fontSize = 11.sp)
                                 if (hasActiveFilters) {
@@ -393,6 +394,29 @@ internal fun GateRegistryTab(
                                     horizontalArrangement = Arrangement.spacedBy(5.dp),
                                     verticalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
+                                    Row(
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .background(SteelSurface2)
+                                            .border(1.dp, SteelBorder, RoundedCornerShape(8.dp))
+                                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Outlined.PhotoCamera,
+                                            contentDescription = "Liczba zdjęć",
+                                            tint = if (deliveryPhotos.isNotEmpty()) SteelAccent else SteelTextMuted,
+                                            modifier = Modifier.size(12.dp)
+                                        )
+                                        Text(
+                                            text = deliveryPhotos.size.toString(),
+                                            color = if (deliveryPhotos.isNotEmpty()) SteelTextPrimary else SteelTextMuted,
+                                            fontFamily = JetBrainsMonoFontFamily,
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Medium
+                                        )
+                                    }
                                     if (unit.state == GateUnitState.IN_STAGING && stagingAge.label.isNotBlank()) {
                                         GateStagingAgeBadge(stagingAge)
                                     }
@@ -415,7 +439,7 @@ internal fun GateRegistryTab(
                                             modifier = Modifier.size(48.dp)
                                         ) {
                                             Icon(
-                                                imageVector = if (isBlocked) Icons.Filled.CheckCircle else Icons.Filled.Block,
+                                                imageVector = if (isBlocked) Icons.Outlined.CheckCircle else Icons.Outlined.Block,
                                                 contentDescription = if (isBlocked) "Odblokuj jednostkę" else "Zablokuj jednostkę",
                                                 tint = if (isBlocked) MicroStatusLive else MicroStatusError,
                                                 modifier = Modifier.size(18.dp)
@@ -426,7 +450,7 @@ internal fun GateRegistryTab(
                                         onClick = { onPrintUnitLabel(unit, delivery) },
                                         modifier = Modifier.size(48.dp)
                                     ) {
-                                        Icon(Icons.Filled.Print, contentDescription = "Drukuj etykietę Zebra", tint = ChromePlatinum, modifier = Modifier.size(18.dp))
+                                        Icon(Icons.Outlined.Print, contentDescription = "Drukuj etykietę Zebra", tint = ChromePlatinum, modifier = Modifier.size(18.dp))
                                     }
                                     if (canDeleteUnits) {
                                         IconButton(
@@ -437,7 +461,7 @@ internal fun GateRegistryTab(
                                                 .testTag("gate_registry_delete_unit_${unit.id}")
                                         ) {
                                             Icon(
-                                                Icons.Filled.DeleteOutline,
+                                                Icons.Outlined.DeleteOutline,
                                                 contentDescription = "Usuń jednostkę ${unit.externalCode}",
                                                 tint = MicroStatusError,
                                                 modifier = Modifier.size(18.dp)

@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0E12">
   <title>KapiKluska Control Tower — Enterprise WMS</title>
   
   <!-- Local Offline Vendor Bundles -->
@@ -24,19 +25,35 @@
             },
             colors: {
               obsidian: {
-                950: '#ECEFF3',
-                900: '#F4F6F9',
-                850: '#FFFFFF',
-                800: '#EFF2F7',
-                700: '#CBD3DF'
+                950: '#0B0E12',
+                900: '#0F1318',
+                850: '#141920',
+                800: '#1B222C',
+                700: '#26303D'
+              },
+              steel: {
+                canvas: '#0B0E12',
+                chrome: '#0F1318',
+                s1: '#141920',
+                s2: '#1B222C',
+                s3: '#232C38',
+                border: '#26303D',
+                overlay: '#313E50',
+                focus: '#465870',
+                text: '#E3E8EF',
+                sec: '#97A3B4',
+                muted: '#8896AA',
+                dis: '#6E7D92',
+                accent: '#6B9EC8',
+                hover: '#82B0D6'
               },
               wms: {
-                brand: '#0F131A',
-                cyan: '#394252',
-                emerald: '#15803D',
-                amber: '#B45309',
-                purple: '#394252',
-                rose: '#B91C1C'
+                brand: '#6B9EC8',
+                cyan: '#6B9EC8',
+                emerald: '#3BB273',
+                amber: '#D6983A',
+                purple: '#6B9EC8',
+                rose: '#E06C6C'
               }
             }
           }
@@ -64,117 +81,205 @@
     }
 
     :root {
-      color-scheme: light;
-      --wms-bg: #1B2028;
-      --wms-bg-top: #151920;
-      --wms-bg-bottom: #222833;
-      --wms-panel: #FFFFFF;
-      --wms-panel-raised: #EFF2F7;
-      --wms-border: #CBD3DF;
-      --wms-border-strong: #99A5B8;
-      --wms-chrome: #101318;
-      --wms-chrome-raised: #1C212B;
-      --wms-chrome-border: #282F3C;
-      --wms-accent: #0F131A;
-      --wms-muted: #5A6577;
-      --wms-text: #0F131A;
+      color-scheme: dark;
+      --wms-canvas: #0B0E12;
+      --wms-chrome: #0F1318;
+      --wms-s1: #141920;
+      --wms-s2: #1B222C;
+      --wms-s3: #232C38;
+      --wms-border: #26303D;
+      --wms-border-overlay: #313E50;
+      --wms-border-focus: #465870;
+      --wms-text: #E3E8EF;
+      --wms-text-sec: #97A3B4;
+      --wms-text-muted: #8896AA;
+      --wms-text-dis: #6E7D92;
+      --wms-accent: #6B9EC8;
+      --wms-accent-hover: #82B0D6;
+      --wms-on-accent: #0B0E12;
+      --wms-accent-soft: #6B9EC81F;
+      --wms-accent-border: #6B9EC866;
+      --wms-scrim: #000000A6;
+      --wms-ok: #3BB273;
+      --wms-ok-soft: #3BB2731F;
+      --wms-warn: #D6983A;
+      --wms-warn-soft: #D6983A1F;
+      --wms-err: #E06C6C;
+      --wms-err-soft: #E06C6C1F;
+      /* Legacy aliases mapped to Obsidian Steel */
+      --wms-bg: #0B0E12;
+      --wms-panel: #141920;
+      --wms-panel-raised: #1B222C;
+      --wms-border-strong: #313E50;
+      --wms-chrome-raised: #1B222C;
+      --wms-chrome-border: #26303D;
+      --wms-muted: #8896AA;
+    }
+
+    html {
+      color-scheme: dark;
+      background-color: var(--wms-canvas);
     }
 
     html,
     body {
       max-width: 100%;
       overflow-x: hidden;
-      background-color: var(--wms-bg);
-      color: #F4F6FA;
+      background-color: var(--wms-canvas);
+      color: var(--wms-text-sec);
       min-height: 100dvh;
     }
 
     body:not(.printing-label):not(.printing-protocol) {
-      background: linear-gradient(180deg, var(--wms-bg-top) 0%, var(--wms-bg) 52%, var(--wms-bg-bottom) 100%) !important;
-      background-color: var(--wms-bg) !important;
-      color: #F4F6FA !important;
+      background: var(--wms-canvas) !important;
+      background-color: var(--wms-canvas) !important;
+      color: var(--wms-text-sec) !important;
+    }
+
+    .font-mono,
+    .tabular-nums,
+    #stat-total, #stat-stay, #stat-pending, #stat-dispatched, #sum-colli-val, #sum-weight-val,
+    #progress-percent, #count-sec-paton, #count-sec-b25, #count-sec-b10, #count-sec-wc,
+    #live-clock, #filtered-count, #total-count {
+      font-variant-numeric: tabular-nums;
     }
 
     #app {
       width: 100%;
       max-width: 100%;
+      background-color: var(--wms-canvas);
     }
 
-    /* Custom Scrollbar for Anthracite Backdrop */
+    /* Obsidian Steel Flat Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #151920; }
-    ::-webkit-scrollbar-thumb { background: #3D4759; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #5A677D; }
+    ::-webkit-scrollbar-track { background: var(--wms-canvas); }
+    ::-webkit-scrollbar-thumb { background: var(--wms-border); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--wms-border-overlay); }
 
-    /* Architectural Graphite & Pure White HD Card Utilities */
+    /* Dark Browser Autofill Override */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    textarea:-webkit-autofill,
+    select:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px #1B222C inset !important;
+      -webkit-text-fill-color: #E3E8EF !important;
+      caret-color: #E3E8EF !important;
+      border-color: #465870 !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
+    /* Obsidian Steel Flat Surfaces (zero shadow, zero blur, zero glow) */
     .glass-panel {
-      background: var(--wms-panel);
-      color: var(--wms-text);
+      background-color: var(--wms-s1);
+      color: var(--wms-text-sec);
       border: 1px solid var(--wms-border);
-      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
+      box-shadow: none;
+      backdrop-filter: none;
     }
     .glass-card {
-      background: var(--wms-panel);
-      color: var(--wms-text);
+      background-color: var(--wms-s1);
+      color: var(--wms-text-sec);
       border: 1px solid var(--wms-border);
-      box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.34), 0 1px 4px rgba(0, 0, 0, 0.20);
+      box-shadow: none;
+      backdrop-filter: none;
     }
     .glass-card-hover {
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
     .glass-card-hover:hover {
-      background: #FFFFFF;
-      border-color: var(--wms-border-strong);
-      box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.50);
-      transform: translateY(-1px);
+      background-color: var(--wms-s2);
+      border-color: var(--wms-border-overlay);
+      box-shadow: none;
+      transform: none;
     }
     .glass-input {
-      background: #F4F6FA;
-      border: 1px solid #CBD3DF;
-      color: #0F131A;
-      transition: all 0.18s ease;
+      background-color: var(--wms-s2);
+      border: 1px solid var(--wms-border);
+      border-radius: 10px;
+      color: var(--wms-text);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     .glass-input::placeholder {
-      color: #5A6577;
+      color: var(--wms-text-muted);
     }
     .glass-input:focus {
-      background: #FFFFFF;
-      border-color: #0F131A;
-      box-shadow: 0 0 0 2px rgba(15, 19, 26, 0.16);
+      background-color: var(--wms-s2);
+      border-color: var(--wms-border-focus);
+      box-shadow: none;
       outline: none;
     }
+    select.glass-input option {
+      background-color: var(--wms-s1);
+      color: var(--wms-text);
+    }
 
-    /* Obsidian Navigation Chrome (matches Android TopBar / BottomBar) */
+    /* Modals & Scrims (BorderOverlay 1px #313E50, Scrim #000000A6, zero blur/shadow) */
+    div[id$="-modal"],
+    div[id$="-overlay"] {
+      background-color: var(--wms-scrim) !important;
+      backdrop-filter: none !important;
+    }
+    div[id$="-modal"] > .glass-panel,
+    div[id$="-modal"] > div > .glass-panel,
+    #bulk-toolbar {
+      border-color: var(--wms-border-overlay) !important;
+      box-shadow: none !important;
+    }
+
+    /* Strip decorative shadows & backdrop blur across UI (excluding print previews) */
+    body:not(.printing-label):not(.printing-protocol) :is(button, a, div, span, nav, header):not(#print-area):not(#protocol-print-area):not([id^="print-area"] *) {
+      box-shadow: none !important;
+    }
+
+    /* Top Chrome Bar (#0F1318, bottom 1px #26303D) */
     #app > header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--wms-chrome) !important;
-      color: #F4F6FA !important;
-      border-bottom: 1px solid var(--wms-chrome-border) !important;
-      box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.60) !important;
+      background-color: var(--wms-chrome) !important;
+      color: var(--wms-text) !important;
+      border: none !important;
+      border-bottom: 1px solid var(--wms-border) !important;
     }
     #app > header .text-white,
-    #app > header #current-operator-name { color: #F4F6FA !important; }
+    #app > header #current-operator-name { color: var(--wms-text) !important; }
     #app > header .text-slate-100,
     #app > header .text-slate-200,
-    #app > header .text-slate-300 { color: #E2E8F0 !important; }
-    #app > header .text-slate-400 { color: #B5BECE !important; }
-    #app > header .bg-obsidian-900\/80,
-    #app > header .bg-obsidian-850,
-    #app > header .bg-obsidian-800 {
-      background-color: var(--wms-chrome-raised) !important;
-      border-color: #2E3746 !important;
-      color: #F4F6FA !important;
+    #app > header .text-slate-300 { color: var(--wms-text-sec) !important; }
+    #app > header .text-slate-400 { color: var(--wms-text-muted) !important; }
+    #app > header button {
+      min-height: 40px;
+      border-radius: 10px;
     }
-    #app > header button:hover {
-      background-color: #262D3B !important;
+    #app > header button:not(#google-auth-btn) {
+      background-color: var(--wms-s2);
+      border: 1px solid var(--wms-border-overlay);
+      color: var(--wms-text-sec);
+    }
+    #app > header button:not(#google-auth-btn):hover {
+      background-color: var(--wms-s3) !important;
+      color: var(--wms-text) !important;
+    }
+    #app > header #google-auth-btn {
+      background-color: var(--wms-accent);
+      color: var(--wms-on-accent);
+      border: 1px solid var(--wms-accent);
+      min-height: 40px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    #app > header #google-auth-btn:hover {
+      background-color: var(--wms-accent-hover) !important;
+      border-color: var(--wms-accent-hover) !important;
     }
     #app > header .border-l {
-      border-color: var(--wms-chrome-border) !important;
+      border-color: var(--wms-border) !important;
     }
 
+    /* Navigation Tab Bar (#0F1318, horizontal scroll with subtle right fade mask) */
     #app > nav {
+      position: relative;
       display: flex;
       flex-wrap: nowrap;
       align-items: center;
@@ -183,165 +288,212 @@
       box-sizing: border-box;
       overflow-x: auto;
       scrollbar-width: none;
-      background: #181C24 !important;
-      border-bottom: 1px solid var(--wms-chrome-border) !important;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-    }
-    #app > nav .tab-btn {
-      flex: 0 0 auto;
-      color: #B5BECE !important;
-      border: 1px solid transparent;
-    }
-    #app > nav .tab-btn:hover {
-      background-color: rgba(255, 255, 255, 0.08) !important;
-      color: #FFFFFF !important;
-    }
-    #app > nav .tab-btn.active,
-    #app > nav .tab-btn[aria-selected="true"],
-    #app > nav .tab-btn.bg-blue-600\/20,
-    #app > nav .tab-btn.text-white {
-      background-color: #FFFFFF !important;
-      color: #0F131A !important;
-      border-color: #FFFFFF !important;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      background-color: var(--wms-chrome) !important;
+      border-bottom: 1px solid var(--wms-border) !important;
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
     }
     #app > nav::-webkit-scrollbar { display: none; }
+    #app > nav .tab-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      border-radius: 10px;
+      background-color: transparent !important;
+      color: var(--wms-text-sec) !important;
+      border: 1px solid transparent !important;
+      font-weight: 600;
+      position: relative;
+    }
+    #app > nav .tab-btn:hover {
+      background-color: var(--wms-s2) !important;
+      color: var(--wms-text) !important;
+    }
+    #app > nav .tab-btn.active,
+    #app > nav .tab-btn[aria-selected="true"] {
+      background-color: var(--wms-s2) !important;
+      color: var(--wms-text) !important;
+      border-color: var(--wms-accent-border) !important;
+    }
+    #app > nav .tab-btn.active::after,
+    #app > nav .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 0;
+      height: 2px;
+      border-radius: 2px 2px 0 0;
+      background-color: var(--wms-accent);
+    }
+    #app > nav .tab-btn.active svg {
+      color: var(--wms-accent) !important;
+    }
 
-    /* Direct Anthracite Canvas Controls & Typography */
-    #app > main .text-slate-400 { color: #B5BECE; }
-    #app > main .text-slate-500 { color: #99A5B8; }
-    #app > main .border-white\/10 { border-color: rgba(255, 255, 255, 0.14); }
-    #app > main .filter-status-chip:not(.active),
-    #app > main .filter-sector-chip:not(.active),
-    #app > main .filter-carrier-chip:not(.active),
+    /* Filter Chips & Secondary Action Buttons */
+    #app > main .filter-status-chip,
+    #app > main .filter-sector-chip,
+    #app > main .filter-carrier-chip,
     #app > main #open-staging-btn,
     #app > main #open-protocol-btn,
     #app > main #export-csv-btn,
     #app > main #export-json-btn {
-      background-color: #FFFFFF;
-      border: 1px solid #CBD3DF;
-      box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.30);
+      min-height: 44px;
+      border-radius: 8px;
+      background-color: var(--wms-s1);
+      color: var(--wms-text-sec);
+      border: 1px solid var(--wms-border);
+      font-weight: 600;
     }
-    #app > main .filter-status-chip:not(.active):hover,
-    #app > main .filter-sector-chip:not(.active):hover,
-    #app > main .filter-carrier-chip:not(.active):hover,
+    #app > main .filter-status-chip:hover,
+    #app > main .filter-sector-chip:hover,
+    #app > main .filter-carrier-chip:hover,
     #app > main #open-staging-btn:hover,
     #app > main #open-protocol-btn:hover,
     #app > main #export-csv-btn:hover,
     #app > main #export-json-btn:hover {
-      background-color: #EFF2F7;
+      background-color: var(--wms-s3);
+      color: var(--wms-text);
+      border-color: var(--wms-border-overlay);
     }
-    #app > main .filter-status-chip:not(.active) { color: #394252; }
-    #app > main .filter-sector-chip.text-blue-400:not(.active),
-    #app > main .filter-carrier-chip.text-blue-400:not(.active),
-    #app > main #open-staging-btn.text-cyan-400,
-    #app > main #export-json-btn.text-cyan-400 { color: #0F131A; }
-    #app > main .filter-sector-chip.text-indigo-400:not(.active),
-    #app > main .filter-sector-chip.text-purple-400:not(.active),
-    #app > main .filter-carrier-chip.text-purple-400:not(.active),
-    #app > main #open-protocol-btn.text-purple-400 { color: #394252; }
-    #app > main .filter-sector-chip.text-emerald-400:not(.active),
-    #app > main #export-csv-btn.text-emerald-400 { color: #15803D; }
-    #app > main .filter-sector-chip.text-amber-400:not(.active),
-    #app > main .filter-carrier-chip.text-amber-400:not(.active) { color: #B45309; }
+    #app > main .filter-status-chip.active,
     #app > main .filter-sector-chip.active,
-    #app > main .filter-carrier-chip.active,
-    #app > main .filter-status-chip.active {
-      color: #FFFFFF !important;
-    }
-    #app > main .gate-sub-btn {
-      background: #141820;
-      color: #B5BECE !important;
-      border: 1px solid #2C3442;
-    }
-    #app > main .gate-sub-btn:hover {
-      background: #212733;
-      color: #F4F6FA !important;
-    }
-    #app > main .gate-sub-btn.active {
-      background: #FFFFFF !important;
-      color: #0F131A !important;
-      border-color: #FFFFFF !important;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
-    }
-    #app > main .gate-sub-btn.active span[id^="sub-"] {
-      background: #E4E9F1 !important;
-      color: #0F131A !important;
+    #app > main .filter-carrier-chip.active {
+      background-color: var(--wms-s2) !important;
+      color: var(--wms-text) !important;
+      border: 1.5px solid var(--wms-accent) !important;
     }
 
-    /* High-contrast light surface mapping for pure white cards, pills & modals */
-    :is(.glass-panel, .glass-card, #bulk-toolbar, .filter-status-chip:not(.active), .filter-sector-chip:not(.active), .filter-carrier-chip:not(.active), #open-staging-btn, #open-protocol-btn, #export-csv-btn, #export-json-btn) .text-white:not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-red-"]):not([class*="bg-amber-"]):not([class*="bg-indigo-"]):not([class*="bg-purple-"]):not([class*="bg-cyan-"]):not([class*="bg-slate-9"]):not([class*="bg-slate-8"]):not([class*="bg-zinc-9"]):not([class*="bg-gradient-"]),
+    /* Gate Sub-navigation */
+    #app > main .gate-sub-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      background-color: var(--wms-s1);
+      color: var(--wms-text-sec) !important;
+      border: 1px solid var(--wms-border);
+    }
+    #app > main .gate-sub-btn:hover {
+      background-color: var(--wms-s3);
+      color: var(--wms-text) !important;
+    }
+    #app > main .gate-sub-btn.active {
+      background-color: var(--wms-s2) !important;
+      color: var(--wms-text) !important;
+      border: 1.5px solid var(--wms-accent) !important;
+    }
+    #app > main .gate-sub-btn.active span[id^="sub-"] {
+      background-color: var(--wms-accent-soft) !important;
+      color: var(--wms-accent) !important;
+      border: 1px solid var(--wms-accent-border);
+    }
+
+    /* Primary Button (#6B9EC8 bg / #0B0E12 text, Sentence case) */
+    #open-add-modal-btn,
+    #gate-open-new-delivery-btn,
+    #t1-open-add-btn,
+    #bulk-apply-status-btn {
+      background: var(--wms-accent) !important;
+      background-color: var(--wms-accent) !important;
+      color: var(--wms-on-accent) !important;
+      border: 1px solid var(--wms-accent) !important;
+      border-radius: 10px;
+      min-height: 44px;
+      font-weight: 600;
+    }
+    #open-add-modal-btn:hover,
+    #gate-open-new-delivery-btn:hover,
+    #t1-open-add-btn:hover,
+    #bulk-apply-status-btn:hover {
+      background: var(--wms-accent-hover) !important;
+      background-color: var(--wms-accent-hover) !important;
+      border-color: var(--wms-accent-hover) !important;
+    }
+    #gate-open-new-dispatch-btn,
+    #bulk-apply-dest-btn {
+      background: var(--wms-s2) !important;
+      background-color: var(--wms-s2) !important;
+      color: var(--wms-text) !important;
+      border: 1px solid var(--wms-border-overlay) !important;
+      border-radius: 10px;
+      min-height: 44px;
+    }
+    #gate-open-new-dispatch-btn:hover,
+    #bulk-apply-dest-btn:hover {
+      background: var(--wms-s3) !important;
+      background-color: var(--wms-s3) !important;
+    }
+    #bulk-delete-btn {
+      background: var(--wms-err-soft) !important;
+      color: var(--wms-err) !important;
+      border: 1px solid var(--wms-err) !important;
+      border-radius: 10px;
+      min-height: 44px;
+    }
+
+    /* Consistent Dark Typography & Semantic Borders inside Cards/Panels/Tables */
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-white { color: var(--wms-text); }
     :is(.glass-panel, .glass-card, #bulk-toolbar) .text-slate-100,
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-slate-200 {
-      color: #0F131A;
-    }
-    :is(.glass-panel, .glass-card, #bulk-toolbar) :is([class*="bg-gradient-"], [class*="bg-blue-6"], [class*="bg-blue-5"], [class*="bg-cyan-6"], [class*="bg-purple-6"], [class*="bg-emerald-6"], [class*="bg-rose-6"], [class*="bg-amber-6"], [class*="bg-indigo-6"]) .text-white {
-      color: #FFFFFF !important;
-    }
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-slate-300 { color: #394252; }
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-slate-400 { color: #5A6577; }
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-slate-500 { color: #647082; }
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-slate-200 { color: var(--wms-text); }
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-slate-300 { color: var(--wms-text-sec); }
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-slate-400 { color: var(--wms-text-muted); }
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-slate-500 { color: var(--wms-text-dis); }
     :is(.glass-panel, .glass-card, #bulk-toolbar) .border-white\/5,
     :is(.glass-panel, .glass-card, #bulk-toolbar) .border-white\/10,
     :is(.glass-panel, .glass-card, #bulk-toolbar) .border-white\/15,
     :is(.glass-panel, .glass-card, #bulk-toolbar) .border-white\/20,
     :is(.glass-panel, .glass-card, #bulk-toolbar) .divide-white\/5 > :not([hidden]) ~ :not([hidden]),
     :is(.glass-panel, .glass-card, #bulk-toolbar) .divide-white\/10 > :not([hidden]) ~ :not([hidden]) {
-      border-color: #CBD3DF;
+      border-color: var(--wms-border);
     }
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .bg-white\/5 { background-color: rgba(15, 19, 26, 0.04); }
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .bg-white\/10 { background-color: rgba(15, 19, 26, 0.07); }
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .hover\:bg-white\/5:hover { background-color: rgba(15, 19, 26, 0.06); }
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .hover\:bg-white\/10:hover { background-color: rgba(15, 19, 26, 0.10); }
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .hover\:bg-slate-800:hover,
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .hover\:bg-slate-700:hover { background-color: #E4E9F1; }
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .bg-slate-800,
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .bg-slate-900 {
-      background-color: #EFF2F7;
-      color: #0F131A;
-      border-color: #CBD3DF;
-    }
-    :is(.glass-panel, .glass-card, #bulk-toolbar, .filter-status-chip:not(.active), .filter-sector-chip:not(.active), .filter-carrier-chip:not(.active), #open-staging-btn, #open-protocol-btn, #export-csv-btn, #export-json-btn) .text-emerald-300,
-    :is(.glass-panel, .glass-card, #bulk-toolbar, .filter-status-chip:not(.active), .filter-sector-chip:not(.active), .filter-carrier-chip:not(.active), #open-staging-btn, #open-protocol-btn, #export-csv-btn, #export-json-btn) .text-emerald-400 { color: #15803D; }
-    :is(.glass-panel, .glass-card, #bulk-toolbar, .filter-status-chip:not(.active), .filter-sector-chip:not(.active), .filter-carrier-chip:not(.active), #open-staging-btn, #open-protocol-btn, #export-csv-btn, #export-json-btn) .text-amber-300,
-    :is(.glass-panel, .glass-card, #bulk-toolbar, .filter-status-chip:not(.active), .filter-sector-chip:not(.active), .filter-carrier-chip:not(.active), #open-staging-btn, #open-protocol-btn, #export-csv-btn, #export-json-btn) .text-amber-400 { color: #B45309; }
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .bg-white\/5 { background-color: var(--wms-s2); }
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .bg-white\/10 { background-color: var(--wms-s3); }
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .hover\:bg-white\/5:hover,
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .hover\:bg-white\/10:hover,
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .hover\:bg-white\/\[0\.03\]:hover { background-color: var(--wms-s3); }
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-emerald-300,
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-emerald-400 { color: var(--wms-ok); }
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-amber-300,
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-amber-400 { color: var(--wms-warn); }
     :is(.glass-panel, .glass-card, #bulk-toolbar) .text-rose-300,
     :is(.glass-panel, .glass-card, #bulk-toolbar) .text-rose-400,
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-red-400 { color: #B91C1C; }
-    :is(.glass-panel, .glass-card, #bulk-toolbar, .filter-sector-chip:not(.active), .filter-carrier-chip:not(.active), #open-staging-btn, #export-json-btn) .text-blue-300,
-    :is(.glass-panel, .glass-card, #bulk-toolbar, .filter-sector-chip:not(.active), .filter-carrier-chip:not(.active), #open-staging-btn, #export-json-btn) .text-blue-400,
-    :is(.glass-panel, .glass-card, #bulk-toolbar, .filter-sector-chip:not(.active), .filter-carrier-chip:not(.active), #open-staging-btn, #export-json-btn) .text-cyan-300,
-    :is(.glass-panel, .glass-card, #bulk-toolbar, .filter-sector-chip:not(.active), .filter-carrier-chip:not(.active), #open-staging-btn, #export-json-btn) .text-cyan-400 { color: #0F131A; }
-    :is(.glass-panel, .glass-card, #bulk-toolbar, .filter-sector-chip:not(.active), .filter-carrier-chip:not(.active), #open-protocol-btn) .text-purple-300,
-    :is(.glass-panel, .glass-card, #bulk-toolbar, .filter-sector-chip:not(.active), .filter-carrier-chip:not(.active), #open-protocol-btn) .text-purple-400,
-    :is(.glass-panel, .glass-card, #bulk-toolbar, .filter-sector-chip:not(.active), .filter-carrier-chip:not(.active), #open-protocol-btn) .text-indigo-300,
-    :is(.glass-panel, .glass-card, #bulk-toolbar, .filter-sector-chip:not(.active), .filter-carrier-chip:not(.active), #open-protocol-btn) .text-indigo-400 { color: #394252; }
-    :is(.glass-panel, .glass-card, #bulk-toolbar) select,
-    :is(.glass-panel, .glass-card, #bulk-toolbar) input:not([type="checkbox"]):not([type="radio"]),
-    :is(.glass-panel, .glass-card, #bulk-toolbar) textarea {
-      color: #0F131A;
-    }
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-red-400 { color: var(--wms-err); }
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-blue-300,
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-blue-400,
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-cyan-300,
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-cyan-400,
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-indigo-300,
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-indigo-400,
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-purple-300,
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-purple-400 { color: var(--wms-accent); }
     :is(.glass-panel, .glass-card) table thead {
-      background-color: #EFF2F7;
-      color: #394252;
-      border-bottom: 1px solid #CBD3DF;
+      background-color: var(--wms-chrome);
+      color: var(--wms-text-muted);
+      border-bottom: 1px solid var(--wms-border);
     }
 
-    .tab-btn,
-    .gate-sub-btn {
-      min-height: 42px;
-      border: 1px solid transparent;
-      white-space: nowrap;
-      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    /* Dark Checkboxes & Controls */
+    input[type="checkbox"],
+    input[type="radio"] {
+      accent-color: var(--wms-accent);
+      background-color: var(--wms-s2);
+      border-color: var(--wms-border-overlay);
     }
 
+    /* Accessible Focus Ring */
     button:focus-visible,
     a:focus-visible,
     input:focus-visible,
     select:focus-visible,
     textarea:focus-visible {
-      outline: 2px solid #0F131A;
+      outline: 2px solid var(--wms-accent);
       outline-offset: 2px;
+    }
+
+    /* Honest Standalone APK Badge */
+    .apk-unavailable-pill {
+      background-color: var(--wms-s2);
+      color: var(--wms-text-muted);
+      border: 1px solid var(--wms-border);
+      border-radius: 8px;
     }
 
     #app > main {
@@ -354,8 +506,8 @@
     @media (max-width: 640px) {
       #app > header {
         flex-wrap: wrap;
-        gap: 0.65rem;
-        padding: 0.75rem;
+        gap: 0.5rem;
+        padding: 0.65rem 0.75rem;
       }
       #app > header > :first-child {
         display: flex;
@@ -367,19 +519,23 @@
         display: flex;
         flex: 1 1 100%;
         justify-content: space-between;
+        align-items: center;
+        gap: 0.4rem;
+        padding-top: 0.4rem;
+        border-top: 1px solid var(--wms-border);
       }
       #app > nav {
-        gap: 0.4rem;
-        padding: 0.55rem 0.75rem;
+        gap: 0.35rem;
+        padding: 0.5rem 0.75rem;
         scroll-padding-inline: 0.75rem;
         -webkit-overflow-scrolling: touch;
       }
       #app > nav .tab-btn {
         min-height: 44px;
-        padding-inline: 0.8rem;
+        padding-inline: 0.75rem;
       }
       #app > main {
-        padding: 0.8rem 0.7rem max(1.25rem, env(safe-area-inset-bottom));
+        padding: 0.75rem 0.75rem max(1.25rem, env(safe-area-inset-bottom));
         gap: 1rem;
       }
     }
@@ -393,14 +549,14 @@
       }
     }
 
-    /* Pulse animation */
+    /* Subtle live status dot pulse */
     @keyframes livePulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.3); opacity: 0.6; }
+      50% { transform: scale(1.25); opacity: 0.65; }
     }
     .live-pulse { animation: livePulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 
-    /* Print styles */
+    /* Print styles — ALLOWED white thermal paper & A4 protocol exception */
     @media print {
       body.printing-label {
         width: 100mm !important;
@@ -461,7 +617,7 @@
     }
   </style>
 </head>
-<body class="text-[#F4F6FA] min-h-screen font-sans selection:bg-[#FFFFFF] selection:text-[#0F131A] relative overflow-x-hidden antialiased">
+<body class="bg-[#0B0E12] text-[#97A3B4] min-h-screen font-sans selection:bg-[#6B9EC8] selection:text-[#0B0E12] relative overflow-x-hidden antialiased">
 
   <!-- FLOATING TOAST NOTIFICATION CONTAINER -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
@@ -470,90 +626,90 @@
   <div id="app" class="relative z-10 flex flex-col min-h-screen">
     
     <!-- TOP NAVIGATION BAR -->
-    <header class="sticky top-0 z-40 glass-panel px-4 lg:px-6 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center border border-white/80 shadow-sm">
-          <i data-lucide="scan-barcode" class="w-5 h-5 text-[#1E232B]"></i>
+    <header class="sticky top-0 z-40 px-4 lg:px-6 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-[#1B222C] flex items-center justify-center border border-[#26303D] shrink-0">
+          <i data-lucide="scan-barcode" class="w-4 h-4 text-[#E3E8EF]"></i>
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span class="font-extrabold text-base tracking-tight text-white">KapiKluska WMS</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/20 uppercase tracking-wider">Control Tower</span>
+            <span class="font-semibold text-[15px] tracking-tight text-[#E3E8EF] truncate">KapiKluska WMS</span>
+            <span class="hidden sm:inline text-[10px] font-medium px-2 py-0.5 rounded bg-[#1B222C] text-[#8896AA] border border-[#26303D] uppercase tracking-wider">Control Tower</span>
           </div>
-          <p class="text-[11px] text-slate-400 font-medium">Dyspozytornia & Analityka Magazynowa</p>
+          <p class="hidden sm:block text-[11px] text-[#8896AA] font-medium truncate">Dyspozytornia & Analityka Magazynowa</p>
         </div>
       </div>
 
       <!-- CENTER: Live Clock & Status Badge -->
-      <div class="hidden md:flex items-center gap-4">
-        <div id="live-clock" class="text-xs font-mono font-semibold px-3 py-1.5 rounded-lg bg-obsidian-900/80 border border-white/5 text-slate-300">
+      <div class="hidden md:flex items-center gap-3">
+        <div id="live-clock" class="text-xs font-mono font-semibold px-3 py-1.5 rounded-lg bg-[#141920] border border-[#26303D] text-[#97A3B4] tabular-nums">
           --:--:--
         </div>
-        <div id="connection-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-obsidian-900/80 border border-white/10 text-xs font-mono">
-          <span id="net-status-dot" class="w-2 h-2 rounded-full bg-amber-400 live-pulse"></span>
-          <span id="net-status-text" class="text-amber-400 font-bold uppercase tracking-wider text-[11px]">Łączenie...</span>
+        <div id="connection-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#141920] border border-[#26303D] text-xs font-mono">
+          <span id="net-status-dot" class="w-1.5 h-1.5 rounded-full bg-[#D6983A] live-pulse"></span>
+          <span id="net-status-text" class="text-[#D6983A] font-semibold uppercase tracking-wider text-[11px]">Łączenie...</span>
         </div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
         <!-- PDF Master Audit Download Button -->
-        <a href="/audyt.pdf" target="_blank" download="Audyt_Techniczny_KapiKluska_WMS.pdf" title="Pobierz porównanie baseline i aktualny audyt" class="audit-pdf-link p-2 sm:px-3 sm:py-2 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 text-xs font-bold shadow-sm">
-          <i data-lucide="file-down" class="w-4 h-4 text-emerald-400"></i>
-          <span class="hidden sm:inline">Master Audyt PDF</span>
+        <a href="/audyt.pdf" target="_blank" download="Audyt_Techniczny_KapiKluska_WMS.pdf" title="Pobierz porównanie baseline i aktualny audyt" class="audit-pdf-link p-2 sm:px-3 sm:py-2 rounded-[10px] bg-[#1B222C] hover:bg-[#232C38] text-[#97A3B4] hover:text-[#E3E8EF] border border-[#313E50] transition flex items-center gap-1.5 text-xs font-semibold">
+          <i data-lucide="file-down" class="w-4 h-4 text-[#8896AA]"></i>
+          <span class="hidden sm:inline">Audyt PDF</span>
         </a>
 
-        <button id="sound-toggle-btn" title="Przełącz dźwięki" class="p-2 rounded-lg bg-obsidian-850 hover:bg-slate-800 text-slate-300 border border-white/10 transition">
-          <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4 text-cyan-400"></i>
+        <button id="sound-toggle-btn" title="Przełącz dźwięki" class="p-2 rounded-[10px] bg-[#1B222C] hover:bg-[#232C38] text-[#97A3B4] border border-[#313E50] transition">
+          <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4 text-[#97A3B4]"></i>
         </button>
 
-        <button id="refresh-data-btn" title="Odśwież dane" class="p-2 rounded-lg bg-obsidian-850 hover:bg-slate-800 text-slate-300 border border-white/10 transition flex items-center gap-1.5 text-xs font-semibold">
-          <i data-lucide="refresh-cw" class="w-4 h-4 text-blue-400"></i>
+        <button id="refresh-data-btn" title="Odśwież dane" class="p-2 rounded-[10px] bg-[#1B222C] hover:bg-[#232C38] text-[#97A3B4] border border-[#313E50] transition flex items-center gap-1.5 text-xs font-semibold">
+          <i data-lucide="refresh-cw" class="w-4 h-4 text-[#97A3B4]"></i>
           <span class="hidden sm:inline">Odśwież</span>
         </button>
 
-        <div class="flex items-center gap-2 pl-2 border-l border-white/10">
-          <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-slate-600 to-slate-800 border border-white/20 flex items-center justify-center text-xs font-bold text-white shadow-md">
+        <div class="flex items-center gap-2 pl-2 border-l border-[#26303D]">
+          <div class="w-8 h-8 rounded-lg bg-[#1B222C] border border-[#313E50] flex items-center justify-center text-xs font-semibold text-[#E3E8EF]">
             <span id="operator-avatar">OP</span>
           </div>
           <div class="hidden lg:block text-left">
-            <div id="current-operator-name" class="text-xs font-bold text-white leading-tight">Admin</div>
-            <div class="text-[10px] text-emerald-400 font-semibold">Zalogowany</div>
+            <div id="current-operator-name" class="text-xs font-semibold text-[#E3E8EF] leading-tight">Admin</div>
+            <div class="text-[10px] text-[#3BB273] font-semibold">Zalogowany</div>
           </div>
         </div>
       </div>
     </header>
 
     <!-- NAVIGATION TABS -->
-    <nav class="bg-obsidian-900/90 border-b border-white/5 px-4 lg:px-6 py-2 flex items-center gap-2 overflow-x-auto">
-      <button data-tab="view-dashboard" class="tab-btn active px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-blue-600/20 text-blue-400 border border-blue-500/30 shrink-0">
+    <nav class="px-4 lg:px-6 py-1.5 flex items-center gap-1.5 overflow-x-auto">
+      <button data-tab="view-dashboard" class="tab-btn active px-3.5 py-2 text-xs font-semibold transition flex items-center gap-2 shrink-0">
         <i data-lucide="layout-grid" class="w-4 h-4"></i>
-        <span>Pulpit Operacyjny</span>
+        <span>Pulpit</span>
       </button>
-      <button data-tab="view-gate" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-400 hover:text-slate-200 hover:bg-white/5 shrink-0">
+      <button data-tab="view-gate" class="tab-btn px-3.5 py-2 text-xs font-semibold transition flex items-center gap-2 shrink-0">
         <i data-lucide="truck" class="w-4 h-4"></i>
-        <span>Gate CFS & E-Brama</span>
-        <span id="nav-gate-badge" class="hidden px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">0</span>
+        <span>Gate CFS</span>
+        <span id="nav-gate-badge" class="hidden px-1.5 py-0.5 text-[10px] font-semibold rounded bg-[#E06C6C1F] text-[#E06C6C] border border-[#E06C6C]/30 font-mono tabular-nums">0</span>
       </button>
-      <button data-tab="view-t1" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-400 hover:text-slate-200 hover:bg-white/5 shrink-0">
+      <button data-tab="view-t1" class="tab-btn px-3.5 py-2 text-xs font-semibold transition flex items-center gap-2 shrink-0">
         <i data-lucide="file-check-2" class="w-4 h-4"></i>
-        <span>Rejestr Celny T1/MRN</span>
-        <span id="nav-t1-badge" class="hidden px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">0</span>
+        <span>T1/MRN</span>
+        <span id="nav-t1-badge" class="hidden px-1.5 py-0.5 text-[10px] font-semibold rounded bg-[#6B9EC81F] text-[#6B9EC8] border border-[#6B9EC866] font-mono tabular-nums">0</span>
       </button>
-      <button data-tab="view-analytics" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-400 hover:text-slate-200 hover:bg-white/5 shrink-0">
+      <button data-tab="view-analytics" class="tab-btn px-3.5 py-2 text-xs font-semibold transition flex items-center gap-2 shrink-0">
         <i data-lucide="trending-up" class="w-4 h-4"></i>
-        <span>Analityka & Wykresy</span>
+        <span>Analityka</span>
       </button>
-      <button data-tab="view-audit" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-400 hover:text-slate-200 hover:bg-white/5 shrink-0">
+      <button data-tab="view-audit" class="tab-btn px-3.5 py-2 text-xs font-semibold transition flex items-center gap-2 shrink-0">
         <i data-lucide="shield-check" class="w-4 h-4"></i>
-        <span>Dziennik Audytu (Audit Trail)</span>
+        <span>Audyt</span>
       </button>
-      <button data-tab="view-leaderboard" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-400 hover:text-slate-200 hover:bg-white/5 shrink-0">
+      <button data-tab="view-leaderboard" class="tab-btn px-3.5 py-2 text-xs font-semibold transition flex items-center gap-2 shrink-0">
         <i data-lucide="award" class="w-4 h-4"></i>
-        <span>Ranking Operatorów</span>
+        <span>Ranking</span>
       </button>
-      <a href="/audyt.pdf" target="_blank" download="Audyt_Techniczny_KapiKluska_WMS.pdf" class="audit-pdf-link ml-auto px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 shrink-0">
-        <i data-lucide="file-text" class="w-4 h-4"></i>
-        <span>📄 Pobierz Audyt: baseline vs obecna wersja (18 stron)</span>
+      <a href="/audyt.pdf" target="_blank" download="Audyt_Techniczny_KapiKluska_WMS.pdf" title="Pobierz audyt: baseline vs obecna wersja (18 stron)" class="audit-pdf-link ml-auto px-3 py-2 rounded-[10px] text-xs font-semibold transition flex items-center gap-1.5 text-[#97A3B4] hover:text-[#E3E8EF] bg-[#1B222C] hover:bg-[#232C38] border border-[#313E50] shrink-0">
+        <i data-lucide="file-text" class="w-4 h-4 text-[#8896AA]"></i>
+        <span>Audyt PDF</span>
       </a>
     </nav>
 
@@ -613,122 +769,134 @@
       <div id="tab-view-dashboard" class="tab-content space-y-6">
         
         <!-- KPI METRICS GRID -->
-        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 lg:gap-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2.5 lg:gap-3">
           <!-- Total -->
-          <div class="glass-card glass-card-hover rounded-2xl p-4 border border-blue-500/20">
-            <div class="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider">
+          <div class="glass-card glass-card-hover rounded-[14px] p-4">
+            <div class="flex items-center justify-between text-[#8896AA] text-[11px] font-medium uppercase tracking-[0.08em]">
               <span>Wszystkie</span>
-              <i data-lucide="layers" class="w-4 h-4 text-blue-400"></i>
+              <span class="w-8 h-8 rounded-lg bg-[#1B222C] border border-[#26303D] flex items-center justify-center shrink-0">
+                <i data-lucide="layers" class="w-[18px] h-[18px] text-[#6B9EC8]"></i>
+              </span>
             </div>
-            <div id="stat-total" class="text-2xl lg:text-3xl font-black font-mono text-white mt-2">0</div>
-            <div class="text-[11px] text-slate-400 mt-1">Łączny wolumen</div>
+            <div id="stat-total" class="text-[28px] leading-tight font-semibold font-mono text-[#E3E8EF] mt-2 tabular-nums">0</div>
+            <div class="text-[12px] text-[#8896AA] mt-1">Łączny wolumen</div>
           </div>
 
           <!-- Zostaje (Magazyn) -->
-          <div class="glass-card glass-card-hover rounded-2xl p-4 border border-emerald-500/20">
-            <div class="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider">
-              <span>Na Magazynie</span>
-              <i data-lucide="warehouse" class="w-4 h-4 text-emerald-400"></i>
+          <div class="glass-card glass-card-hover rounded-[14px] p-4">
+            <div class="flex items-center justify-between text-[#8896AA] text-[11px] font-medium uppercase tracking-[0.08em]">
+              <span>Na magazynie</span>
+              <span class="w-8 h-8 rounded-lg bg-[#1B222C] border border-[#26303D] flex items-center justify-center shrink-0">
+                <i data-lucide="warehouse" class="w-[18px] h-[18px] text-[#3BB273]"></i>
+              </span>
             </div>
-            <div id="stat-stay" class="text-2xl lg:text-3xl font-black font-mono text-emerald-400 mt-2">0</div>
-            <div class="text-[11px] text-slate-400 mt-1">Status: ZOSTAJE</div>
+            <div id="stat-stay" class="text-[28px] leading-tight font-semibold font-mono text-[#E3E8EF] mt-2 tabular-nums">0</div>
+            <div class="text-[12px] text-[#8896AA] mt-1 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#3BB273]"></span>Status: ZOSTAJE</div>
           </div>
 
           <!-- Oczekiwanie -->
-          <div class="glass-card glass-card-hover rounded-2xl p-4 border border-amber-500/20">
-            <div class="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider">
+          <div class="glass-card glass-card-hover rounded-[14px] p-4">
+            <div class="flex items-center justify-between text-[#8896AA] text-[11px] font-medium uppercase tracking-[0.08em]">
               <span>Oczekujące</span>
-              <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
+              <span class="w-8 h-8 rounded-lg bg-[#1B222C] border border-[#26303D] flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-[18px] h-[18px] text-[#D6983A]"></i>
+              </span>
             </div>
-            <div id="stat-pending" class="text-2xl lg:text-3xl font-black font-mono text-amber-400 mt-2">0</div>
-            <div class="text-[11px] text-slate-400 mt-1">Do przyjęcia / skanu</div>
+            <div id="stat-pending" class="text-[28px] leading-tight font-semibold font-mono text-[#E3E8EF] mt-2 tabular-nums">0</div>
+            <div class="text-[12px] text-[#8896AA] mt-1 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#D6983A]"></span>Do przyjęcia</div>
           </div>
 
           <!-- Wydane -->
-          <div class="glass-card glass-card-hover rounded-2xl p-4 border border-purple-500/20">
-            <div class="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider">
+          <div class="glass-card glass-card-hover rounded-[14px] p-4">
+            <div class="flex items-center justify-between text-[#8896AA] text-[11px] font-medium uppercase tracking-[0.08em]">
               <span>Wydane</span>
-              <i data-lucide="truck" class="w-4 h-4 text-purple-400"></i>
+              <span class="w-8 h-8 rounded-lg bg-[#1B222C] border border-[#26303D] flex items-center justify-center shrink-0">
+                <i data-lucide="truck" class="w-[18px] h-[18px] text-[#6B9EC8]"></i>
+              </span>
             </div>
-            <div id="stat-dispatched" class="text-2xl lg:text-3xl font-black font-mono text-purple-400 mt-2">0</div>
-            <div class="text-[11px] text-slate-400 mt-1">Wydane kurierom</div>
+            <div id="stat-dispatched" class="text-[28px] leading-tight font-semibold font-mono text-[#E3E8EF] mt-2 tabular-nums">0</div>
+            <div class="text-[12px] text-[#8896AA] mt-1">Wydane kurierom</div>
           </div>
 
           <!-- Suma Colli -->
-          <div class="glass-card glass-card-hover rounded-2xl p-4 border border-cyan-500/20">
-            <div class="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider">
-              <span>Suma Colli</span>
-              <i data-lucide="boxes" class="w-4 h-4 text-cyan-400"></i>
+          <div class="glass-card glass-card-hover rounded-[14px] p-4">
+            <div class="flex items-center justify-between text-[#8896AA] text-[11px] font-medium uppercase tracking-[0.08em]">
+              <span>Suma colli</span>
+              <span class="w-8 h-8 rounded-lg bg-[#1B222C] border border-[#26303D] flex items-center justify-center shrink-0">
+                <i data-lucide="boxes" class="w-[18px] h-[18px] text-[#97A3B4]"></i>
+              </span>
             </div>
-            <div id="sum-colli-val" class="text-2xl lg:text-3xl font-black font-mono text-cyan-400 mt-2">0</div>
-            <div class="text-[11px] text-slate-400 mt-1">Ilość opakowań</div>
+            <div id="sum-colli-val" class="text-[28px] leading-tight font-semibold font-mono text-[#E3E8EF] mt-2 tabular-nums">0</div>
+            <div class="text-[12px] text-[#8896AA] mt-1">Liczba opakowań</div>
           </div>
 
           <!-- Suma Wagi -->
-          <div class="glass-card glass-card-hover rounded-2xl p-4 border border-slate-700/50">
-            <div class="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider">
-              <span>Masa Towaru</span>
-              <i data-lucide="scale" class="w-4 h-4 text-slate-400"></i>
+          <div class="glass-card glass-card-hover rounded-[14px] p-4">
+            <div class="flex items-center justify-between text-[#8896AA] text-[11px] font-medium uppercase tracking-[0.08em]">
+              <span>Masa towaru</span>
+              <span class="w-8 h-8 rounded-lg bg-[#1B222C] border border-[#26303D] flex items-center justify-center shrink-0">
+                <i data-lucide="scale" class="w-[18px] h-[18px] text-[#97A3B4]"></i>
+              </span>
             </div>
-            <div id="sum-weight-val" class="text-2xl lg:text-3xl font-black font-mono text-slate-200 mt-2">0 kg</div>
-            <div class="text-[11px] text-slate-400 mt-1">Tonaż całkowity</div>
+            <div id="sum-weight-val" class="text-[28px] leading-tight font-semibold font-mono text-[#E3E8EF] mt-2 tabular-nums">0 kg</div>
+            <div class="text-[12px] text-[#8896AA] mt-1">Tonaż całkowity</div>
           </div>
         </div>
 
         <!-- SECTOR LIVE DISTRIBUTION BARS -->
-        <div class="glass-panel rounded-2xl p-5 border border-white/10">
-          <div class="flex items-center justify-between mb-4">
+        <div class="glass-panel rounded-[14px] p-4">
+          <div class="flex items-center justify-between mb-3.5">
             <div class="flex items-center gap-2">
-              <i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i>
-              <h2 class="text-sm font-bold text-white uppercase tracking-wider">Obłożenie Sektorów Magazynu</h2>
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#8896AA]"></i>
+              <h2 class="text-[15px] font-semibold text-[#E3E8EF]">Obłożenie sektorów magazynu</h2>
             </div>
-            <div class="text-xs text-slate-400">
-              Realizacja: <strong id="progress-percent" class="text-emerald-400 font-mono font-bold">0%</strong>
+            <div class="text-xs text-[#8896AA]">
+              Realizacja: <strong id="progress-percent" class="text-[#E3E8EF] font-mono font-semibold tabular-nums">0%</strong>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <!-- PATON -->
-            <div class="p-3 rounded-xl bg-obsidian-900/80 border border-blue-500/20">
-              <div class="flex justify-between text-xs font-bold mb-1">
-                <span class="text-blue-400">PATON</span>
-                <span id="count-sec-paton" class="font-mono text-white">0</span>
+            <div class="p-3 rounded-[10px] bg-[#1B222C] border border-[#26303D]">
+              <div class="flex justify-between text-xs font-semibold mb-2">
+                <span class="text-[#97A3B4]">PATON</span>
+                <span id="count-sec-paton" class="font-mono text-[#E3E8EF] tabular-nums">0</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-obsidian-950 overflow-hidden">
-                <div id="bar-sec-paton" class="h-full bg-gradient-to-r from-blue-600 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div class="w-full h-1 rounded-full bg-[#232C38] overflow-hidden">
+                <div id="bar-sec-paton" class="h-full bg-[#6B9EC8] rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
             </div>
 
             <!-- B25 -->
-            <div class="p-3 rounded-xl bg-obsidian-900/80 border border-indigo-500/20">
-              <div class="flex justify-between text-xs font-bold mb-1">
-                <span class="text-indigo-400">B25</span>
-                <span id="count-sec-b25" class="font-mono text-white">0</span>
+            <div class="p-3 rounded-[10px] bg-[#1B222C] border border-[#26303D]">
+              <div class="flex justify-between text-xs font-semibold mb-2">
+                <span class="text-[#97A3B4]">B25</span>
+                <span id="count-sec-b25" class="font-mono text-[#E3E8EF] tabular-nums">0</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-obsidian-950 overflow-hidden">
-                <div id="bar-sec-b25" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div class="w-full h-1 rounded-full bg-[#232C38] overflow-hidden">
+                <div id="bar-sec-b25" class="h-full bg-[#6B9EC8] rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
             </div>
 
             <!-- B10 -->
-            <div class="p-3 rounded-xl bg-obsidian-900/80 border border-purple-500/20">
-              <div class="flex justify-between text-xs font-bold mb-1">
-                <span class="text-purple-400">B10</span>
-                <span id="count-sec-b10" class="font-mono text-white">0</span>
+            <div class="p-3 rounded-[10px] bg-[#1B222C] border border-[#26303D]">
+              <div class="flex justify-between text-xs font-semibold mb-2">
+                <span class="text-[#97A3B4]">B10</span>
+                <span id="count-sec-b10" class="font-mono text-[#E3E8EF] tabular-nums">0</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-obsidian-950 overflow-hidden">
-                <div id="bar-sec-b10" class="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div class="w-full h-1 rounded-full bg-[#232C38] overflow-hidden">
+                <div id="bar-sec-b10" class="h-full bg-[#6B9EC8] rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
             </div>
 
             <!-- WC -->
-            <div class="p-3 rounded-xl bg-obsidian-900/80 border border-emerald-500/20">
-              <div class="flex justify-between text-xs font-bold mb-1">
-                <span class="text-emerald-400">WC</span>
-                <span id="count-sec-wc" class="font-mono text-white">0</span>
+            <div class="p-3 rounded-[10px] bg-[#1B222C] border border-[#26303D]">
+              <div class="flex justify-between text-xs font-semibold mb-2">
+                <span class="text-[#97A3B4]">WC</span>
+                <span id="count-sec-wc" class="font-mono text-[#E3E8EF] tabular-nums">0</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-obsidian-950 overflow-hidden">
-                <div id="bar-sec-wc" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div class="w-full h-1 rounded-full bg-[#232C38] overflow-hidden">
+                <div id="bar-sec-wc" class="h-full bg-[#6B9EC8] rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
             </div>
           </div>
@@ -963,7 +1131,7 @@
         <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-rose-600 flex items-center justify-center shadow-lg border border-white/10">
+              <div class="w-9 h-9 rounded-lg bg-[#1B222C] flex items-center justify-center border border-[#26303D]">
                 <i data-lucide="truck" class="w-5 h-5 text-white"></i>
               </div>
               <div>
@@ -979,13 +1147,13 @@
 
           <!-- Quick Action Buttons -->
           <div class="flex flex-wrap items-center gap-2">
-            <button id="gate-open-new-delivery-btn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-blue-600/30">
+            <button id="gate-open-new-delivery-btn" class="px-3.5 py-2 rounded-[10px] bg-[#6B9EC8] hover:bg-[#82B0D6] text-[#0B0E12] text-xs font-semibold transition flex items-center gap-1.5">
               <i data-lucide="plus-circle" class="w-4 h-4"></i>
-              <span>+ Dostawa</span>
+              <span>Nowa dostawa</span>
             </button>
-            <button id="gate-open-new-dispatch-btn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-purple-600/30">
+            <button id="gate-open-new-dispatch-btn" class="px-3.5 py-2 rounded-[10px] bg-[#1B222C] hover:bg-[#232C38] text-[#E3E8EF] border border-[#313E50] text-xs font-semibold transition flex items-center gap-1.5">
               <i data-lucide="send" class="w-4 h-4"></i>
-              <span>+ Wydanie TIR</span>
+              <span>Wydanie TIR</span>
             </button>
             <button id="gate-open-new-transport-btn" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-xs font-bold transition flex items-center gap-1.5">
               <i data-lucide="truck" class="w-4 h-4 text-emerald-400"></i>
@@ -1060,32 +1228,32 @@
           </div>
         </div>
 
-        <!-- Sub-Navigation Tabs inside Gate -->
-        <div class="flex items-center gap-2 border-b border-white/10 pb-2 overflow-x-auto scroll-smooth">
-          <button data-gate-sub="deliveries" class="gate-sub-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 shrink-0">
-            <i data-lucide="package-search" class="w-3.5 h-3.5"></i>
-            <span>Dostawy Export/Import</span>
-            <span id="sub-del-count" class="px-1.5 py-0.2 rounded-full bg-white/10 text-[10px]">0</span>
+        <!-- Sub-Navigation Tabs inside Gate (synced with Android YMS/CFS model) -->
+        <div class="flex items-center gap-2 border-b border-[#26303D] pb-2.5 overflow-x-auto scroll-smooth">
+          <button data-gate-sub="deliveries" class="gate-sub-btn active px-3.5 py-2 rounded-[10px] text-xs font-semibold flex items-center gap-2 shrink-0 transition">
+            <i data-lucide="package-plus" class="w-4 h-4"></i>
+            <span>Dostawy</span>
+            <span id="sub-del-count" class="px-1.5 py-0.5 rounded bg-[#1B222C] text-[10px] font-mono tabular-nums text-[#97A3B4]">0</span>
           </button>
-          <button data-gate-sub="dispatches" class="gate-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 hover:bg-white/5 flex items-center gap-1.5 shrink-0">
-            <i data-lucide="truck" class="w-3.5 h-3.5"></i>
-            <span>Wydania & Załadunek TIR</span>
-            <span id="sub-disp-count" class="px-1.5 py-0.2 rounded-full bg-white/10 text-[10px]">0</span>
+          <button data-gate-sub="dispatches" class="gate-sub-btn px-3.5 py-2 rounded-[10px] text-xs font-semibold flex items-center gap-2 shrink-0 transition">
+            <i data-lucide="package-minus" class="w-4 h-4"></i>
+            <span>Wydania</span>
+            <span id="sub-disp-count" class="px-1.5 py-0.5 rounded bg-[#1B222C] text-[10px] font-mono tabular-nums text-[#97A3B4]">0</span>
           </button>
-          <button data-gate-sub="units" class="gate-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 hover:bg-white/5 flex items-center gap-1.5 shrink-0">
-            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-            <span>Rejestr E-Brama & Alejki</span>
-            <span id="sub-units-count" class="px-1.5 py-0.2 rounded-full bg-white/10 text-[10px]">0</span>
+          <button data-gate-sub="units" class="gate-sub-btn px-3.5 py-2 rounded-[10px] text-xs font-semibold flex items-center gap-2 shrink-0 transition">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>Stany</span>
+            <span id="sub-units-count" class="px-1.5 py-0.5 rounded bg-[#1B222C] text-[10px] font-mono tabular-nums text-[#97A3B4]">0</span>
           </button>
-          <button data-gate-sub="transports" class="gate-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 hover:bg-white/5 flex items-center gap-1.5 shrink-0">
-            <i data-lucide="truck" class="w-3.5 h-3.5"></i>
-            <span>Transport, Rampy & Audyt</span>
-            <span id="sub-transports-count" class="px-1.5 py-0.2 rounded-full bg-white/10 text-[10px]">0</span>
+          <button data-gate-sub="transports" class="gate-sub-btn px-3.5 py-2 rounded-[10px] text-xs font-semibold flex items-center gap-2 shrink-0 transition">
+            <i data-lucide="truck" class="w-4 h-4"></i>
+            <span>Brama</span>
+            <span id="sub-transports-count" class="px-1.5 py-0.5 rounded bg-[#1B222C] text-[10px] font-mono tabular-nums text-[#97A3B4]">0</span>
           </button>
-          <button data-gate-sub="photos" class="gate-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 hover:bg-white/5 flex items-center gap-1.5 shrink-0">
-            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-            <span>Zdjęcia Dowodowe</span>
-            <span id="sub-photos-count" class="px-1.5 py-0.2 rounded-full bg-white/10 text-[10px]">0</span>
+          <button data-gate-sub="photos" class="gate-sub-btn px-3.5 py-2 rounded-[10px] text-xs font-semibold flex items-center gap-2 shrink-0 transition">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+            <span>Zdjęcia</span>
+            <span id="sub-photos-count" class="px-1.5 py-0.5 rounded bg-[#1B222C] text-[10px] font-mono tabular-nums text-[#97A3B4]">0</span>
           </button>
         </div>
 
@@ -1224,7 +1392,7 @@
       <div id="tab-view-t1" class="tab-content hidden space-y-6">
         <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg border border-white/10">
+            <div class="w-9 h-9 rounded-lg bg-[#1B222C] flex items-center justify-center border border-[#26303D]">
               <i data-lucide="file-check-2" class="w-5 h-5 text-white"></i>
             </div>
             <div>
@@ -1237,7 +1405,7 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <button id="t1-open-add-btn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-cyan-600/30">
+            <button id="t1-open-add-btn" class="px-3.5 py-2 rounded-[10px] bg-[#6B9EC8] hover:bg-[#82B0D6] text-[#0B0E12] text-xs font-semibold transition flex items-center gap-1.5">
               <i data-lucide="plus-circle" class="w-4 h-4"></i>
               <span>+ Nowe Zgłoszenie T1/MRN</span>
             </button>
@@ -1696,7 +1864,7 @@
             <span id="gate-load-progress-label" class="text-white font-bold">0 / 0 jednostek</span>
           </div>
           <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-            <div id="gate-load-progress-bar" class="h-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-300" style="width: 0%"></div>
+            <div id="gate-load-progress-bar" class="h-full bg-[#6B9EC8] transition-all duration-300" style="width: 0%"></div>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
             <span>Załadowana waga: <strong id="gate-load-weight-label" class="text-purple-400">0 kg</strong></span>
@@ -2592,12 +2760,17 @@
       const sumColli = rawPackages.reduce((acc, p) => acc + (Number(p.colli) || 1), 0);
       const sumWeight = rawPackages.reduce((acc, p) => acc + (Number(p.weight) || 0), 0);
 
+      const formatWeight = (v) => {
+        const num = Number(v) || 0;
+        if (Math.abs(num - Math.round(num)) < 0.005) return `${Math.round(num)} kg`;
+        return `${num.toFixed(1)} kg`;
+      };
       document.getElementById('stat-total').innerText = total;
       document.getElementById('stat-stay').innerText = stay;
       document.getElementById('stat-pending').innerText = pending;
       document.getElementById('stat-dispatched').innerText = dispatched;
       document.getElementById('sum-colli-val').innerText = sumColli;
-      document.getElementById('sum-weight-val').innerText = sumWeight.toFixed(1) + ' kg';
+      document.getElementById('sum-weight-val').innerText = formatWeight(sumWeight);
 
       document.getElementById('chip-count-all').innerText = total;
       document.getElementById('chip-count-stay').innerText = stay;
@@ -2619,10 +2792,17 @@
       document.getElementById('count-sec-wc').innerText = secWc;
 
       const maxSec = Math.max(1, total);
-      document.getElementById('bar-sec-paton').style.width = `${(secPaton / maxSec) * 100}%`;
-      document.getElementById('bar-sec-b25').style.width = `${(secB25 / maxSec) * 100}%`;
-      document.getElementById('bar-sec-b10').style.width = `${(secB10 / maxSec) * 100}%`;
-      document.getElementById('bar-sec-wc').style.width = `${(secWc / maxSec) * 100}%`;
+      const setSectorBar = (id, count) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const pct = Math.min(100, (count / maxSec) * 100);
+        el.style.width = `${pct}%`;
+        el.style.backgroundColor = pct >= 100 ? '#3BB273' : '#6B9EC8';
+      };
+      setSectorBar('bar-sec-paton', secPaton);
+      setSectorBar('bar-sec-b25', secB25);
+      setSectorBar('bar-sec-b10', secB10);
+      setSectorBar('bar-sec-wc', secWc);
 
       const progress = total > 0 ? Math.round((stay / total) * 100) : 0;
       document.getElementById('progress-percent').innerText = `${progress}%`;
@@ -2767,7 +2947,7 @@
       container.innerHTML = sorted.map((op, idx) => `
         <div class="glass-card rounded-xl p-4 border border-white/10 flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center font-black text-white text-xs">
+            <div class="w-8 h-8 rounded-lg bg-[#1B222C] border border-[#26303D] flex items-center justify-center font-semibold font-mono text-[#E3E8EF] text-xs">
               #${idx + 1}
             </div>
             <div>
@@ -2783,11 +2963,14 @@
       `).join('');
     }
 
-    // Activity Chart (Chart.js)
+    // Activity Chart (Chart.js — Obsidian Steel)
     window.updateActivityChart = function() {
       if (typeof Chart === 'undefined') return;
       const ctx = document.getElementById('activity-chart');
       if (!ctx) return;
+
+      Chart.defaults.color = '#8896AA';
+      Chart.defaults.borderColor = '#26303D';
 
       const sectors = ['PATON', 'B25', 'B10', 'WC', 'INNE'];
       const sectorCounts = sectors.map(s => {
@@ -2809,38 +2992,41 @@
             label: 'Liczba Przesyłek w Sektorze',
             data: sectorCounts,
             backgroundColor: [
-              'rgba(59, 130, 246, 0.7)',
-              'rgba(99, 102, 241, 0.7)',
-              'rgba(168, 85, 247, 0.7)',
-              'rgba(16, 185, 129, 0.7)',
-              'rgba(245, 158, 11, 0.7)'
+              '#6B9EC8',
+              '#5585AD',
+              '#446E91',
+              '#3BB273',
+              '#D6983A'
             ],
-            borderColor: [
-              '#3b82f6',
-              '#6366f1',
-              '#a855f7',
-              '#10b981',
-              '#f59e0b'
-            ],
+            borderColor: '#26303D',
             borderWidth: 1,
-            borderRadius: 8
+            borderRadius: 6
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { display: false }
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#1B222C',
+              borderColor: '#313E50',
+              borderWidth: 1,
+              titleColor: '#E3E8EF',
+              bodyColor: '#97A3B4',
+              padding: 10,
+              cornerRadius: 8
+            }
           },
           scales: {
             y: {
               beginAtZero: true,
-              grid: { color: 'rgba(15, 19, 26, 0.08)' },
-              ticks: { color: '#5A6577', font: { family: '"JetBrains Mono"' } }
+              grid: { color: '#26303D' },
+              ticks: { color: '#8896AA', font: { family: '"JetBrains Mono"' } }
             },
             x: {
               grid: { display: false },
-              ticks: { color: '#0F131A', font: { weight: 'bold' } }
+              ticks: { color: '#E3E8EF', font: { weight: '600' } }
             }
           }
         }
@@ -3357,7 +3543,7 @@
         window.print();
       }
       setTimeout(() => {
-        document.body.className = 'text-[#F4F6FA] min-h-screen font-sans selection:bg-[#FFFFFF] selection:text-[#0F131A] relative overflow-x-hidden antialiased';
+        document.body.className = 'bg-[#0B0E12] text-[#97A3B4] min-h-screen font-sans selection:bg-[#6B9EC8] selection:text-[#0B0E12] relative overflow-x-hidden antialiased';
       }, 1200);
     });
 
@@ -3433,7 +3619,7 @@
         window.print();
       }
       setTimeout(() => {
-        document.body.className = 'text-[#F4F6FA] min-h-screen font-sans selection:bg-[#FFFFFF] selection:text-[#0F131A] relative overflow-x-hidden antialiased';
+        document.body.className = 'bg-[#0B0E12] text-[#97A3B4] min-h-screen font-sans selection:bg-[#6B9EC8] selection:text-[#0B0E12] relative overflow-x-hidden antialiased';
       }, 1200);
     });
 
@@ -4271,7 +4457,7 @@
         </div>
 
         <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-          <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-300" style="width: ${loadedPct}%"></div>
+          <div class="h-full ${loadedPct >= 100 ? 'bg-[#3BB273]' : 'bg-[#6B9EC8]'} transition-all duration-300" style="width: ${loadedPct}%"></div>
         </div>
 
         <div class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
@@ -4758,8 +4944,8 @@
     document.querySelectorAll('.gate-sub-btn').forEach(btn => {
       const match = btn.getAttribute('data-gate-sub') === sub;
       btn.className = match
-        ? 'gate-sub-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 shrink-0'
-        : 'gate-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 hover:bg-white/5 flex items-center gap-1.5 shrink-0';
+        ? 'gate-sub-btn active px-3.5 py-2 rounded-[10px] text-xs font-semibold flex items-center gap-2 shrink-0 transition'
+        : 'gate-sub-btn px-3.5 py-2 rounded-[10px] text-xs font-semibold flex items-center gap-2 shrink-0 transition';
     });
     document.querySelectorAll('.gate-subview').forEach(v => v.classList.add('hidden'));
     const target = document.getElementById('gate-subview-' + sub);

@@ -19,9 +19,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.outlined.CameraAlt
+import androidx.compose.material.icons.outlined.Group
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -92,7 +92,7 @@ internal fun GatePhotoSourceChooserDialog(
                         .height(48.dp)
                         .testTag("gate_take_photo_button")
                 ) {
-                    Icon(Icons.Filled.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Outlined.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text("ZRÓB ZDJĘCIE APARATEM", fontWeight = FontWeight.ExtraBold)
                 }
@@ -104,7 +104,7 @@ internal fun GatePhotoSourceChooserDialog(
                         .height(48.dp)
                         .testTag("gate_pick_photo_button")
                 ) {
-                    Icon(Icons.Filled.PhotoLibrary, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Outlined.PhotoLibrary, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text("WYBIERZ Z GALERII", color = ChromePlatinum, fontWeight = FontWeight.Bold)
                 }
@@ -212,7 +212,7 @@ internal fun GateOnlineUsersDialog(
                         .size(8.dp)
                         .background(if (isLiveDialog) MicroStatusLive else MicroStatusError, CircleShape)
                 )
-                Icon(Icons.Filled.Group, contentDescription = null, tint = ChromePlatinum)
+                Icon(Icons.Outlined.Group, contentDescription = null, tint = ChromePlatinum)
                 Text("SIEĆ, GATE 8/8 ON-SNAPSHOT", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
             }
         },

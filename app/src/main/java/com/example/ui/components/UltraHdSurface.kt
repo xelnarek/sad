@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.Measurable
@@ -34,53 +33,41 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.ui.theme.BorderActive
-import com.example.ui.theme.BorderDark
-import com.example.ui.theme.BorderLight
-import com.example.ui.theme.CanvasBackdropBrush
-import com.example.ui.theme.ChromePlatinum
-import com.example.ui.theme.ChromeSilver
 import com.example.ui.theme.JetBrainsMonoFontFamily
-import com.example.ui.theme.SurfaceDark
-import com.example.ui.theme.SurfaceVariantDark
-import com.example.ui.theme.TextPrimary
+import com.example.ui.theme.SteelAccent
+import com.example.ui.theme.SteelBorder
+import com.example.ui.theme.SteelBorderOverlay
+import com.example.ui.theme.SteelCanvas
+import com.example.ui.theme.SteelSurface1
+import com.example.ui.theme.SteelSurface2
+import com.example.ui.theme.SteelTextMuted
+import com.example.ui.theme.SteelTextPrimary
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-// Subtle anthracite tonal gradient backdrop — rich architectural depth at 120 Hz without neon blur.
+// Flat Obsidian Steel canvas backdrop — zero gradients, zero glow, zero blur.
 @Suppress("UNUSED_PARAMETER")
 fun Modifier.uhdAmbientBackdrop(
     primaryGlow: Color = Color.Transparent,
     secondaryGlow: Color = Color.Transparent,
     tertiaryGlow: Color = Color.Transparent
-): Modifier = this.background(CanvasBackdropBrush)
+): Modifier = this.background(SteelCanvas)
 
-// Crisp HD porcelain-white card with directional shadow depth and razor-sharp 1dp border.
+// Flat Obsidian Steel card surface — 14dp radius, 1dp border, zero shadows, zero glow.
 fun Modifier.uhdGlassSurface(
-    shape: Shape = RoundedCornerShape(12.dp),
+    shape: Shape = RoundedCornerShape(14.dp),
     accentColor: Color? = null,
     highlighted: Boolean = false,
     borderWidth: Dp = 1.dp
 ): Modifier {
-    val bgColor = if (highlighted) SurfaceVariantDark else SurfaceDark
+    val bgColor = if (highlighted) SteelSurface2 else SteelSurface1
     val borderColor = when {
-        highlighted -> BorderActive
-        accentColor != null &&
-            accentColor != ChromeSilver &&
-            accentColor != ChromePlatinum &&
-            accentColor != BorderDark &&
-            accentColor != BorderLight -> accentColor.copy(alpha = 0.55f)
-        else -> BorderDark
+        highlighted -> SteelAccent
+        else -> SteelBorder
     }
     val resolvedBorderWidth = if (highlighted && borderWidth < 1.5.dp) 1.5.dp else borderWidth
     return this
-        .shadow(
-            elevation = if (highlighted) 6.dp else 3.dp,
-            shape = shape,
-            ambientColor = Color.Black.copy(alpha = 0.32f),
-            spotColor = Color.Black.copy(alpha = 0.42f)
-        )
         .clip(shape)
         .background(bgColor)
         .border(resolvedBorderWidth, borderColor, shape)
@@ -88,7 +75,7 @@ fun Modifier.uhdGlassSurface(
 
 fun Modifier.tactilePressScale(
     interactionSource: InteractionSource,
-    pressedScale: Float = 0.97f
+    pressedScale: Float = 0.98f
 ): Modifier = this then TactilePressScaleElement(
     interactionSource = interactionSource,
     pressedScale = pressedScale
@@ -186,16 +173,16 @@ private class TactilePressScaleNode(
 @Composable
 fun UhdTelemetryPill(
     label: String,
-    accentColor: Color = ChromeSilver,
+    accentColor: Color = SteelTextMuted,
     modifier: Modifier = Modifier,
     showDot: Boolean = true
 ) {
     Row(
         modifier = modifier
-            .clip(RoundedCornerShape(50))
-            .background(SurfaceVariantDark)
-            .border(1.dp, BorderLight, RoundedCornerShape(50))
-            .padding(horizontal = 10.dp, vertical = 5.dp),
+            .clip(RoundedCornerShape(8.dp))
+            .background(SteelSurface2)
+            .border(1.dp, SteelBorderOverlay, RoundedCornerShape(8.dp))
+            .padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
@@ -208,10 +195,10 @@ fun UhdTelemetryPill(
         }
         Text(
             text = label,
-            color = TextPrimary,
+            color = SteelTextPrimary,
             fontFamily = JetBrainsMonoFontFamily,
             fontSize = 11.sp,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Medium
         )
     }
 }

@@ -4,10 +4,21 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import java.util.UUID
 
 /** Separate local database: GATE never writes into KapiKluska/T1 collections. */
 class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext, "gate_operations.db", null, 7) {
+    private val _outboxEvents = MutableSharedFlow<Long>(
+        extraBufferCapacity = 1,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST
+    )
+    /** Emits timestamp immediately whenever an outbox item is enqueued so cloud sync wakes up without waiting. */
+    val outboxEvents: SharedFlow<Long> = _outboxEvents.asSharedFlow()
+
     override fun onConfigure(db: SQLiteDatabase) {
         super.onConfigure(db)
         db.setForeignKeyConstraintsEnabled(true)
@@ -763,7 +774,7 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
         origin: String,
         operatorName: String = ""
     ): GateResult<GateUnit> {
-        if (packageCount < 0) return GateResult.Error("Ilość opakowań nie może być ujemna.")
+        if (packageCount < 0) return GateResult.Error("Liczba opakowań nie może być ujemna.")
         if (grossWeightKg != null && grossWeightKg < 0.0) return GateResult.Error("Waga rzeczywista nie może być ujemna.")
         val existing = getUnitById(unitId) ?: return GateResult.Error("Nie znaleziono jednostki.")
         val cleanSeal = sealNumber?.trim()?.take(80)?.takeIf { it.isNotBlank() }
@@ -920,7 +931,7 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
         if (listOf(lengthCm, widthCm, heightCm).any { it != null && it <= 0.0 }) {
             return GateResult.Error("Wymiary muszą być większe od zera.")
         }
-        if (packageCount < 0) return GateResult.Error("Ilość opakowań nie może być ujemna.")
+        if (packageCount < 0) return GateResult.Error("Liczba opakowań nie może być ujemna.")
         if (grossWeightKg != null && grossWeightKg < 0.0) return GateResult.Error("Waga rzeczywista nie może być ujemna.")
         val cleanOrigin = origin.trim().uppercase().takeIf { it == "OBCE" || it == "PIERWOTNE" } ?: "OBCE"
         val cleanSeal = sealNumber?.trim()?.take(80)?.takeIf { it.isNotBlank() }
@@ -2633,6 +2644,22 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
     }
 
     @Synchronized
+    fun markOutboxBatchDone(outboxIds: List<String>) {
+        if (outboxIds.isEmpty()) return
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            outboxIds.chunked(200).forEach { chunk ->
+                val placeholders = chunk.joinToString(",") { "?" }
+                db.delete("gate_sync_outbox", "id IN ($placeholders)", chunk.toTypedArray())
+            }
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    @Synchronized
     fun markOutboxFailed(outboxId: String, error: String) {
         writableDatabase.execSQL(
             "UPDATE gate_sync_outbox SET retry_count = retry_count + 1, last_error = ? WHERE id = ?",
@@ -2703,6 +2730,7 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
             put("created_at", at)
             put("retry_count", 0)
         })
+        _outboxEvents.tryEmit(at)
     }
 
     internal fun writeAudit(

@@ -656,8 +656,9 @@ class NavigationAndLayoutAuditTest {
     }
 
     @Test
-    fun `SharedWarehouseTopBar shows WYDANIA and DOSTAWY without truncation at 360dp and 1_15x font scale`() {
-        val currentTitle = androidx.compose.runtime.mutableStateOf("WYDANIA")
+    fun `SharedWarehouseTopBar moves TTS to overflow below 380dp and prevents truncation at 360dp 1_15x font scale`() {
+        val currentTitle = androidx.compose.runtime.mutableStateOf("Wydania")
+        val overflowOpen = androidx.compose.runtime.mutableStateOf(false)
         val textLayouts = mutableMapOf<String, androidx.compose.ui.text.TextLayoutResult>()
 
         composeRule.setContent {
@@ -679,8 +680,8 @@ class NavigationAndLayoutAuditTest {
                             onPrinterClick = {},
                             audioEnabled = true,
                             onToggleAudio = {},
-                            overflowExpanded = false,
-                            onOverflowExpandedChange = {},
+                            overflowExpanded = overflowOpen.value,
+                            onOverflowExpandedChange = { overflowOpen.value = it },
                             showBackButton = true,
                             onBackClick = {}
                         ) {
@@ -691,18 +692,24 @@ class NavigationAndLayoutAuditTest {
         }
         composeRule.waitForIdle()
 
-        // Verify right-hand control order: Status pill -> Zebra -> TTS -> Overflow "⋮"
+        // Below 380dp: Status pill -> Zebra -> Overflow "⋮", and TTS lives inside overflow menu
         val statusBounds = composeRule.onNodeWithTag("header_cloud_status_pill").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
         val printerBounds = composeRule.onNodeWithTag("header_zebra_config_chip").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-        val audioBounds = composeRule.onNodeWithTag("topbar_audio_toggle_button").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
         val overflowBounds = composeRule.onNodeWithTag("topbar_overflow_menu_button").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
 
         assertTrue("Status pill must appear before Zebra icon", statusBounds.left < printerBounds.left)
-        assertTrue("Zebra icon must appear before TTS icon", printerBounds.left < audioBounds.left)
-        assertTrue("TTS icon must appear before overflow menu", audioBounds.left < overflowBounds.left)
+        assertTrue("Zebra icon must appear before overflow menu", printerBounds.left < overflowBounds.left)
+        assertEquals(0, composeRule.onAllNodesWithTag("topbar_audio_toggle_button").fetchSemanticsNodes().size)
 
-        // Check both WYDANIA and DOSTAWY fit completely without ellipsis or clipping
-        listOf("WYDANIA", "DOSTAWY").forEach { title ->
+        // Open overflow menu -> TTS item is accessible inside
+        composeRule.onNodeWithTag("topbar_overflow_menu_button").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("topbar_audio_toggle_button").assertIsDisplayed()
+        overflowOpen.value = false
+        composeRule.waitForIdle()
+
+        // Check all YMS/CFS titles fit completely without ellipsis or clipping at 360dp / 1.15x
+        listOf("Wydania", "Dostawy", "Stany", "Brama", "Pulpit").forEach { title ->
             currentTitle.value = title
             composeRule.waitForIdle()
             val titleNode = composeRule.onNodeWithTag("topbar_title").assertIsDisplayed()
@@ -717,6 +724,86 @@ class NavigationAndLayoutAuditTest {
                 assertEquals(1, layout.lineCount)
             }
         }
-        assertEquals(2, textLayouts.size)
+        assertEquals(5, textLayouts.size)
+    }
+
+    @Test
+    fun `SharedWarehouseTopBar shows inline TTS in exact order at 412dp width`() {
+        composeRule.setContent {
+            KapiTheme {
+                Box(modifier = Modifier.size(width = 412.dp, height = 80.dp)) {
+                    com.example.ui.components.SharedWarehouseTopBar(
+                        title = "Dostawy",
+                        cloudState = com.example.ui.components.TopBarCloudState.LIVE,
+                        onStatusClick = {},
+                        printerStatus = com.example.data.PrinterConnectionState(),
+                        zebraIp = "",
+                        onPrinterClick = {},
+                        audioEnabled = true,
+                        onToggleAudio = {},
+                        overflowExpanded = false,
+                        onOverflowExpandedChange = {},
+                        showBackButton = true,
+                        onBackClick = {}
+                    ) {}
+                }
+            }
+        }
+        composeRule.waitForIdle()
+
+        val statusBounds = composeRule.onNodeWithTag("header_cloud_status_pill").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        val printerBounds = composeRule.onNodeWithTag("header_zebra_config_chip").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        val audioBounds = composeRule.onNodeWithTag("topbar_audio_toggle_button").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        val overflowBounds = composeRule.onNodeWithTag("topbar_overflow_menu_button").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+
+        assertTrue("Status pill must appear before Zebra icon", statusBounds.left < printerBounds.left)
+        assertTrue("Zebra icon must appear before TTS icon", printerBounds.left < audioBounds.left)
+        assertTrue("TTS icon must appear before overflow menu", audioBounds.left < overflowBounds.left)
+    }
+
+    @Test
+    fun `GateScreen persistent 5-tab bottom bar switches sub-modules directly and overflow opens Zespol i log`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        ensureFirebaseInitialized(context)
+        context.deleteDatabase("gate_operations.db")
+
+        composeRule.setContent {
+            KapiTheme {
+                Box(modifier = Modifier.size(width = 360.dp, height = 780.dp)) {
+                    GateScreen(
+                        activeUser = "Piotr",
+                        isAdmin = true,
+                        canReceive = true,
+                        canDispatch = true,
+                        canManage = true,
+                        isNetworkOnline = false
+                    )
+                }
+            }
+        }
+        composeRule.waitForIdle()
+
+        // 5 daily YMS/CFS tabs are always visible on phone
+        composeRule.onNodeWithTag("gate_nav_dashboard").assertIsDisplayed()
+        composeRule.onNodeWithTag("gate_nav_deliveries").assertIsDisplayed()
+        composeRule.onNodeWithTag("gate_nav_dispatches").assertIsDisplayed()
+        composeRule.onNodeWithTag("gate_nav_registry").assertIsDisplayed()
+        composeRule.onNodeWithTag("gate_nav_transport").assertIsDisplayed()
+
+        // Switch directly from Dostawy -> Brama without returning to Pulpit
+        composeRule.onNodeWithTag("gate_nav_deliveries").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("gate_back_to_menu_button").assertIsDisplayed()
+
+        composeRule.onNodeWithTag("gate_nav_transport").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("gate_back_to_menu_button").assertIsDisplayed()
+
+        // Open Zespół i log from TopBar overflow menu
+        composeRule.onNodeWithTag("gate_overflow_menu_button").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("gate_menu_team_log").assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("gate_back_to_menu_button").assertIsDisplayed()
     }
 }

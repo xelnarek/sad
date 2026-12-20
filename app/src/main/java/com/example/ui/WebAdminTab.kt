@@ -1,5 +1,6 @@
 package com.example.ui
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -49,6 +50,19 @@ import org.json.JSONArray
 import java.io.File
 import java.net.Inet4Address
 import java.net.NetworkInterface
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.FileDownload
+import androidx.compose.material.icons.outlined.Fullscreen
+import androidx.compose.material.icons.outlined.FullscreenExit
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.OpenInBrowser
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.Wifi
 
 class WebAppBridge(
     private val viewModel: AppViewModel,
@@ -289,7 +303,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
     var isFullscreen by remember { mutableStateOf(false) }
     var showLanDialog by remember { mutableStateOf(false) }
     var showExportDialog by remember { mutableStateOf(false) }
-    val activeWebPort by viewModel.activeWebServerPort.collectAsState()
+    val activeWebPort by viewModel.activeWebServerPort.collectAsStateWithLifecycle()
     val currentUrl = "file:///android_asset/admin_panel.html"
 
     val webView = remember(context) {
@@ -420,28 +434,28 @@ fun WebAdminTab(viewModel: AppViewModel) {
                             onClick = { showExportDialog = true },
                             modifier = Modifier.size(48.dp)
                         ) {
-                            Icon(Icons.Filled.Download, "Eksport danych", tint = TextPrimary, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Outlined.Download, "Eksport danych", tint = TextPrimary, modifier = Modifier.size(18.dp))
                         }
 
                         IconButton(
                             onClick = { showLanDialog = true },
                             modifier = Modifier.size(48.dp)
                         ) {
-                            Icon(Icons.Filled.Wifi, "Sieć LAN", tint = TextPrimary, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Outlined.Wifi, "Sieć LAN", tint = TextPrimary, modifier = Modifier.size(18.dp))
                         }
 
                         IconButton(
                             onClick = { viewModel.generateAndOpenAuditPdf(context) },
                             modifier = Modifier.size(48.dp)
                         ) {
-                            Icon(Icons.Filled.Info, "Audyt PDF", tint = TextPrimary, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Outlined.Info, "Audyt PDF", tint = TextPrimary, modifier = Modifier.size(18.dp))
                         }
 
                         IconButton(
                             onClick = { isFullscreen = true },
                             modifier = Modifier.size(48.dp)
                         ) {
-                            Icon(Icons.Filled.Fullscreen, "Pełny ekran", tint = TextPrimary, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Outlined.Fullscreen, "Pełny ekran", tint = TextPrimary, modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -467,7 +481,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Icon(
-                            Icons.Filled.FullscreenExit,
+                            Icons.Outlined.FullscreenExit,
                             contentDescription = "Wyjdź z pełnego ekranu",
                             tint = ChromePlatinum,
                             modifier = Modifier.size(16.dp)
@@ -551,7 +565,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Icon(Icons.Filled.Wifi, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
+                            Icon(Icons.Outlined.Wifi, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
                             Text(
                                 "CENTRUM ŁĄCZNOŚCI WMS",
                                 color = TextPrimary,
@@ -564,7 +578,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                             onClick = { showLanDialog = false },
                             modifier = Modifier.size(48.dp)
                         ) {
-                            Icon(Icons.Filled.Close, contentDescription = "Zamknij", tint = TextSecondary)
+                            Icon(Icons.Outlined.Close, contentDescription = "Zamknij", tint = TextSecondary)
                         }
                     }
 
@@ -673,7 +687,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
                                 ) {
-                                    Icon(Icons.Filled.ContentCopy, null, tint = TextPrimary, modifier = Modifier.size(14.dp))
+                                    Icon(Icons.Outlined.ContentCopy, null, tint = TextPrimary, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text("KOPIUJ LINK", color = TextPrimary, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                                 }
@@ -694,7 +708,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
                                 ) {
-                                    Icon(Icons.Filled.OpenInBrowser, null, tint = OnNeonInk, modifier = Modifier.size(14.dp))
+                                    Icon(Icons.Outlined.OpenInBrowser, null, tint = OnNeonInk, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text("OTWÓRZ", color = OnNeonInk, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                                 }
@@ -730,7 +744,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
                                 ) {
-                                    Icon(Icons.Filled.Email, null, tint = OnNeonInk, modifier = Modifier.size(14.dp))
+                                    Icon(Icons.Outlined.Email, null, tint = OnNeonInk, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text("WYŚLIJ NA E-MAIL", color = OnNeonInk, fontWeight = FontWeight.Bold, fontSize = 10.sp, maxLines = 1)
                                 }
@@ -745,7 +759,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
                                 ) {
-                                    Icon(Icons.Filled.Share, null, tint = ChromePlatinum, modifier = Modifier.size(14.dp))
+                                    Icon(Icons.Outlined.Share, null, tint = ChromePlatinum, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text("UDOSTĘPNIJ", color = ChromePlatinum, fontWeight = FontWeight.Bold, fontSize = 10.sp, maxLines = 1)
                                 }
@@ -793,7 +807,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp)
                                 ) {
-                                    Icon(Icons.Filled.Download, null, tint = OnNeonInk, modifier = Modifier.size(14.dp))
+                                    Icon(Icons.Outlined.Download, null, tint = OnNeonInk, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text("POBIERZ PDF", color = OnNeonInk, fontWeight = FontWeight.Bold, fontSize = 9.5.sp, maxLines = 1)
                                 }
@@ -810,7 +824,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp)
                                 ) {
-                                    Icon(Icons.Filled.ContentCopy, null, tint = TextPrimary, modifier = Modifier.size(14.dp))
+                                    Icon(Icons.Outlined.ContentCopy, null, tint = TextPrimary, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text("LINK LAN", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 9.5.sp, maxLines = 1)
                                 }
@@ -823,7 +837,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp)
                                 ) {
-                                    Icon(Icons.Filled.Email, null, tint = TextPrimary, modifier = Modifier.size(14.dp))
+                                    Icon(Icons.Outlined.Email, null, tint = TextPrimary, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text("E-MAIL", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 9.5.sp, maxLines = 1)
                                 }
@@ -871,7 +885,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Icon(Icons.Filled.Download, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
+                            Icon(Icons.Outlined.Download, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
                             Text(
                                 "EKSPORT DANYCH WMS",
                                 color = TextPrimary,
@@ -884,7 +898,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                             onClick = { showExportDialog = false },
                             modifier = Modifier.size(48.dp)
                         ) {
-                            Icon(Icons.Filled.Close, contentDescription = "Zamknij", tint = TextSecondary)
+                            Icon(Icons.Outlined.Close, contentDescription = "Zamknij", tint = TextSecondary)
                         }
                     }
 
@@ -910,7 +924,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                             .height(48.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Filled.Description, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Outlined.Description, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text("EKSPORTUJ ARKUSZ CSV (EXCEL)", color = OnNeonInk, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                     }
@@ -930,7 +944,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                             .height(48.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Filled.FileDownload, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Outlined.FileDownload, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text("EKSPORTUJ KOPIĘ JSON (BACKUP)", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                     }
@@ -950,7 +964,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                             .height(48.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Filled.Print, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Outlined.Print, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text("OTWÓRZ PROTOKÓŁ ZDAWCZY A4", color = ChromePlatinum, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                     }

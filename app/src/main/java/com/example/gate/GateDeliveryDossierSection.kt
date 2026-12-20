@@ -10,25 +10,25 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddBox
-import androidx.compose.material.icons.filled.Assessment
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Inventory2
+import androidx.compose.material.icons.outlined.AddBox
+import androidx.compose.material.icons.outlined.Assessment
+import androidx.compose.material.icons.outlined.Block
+import androidx.compose.material.icons.outlined.CameraAlt
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.CloudDone
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.filled.Label
-import androidx.compose.material.icons.filled.LocalShipping
-import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.outlined.LocalShipping
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Print
+import androidx.compose.material.icons.outlined.Print
 import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.filled.Verified
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.Verified
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -152,7 +152,7 @@ internal fun GateImportDevanningHeroCard(
                         .testTag("gate_delete_delivery_card_${delivery.id}")
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.DeleteOutline,
+                        imageVector = Icons.Outlined.DeleteOutline,
                         contentDescription = "Usuń import ${delivery.reference}",
                         tint = MicroStatusError,
                         modifier = Modifier.size(18.dp)
@@ -182,7 +182,7 @@ internal fun GateImportDevanningHeroCard(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.CameraAlt,
+                        imageVector = Icons.Outlined.CameraAlt,
                         contentDescription = "Brak zdjęcia rozformowania",
                         tint = TextMuted,
                         modifier = Modifier.size(20.dp)
@@ -207,7 +207,7 @@ internal fun GateImportDevanningHeroCard(
                         horizontalArrangement = Arrangement.spacedBy(5.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.CloudDone,
+                            imageVector = Icons.Outlined.CloudDone,
                             contentDescription = null,
                             tint = ChromePlatinum,
                             modifier = Modifier.size(14.dp)
@@ -281,7 +281,7 @@ internal fun GateImportDevanningHeroCard(
                 GateQuickActionButton(
                     label = delivery.ramp?.let { "Rampa $it" } ?: "NA RAMPĘ",
                     accent = ButtonPrimaryBg,
-                    icon = Icons.Filled.LocalShipping,
+                    icon = Icons.Outlined.LocalShipping,
                     filled = true,
                     enabled = !busy,
                     modifier = Modifier.weight(1f),
@@ -293,7 +293,7 @@ internal fun GateImportDevanningHeroCard(
                     GateQuickActionButton(
                         label = "+ PALETA",
                         accent = ButtonPrimaryBg,
-                        icon = Icons.Filled.AddBox,
+                        icon = Icons.Outlined.AddBox,
                         filled = true,
                         enabled = !busy,
                         modifier = Modifier.weight(1f),
@@ -305,7 +305,7 @@ internal fun GateImportDevanningHeroCard(
                     GateQuickActionButton(
                         label = "ZDJĘCIE",
                         accent = TextPrimary,
-                        icon = Icons.Filled.CameraAlt,
+                        icon = Icons.Outlined.CameraAlt,
                         enabled = !busy,
                         modifier = Modifier.weight(1f),
                         onClick = onQuickPhoto
@@ -315,7 +315,7 @@ internal fun GateImportDevanningHeroCard(
                     GateQuickActionButton(
                         label = "ZAMKNIJ",
                         accent = TextPrimary,
-                        icon = Icons.Filled.Lock,
+                        icon = Icons.Outlined.Lock,
                         enabled = !busy,
                         modifier = Modifier.weight(1f),
                         onClick = onQuickClose
@@ -407,7 +407,7 @@ internal fun GateShipmentDossierAndNavSection(
                             .testTag("gate_edit_dossier_btn")
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.Edit,
+                            imageVector = Icons.Outlined.Edit,
                             contentDescription = null,
                             tint = ChromePlatinum,
                             modifier = Modifier.size(14.dp)
@@ -437,7 +437,7 @@ internal fun GateShipmentDossierAndNavSection(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Icon(Icons.Filled.Verified, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.Verified, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
                             Text("Raport wysłany", color = ChromePlatinum, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
                         }
                         Text("100.00 %", color = ChromePlatinum, fontFamily = JetBrainsMonoFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Black)
@@ -645,7 +645,7 @@ internal fun GateShipmentDossierAndNavSection(
                     testTag = "gate_tile_admin_report",
                     icon = {
                         Icon(
-                            imageVector = Icons.Filled.Assessment,
+                            imageVector = Icons.Outlined.Assessment,
                             contentDescription = null,
                             tint = ChromePlatinum,
                             modifier = Modifier.size(20.dp)
@@ -670,7 +670,7 @@ internal fun GateShipmentDossierAndNavSection(
                     testTag = "gate_tile_cir",
                     icon = {
                         Icon(
-                            imageVector = Icons.Filled.Checklist,
+                            imageVector = Icons.Outlined.Checklist,
                             contentDescription = null,
                             tint = when (delivery.cirStatus) {
                                 "OK" -> ChromePlatinum
@@ -696,7 +696,7 @@ internal fun GateShipmentDossierAndNavSection(
                     testTag = "gate_tile_add_pallet",
                     icon = {
                         Icon(
-                            imageVector = Icons.Filled.AddBox,
+                            imageVector = Icons.Outlined.AddBox,
                             contentDescription = null,
                             tint = ChromePlatinum,
                             modifier = Modifier.size(20.dp)
@@ -716,7 +716,7 @@ internal fun GateShipmentDossierAndNavSection(
                             GlobalAdrDiamondBadge(modifier = Modifier.size(22.dp))
                         } else {
                             Icon(
-                                imageVector = Icons.Filled.Warning,
+                                imageVector = Icons.Outlined.Warning,
                                 contentDescription = null,
                                 tint = MicroStatusWarning,
                                 modifier = Modifier.size(20.dp)
@@ -734,7 +734,7 @@ internal fun GateShipmentDossierAndNavSection(
                     testTag = "gate_tile_relocate",
                     icon = {
                         Icon(
-                            imageVector = Icons.Filled.SwapHoriz,
+                            imageVector = Icons.Outlined.SwapHoriz,
                             contentDescription = null,
                             tint = ChromePlatinum,
                             modifier = Modifier.size(20.dp)
@@ -787,7 +787,7 @@ internal fun GateCfsPalletUnitCard(
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Filled.Inventory2,
+                    imageVector = Icons.Outlined.Inventory2,
                     contentDescription = null,
                     tint = stateColor,
                     modifier = Modifier.size(16.dp)
@@ -811,7 +811,7 @@ internal fun GateCfsPalletUnitCard(
             fontSize = 11.sp
         )
         Text(
-            text = "Pochodzenie: ${unit.origin} • Ilość opakowań: ${unit.packageCount} szt.",
+            text = "Pochodzenie: ${unit.origin} • Liczba opakowań: ${unit.packageCount} szt.",
             color = TextSecondary,
             fontSize = 11.sp
         )
@@ -882,7 +882,7 @@ internal fun GateCfsPalletUnitCard(
                     .background(SurfaceCardHighlight)
                     .border(1.dp, BorderDark, RoundedCornerShape(10.dp))
             ) {
-                Icon(Icons.Filled.Print, contentDescription = "Drukuj etykietę Zebra", tint = ChromePlatinum, modifier = Modifier.size(18.dp))
+                Icon(Icons.Outlined.Print, contentDescription = "Drukuj etykietę Zebra", tint = ChromePlatinum, modifier = Modifier.size(18.dp))
             }
 
             if (canModifyBlock && unit.state != GateUnitState.LOADED) {
@@ -897,7 +897,7 @@ internal fun GateCfsPalletUnitCard(
                         .border(1.dp, BorderDark, RoundedCornerShape(10.dp))
                 ) {
                     Icon(
-                        imageVector = if (isBlocked) Icons.Filled.CheckCircle else Icons.Filled.Block,
+                        imageVector = if (isBlocked) Icons.Outlined.CheckCircle else Icons.Outlined.Block,
                         contentDescription = if (isBlocked) "Odblokuj jednostkę" else "Zablokuj jednostkę",
                         tint = toggleColor,
                         modifier = Modifier.size(18.dp)
@@ -916,7 +916,7 @@ internal fun GateCfsPalletUnitCard(
                         .testTag("gate_delete_unit_btn_${unit.id}")
                 ) {
                     Icon(
-                        Icons.Filled.DeleteOutline,
+                        Icons.Outlined.DeleteOutline,
                         contentDescription = "Usuń jednostkę ${unit.externalCode}",
                         tint = MicroStatusError,
                         modifier = Modifier.size(18.dp)
@@ -1009,7 +1009,7 @@ private fun DossierPhotoNavTile(
                 )
             } else {
                 Icon(
-                    imageVector = Icons.Filled.CameraAlt,
+                    imageVector = Icons.Outlined.CameraAlt,
                     contentDescription = title,
                     tint = if (enabled) TextSecondary else TextMuted,
                     modifier = Modifier.size(20.dp)

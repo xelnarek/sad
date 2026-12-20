@@ -49,12 +49,12 @@ function buildEmbeddedHtml(template) {
     }`,
     "        <!-- @@HEADER_EXTRA_LAN_BUTTON@@ -->\n": "",
     "        <!-- @@HEADER_RIGHT_START@@ -->": `        <!-- PDF Master Audit Download Button -->
-        <a href="/audyt.pdf" target="_blank" download="Audyt_Techniczny_KapiKluska_WMS.pdf" title="Pobierz porównanie baseline i aktualny audyt" class="audit-pdf-link p-2 sm:px-3 sm:py-2 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 text-xs font-bold shadow-sm">
-          <i data-lucide="file-down" class="w-4 h-4 text-emerald-400"></i>
-          <span class="hidden sm:inline">Master Audyt PDF</span>
+        <a href="/audyt.pdf" target="_blank" download="Audyt_Techniczny_KapiKluska_WMS.pdf" title="Pobierz porównanie baseline i aktualny audyt" class="audit-pdf-link p-2 sm:px-3 sm:py-2 rounded-[10px] bg-[#1B222C] hover:bg-[#232C38] text-[#97A3B4] hover:text-[#E3E8EF] border border-[#313E50] transition flex items-center gap-1.5 text-xs font-semibold">
+          <i data-lucide="file-down" class="w-4 h-4 text-[#8896AA]"></i>
+          <span class="hidden sm:inline">Audyt PDF</span>
         </a>`,
     "<!-- @@DEFAULT_OPERATOR_NAME@@ -->": "Admin",
-    "            <!-- @@OPERATOR_SUBTITLE@@ -->": `            <div class="text-[10px] text-emerald-400 font-semibold">Zalogowany</div>`,
+    "            <!-- @@OPERATOR_SUBTITLE@@ -->": `            <div class="text-[10px] text-[#3BB273] font-semibold">Zalogowany</div>`,
     "/* @@IS_STANDALONE_FLAG@@ */ false": "false",
     "/* @@DEFAULT_OPERATOR_JS@@ */ 'Admin'": "'Admin'",
     "    <!-- @@EMBEDDED_OR_STANDALONE_INIT_COMPAT@@ -->": `    // This asset is embedded in Android and must use the native AndroidBridge.
@@ -90,21 +90,25 @@ function buildStandaloneHtml(template) {
 
   <!-- Firebase Modular SDK v10.14.1 (Kanoniczna nazwana baza Firestore + Google Sign-In + Offline Persistent Cache) -->`,
     "    <!-- @@LOCAL_FONTS_CSS@@ -->\n\n": "",
-    "        <!-- @@HEADER_EXTRA_LAN_BUTTON@@ -->": `        <button id="lan-config-btn" title="Konfiguracja połączenia LAN z telefonem Android" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-obsidian-900/80 hover:bg-obsidian-800 border border-white/10 text-xs font-mono text-slate-200 transition">
-          <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+    "        <!-- @@HEADER_EXTRA_LAN_BUTTON@@ -->": `        <button id="lan-config-btn" title="Konfiguracja połączenia LAN z telefonem Android" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-[#141920] hover:bg-[#232C38] border border-[#26303D] text-xs font-mono text-[#97A3B4] transition">
+          <i data-lucide="wifi" class="w-3.5 h-3.5 text-[#8896AA]"></i>
           <span id="lan-ip-label">Połącz z telefonem (LAN)</span>
         </button>`,
-    "        <!-- @@HEADER_RIGHT_START@@ -->": `        <button id="google-auth-btn" title="Zaloguj / Przełącz konto Google Firebase" class="px-2.5 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-slate-100 border border-white/15 transition flex items-center gap-1.5 text-xs font-bold">
-          <i data-lucide="log-in" class="w-3.5 h-3.5 text-slate-200"></i>
+    "        <!-- @@HEADER_RIGHT_START@@ -->": `        <span class="apk-unavailable-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium whitespace-nowrap">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-[#8896AA]"></i>
+          <span>APK niedostępny — brak podpisu</span>
+        </span>
+        <button id="google-auth-btn" title="Zaloguj / Przełącz konto Google Firebase" class="px-3 py-1.5 rounded-[10px] bg-[#6B9EC8] hover:bg-[#82B0D6] text-[#0B0E12] border border-[#6B9EC8] transition flex items-center gap-1.5 text-xs font-semibold">
+          <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
           <span id="google-auth-label">Zaloguj Google</span>
         </button>
 
-        <div id="active-devices-badge" title="Aktywne instancje urządzeń w bazie online" class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-obsidian-850 border border-white/15 text-[11px] font-mono text-slate-200">
-          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-slate-300"></i>
+        <div id="active-devices-badge" title="Aktywne instancje urządzeń w bazie online" class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141920] border border-[#26303D] text-[11px] font-mono text-[#97A3B4]">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-[#8896AA]"></i>
           <span id="active-devices-count">0 urz.</span>
         </div>`,
     "<!-- @@DEFAULT_OPERATOR_NAME@@ -->": "Gość",
-    "            <!-- @@OPERATOR_SUBTITLE@@ -->": `            <div id="current-operator-role" class="text-[10px] text-amber-400 font-semibold">Brak sesji Google</div>`,
+    "            <!-- @@OPERATOR_SUBTITLE@@ -->": `            <div id="current-operator-role" class="text-[10px] text-[#D6983A] font-semibold">Brak sesji Google</div>`,
     "/* @@IS_STANDALONE_FLAG@@ */ false": "true",
     "/* @@DEFAULT_OPERATOR_JS@@ */ 'Admin'": "'Gość'",
     "    <!-- @@EMBEDDED_OR_STANDALONE_INIT_COMPAT@@ -->": `    function initFirebaseCompat() {
@@ -174,7 +178,18 @@ function buildStandaloneHtml(template) {
 
     window.addEventListener('load', () => {
       checkLanLiveConnection();
-      setInterval(checkLanLiveConnection, 5000);
+      setInterval(() => {
+        if (document.visibilityState === 'hidden') return;
+        checkLanLiveConnection();
+      }, 4000);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        checkLanLiveConnection();
+      }
+    });
+    window.addEventListener('online', () => {
+      checkLanLiveConnection();
     });`,
     "  <!-- @@STANDALONE_BOTTOM_SCRIPTS@@ -->": `  <!-- Canonical Firebase Modular SDK (${CANONICAL_PROJECT_ID} / ${CANONICAL_FIRESTORE_DB}) -->
   <script type="module">
@@ -268,21 +283,21 @@ function buildStandaloneHtml(template) {
         const display = user.displayName || user.email || 'Operator Google';
         currentOperator = display;
         if (lbl) lbl.innerText = isAdminFlag ? 'Admin • Wyloguj' : 'Google • Wyloguj';
-        if (btn) btn.className = 'px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 text-xs font-bold';
+        if (btn) btn.className = 'px-3 py-1.5 rounded-[10px] bg-[#1B222C] hover:bg-[#232C38] text-[#3BB273] border border-[#3BB273]/40 transition flex items-center gap-1.5 text-xs font-semibold';
         if (opName) opName.innerText = display;
         if (opRole) {
           opRole.innerText = isAdminFlag ? 'Administrator (' + (user.email || '') + ')' : (user.email || 'Operator Google');
-          opRole.className = 'text-[10px] text-emerald-400 font-semibold';
+          opRole.className = 'text-[10px] text-[#3BB273] font-semibold';
         }
         if (avatar) avatar.innerText = display.slice(0, 2).toUpperCase();
       } else {
         currentOperator = 'Gość';
         if (lbl) lbl.innerText = 'Zaloguj Google';
-        if (btn) btn.className = 'px-2.5 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-slate-100 border border-white/15 transition flex items-center gap-1.5 text-xs font-bold';
+        if (btn) btn.className = 'px-3 py-1.5 rounded-[10px] bg-[#6B9EC8] hover:bg-[#82B0D6] text-[#0B0E12] border border-[#6B9EC8] transition flex items-center gap-1.5 text-xs font-semibold';
         if (opName) opName.innerText = 'Gość';
         if (opRole) {
           opRole.innerText = 'Wymagane logowanie Google';
-          opRole.className = 'text-[10px] text-amber-400 font-semibold';
+          opRole.className = 'text-[10px] text-[#D6983A] font-semibold';
         }
         if (avatar) avatar.innerText = 'OP';
       }

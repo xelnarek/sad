@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian_steel_canvas">#0B0E12</color>
+    <color name="obsidian_steel_chrome">#0F1318</color>
+    <color name="obsidian_steel_surface1">#141920</color>
+    <color name="obsidian_steel_surface2">#1B222C</color>
+</resources>

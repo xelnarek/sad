@@ -38,15 +38,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.Inventory2
-import androidx.compose.material.icons.filled.LocalShipping
-import androidx.compose.material.icons.filled.LockOpen
-import androidx.compose.material.icons.filled.Print
-import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.outlined.LocalShipping
+import androidx.compose.material.icons.outlined.LockOpen
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -733,7 +733,7 @@ private fun GateDispatchesEmptyState(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Icon(Icons.Filled.Inventory2, contentDescription = null, tint = TextMuted, modifier = Modifier.size(30.dp))
+            Icon(Icons.Outlined.Inventory2, contentDescription = null, tint = TextMuted, modifier = Modifier.size(30.dp))
             Text(
                 text = when (segment) {
                     GateWorkSegment.PENDING -> "Brak oczekujących wydań ani partii w strefie"
@@ -859,7 +859,7 @@ private fun GateDispatchSegmentCard(
                         .testTag(if (isClosed) "gate_delete_closed_dispatch_${dispatch.id}" else "gate_delete_dispatch_${dispatch.id}")
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.DeleteOutline,
+                        imageVector = Icons.Outlined.DeleteOutline,
                         contentDescription = "Usuń wydanie ${dispatch.reference}",
                         tint = MicroStatusError,
                         modifier = Modifier.size(18.dp)
@@ -894,7 +894,7 @@ private fun GateDispatchSegmentCard(
                 GateQuickActionButton(
                     label = "AUTO: ${linkedTransport.licensePlate}",
                     accent = if (linkedTransport.status == GateTransportStatus.AT_RAMP) MicroStatusLive else MicroStatusWarning,
-                    icon = Icons.Filled.LocalShipping,
+                    icon = Icons.Outlined.LocalShipping,
                     onClick = { onOpenTransport(linkedTransport) }
                 )
             }
@@ -918,7 +918,7 @@ private fun GateDispatchSegmentCard(
                         label = "SKANUJ / ŁADUJ",
                         accent = if (isAllLoaded) ChromePlatinum else ButtonPrimaryBg,
                         filled = !isAllLoaded,
-                        icon = Icons.Filled.QrCodeScanner,
+                        icon = Icons.Outlined.QrCodeScanner,
                         modifier = Modifier.weight(1.2f),
                         testTagName = "gate_dispatch_open_loading_${dispatch.id}",
                         onClick = onOpenLoading
@@ -929,7 +929,7 @@ private fun GateDispatchSegmentCard(
                         label = "ZAMKNIJ",
                         accent = ButtonPrimaryBg,
                         filled = true,
-                        icon = Icons.Filled.CheckCircle,
+                        icon = Icons.Outlined.CheckCircle,
                         enabled = !busy,
                         modifier = Modifier.weight(1f),
                         onClick = onComplete
@@ -938,7 +938,7 @@ private fun GateDispatchSegmentCard(
                 GateQuickActionButton(
                     label = "ZEBRA",
                     accent = ChromePlatinum,
-                    icon = Icons.Filled.Print,
+                    icon = Icons.Outlined.Print,
                     enabled = !busy && dispatch.unitCount > 0,
                     modifier = Modifier.weight(0.9f),
                     onClick = onPrintManifest
@@ -953,7 +953,7 @@ private fun GateDispatchSegmentCard(
                 GateQuickActionButton(
                     label = "ZEBRA",
                     accent = ChromeSilver,
-                    icon = Icons.Filled.Print,
+                    icon = Icons.Outlined.Print,
                     enabled = !busy && dispatch.unitCount > 0,
                     modifier = Modifier.weight(0.9f),
                     onClick = onPrintManifest
@@ -962,7 +962,7 @@ private fun GateDispatchSegmentCard(
                     GateQuickActionButton(
                         label = "OTWÓRZ PON.",
                         accent = MicroStatusWarning,
-                        icon = Icons.Filled.LockOpen,
+                        icon = Icons.Outlined.LockOpen,
                         enabled = !busy,
                         modifier = Modifier.weight(1.1f),
                         onClick = onReopen
@@ -1034,7 +1034,7 @@ private fun GateStagingBatchCard(
                 GateQuickActionButton(
                     label = "AUTO: ${linkedTransport.licensePlate}",
                     accent = if (linkedTransport.status == GateTransportStatus.AT_RAMP) MicroStatusLive else MicroStatusWarning,
-                    icon = Icons.Filled.LocalShipping,
+                    icon = Icons.Outlined.LocalShipping,
                     onClick = { onOpenTransport(linkedTransport) }
                 )
             }
@@ -1055,7 +1055,7 @@ private fun GateStagingBatchCard(
                     label = "+ UTWÓRZ WYDANIE (${row.stagingUnitsCount} SZT.)",
                     accent = ButtonPrimaryBg,
                     filled = true,
-                    icon = Icons.Filled.Add,
+                    icon = Icons.Outlined.Add,
                     modifier = Modifier.weight(1.4f),
                     onClick = onCreateDispatchFromBatch
                 )
@@ -1154,7 +1154,7 @@ private fun GateCreateDispatchDialog(
                         )
                     }
                     IconButton(onClick = onDismiss, modifier = Modifier.size(48.dp)) {
-                        Icon(Icons.Filled.Close, contentDescription = "Zamknij okno", tint = TextPrimary)
+                        Icon(Icons.Outlined.Close, contentDescription = "Zamknij okno", tint = TextPrimary)
                     }
                 }
 
@@ -1391,7 +1391,7 @@ private fun GateCreateDispatchDialog(
                             .border(1.dp, BorderLight, RoundedCornerShape(12.dp))
                             .testTag("gate_scan_dispatch_create_button")
                     ) {
-                        Icon(Icons.Filled.QrCodeScanner, contentDescription = "Skanuj kod do wydania", tint = TextPrimary)
+                        Icon(Icons.Outlined.QrCodeScanner, contentDescription = "Skanuj kod do wydania", tint = TextPrimary)
                     }
                 }
 

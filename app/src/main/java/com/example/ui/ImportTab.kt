@@ -1,5 +1,6 @@
 package com.example.ui
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
@@ -21,37 +22,37 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Clear
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.ContentPaste
-import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.DocumentScanner
+import androidx.compose.material.icons.outlined.ContentPaste
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.DocumentScanner
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Inventory2
-import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.Explore
+import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.MoveToInbox
-import androidx.compose.material.icons.filled.PhotoCamera
-import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.outlined.MoveToInbox
+import androidx.compose.material.icons.outlined.PhotoCamera
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Scale
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Science
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.UploadFile
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Science
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.outlined.UploadFile
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -103,9 +104,9 @@ import androidx.compose.ui.window.DialogProperties
 @Composable
 fun ImportTab(viewModel: AppViewModel) {
     val context = LocalContext.current
-    val openAiKey by viewModel.openAiKey.collectAsState()
-    val allowOpenAiVision by viewModel.allowOpenAiVisionFallback.collectAsState()
-    val isNetworkOnline by viewModel.isNetworkOnline.collectAsState()
+    val openAiKey by viewModel.openAiKey.collectAsStateWithLifecycle()
+    val allowOpenAiVision by viewModel.allowOpenAiVisionFallback.collectAsStateWithLifecycle()
+    val isNetworkOnline by viewModel.isNetworkOnline.collectAsStateWithLifecycle()
     var isAnalyzing by remember { mutableStateOf(false) }
 
     var photoUri by remember { mutableStateOf<Uri?>(null) }
@@ -113,11 +114,11 @@ fun ImportTab(viewModel: AppViewModel) {
     val recentBitmaps = remember { mutableStateListOf<Bitmap>() }
     var selectedBitmapForModal by remember { mutableStateOf<Bitmap?>(null) }
 
-    val ocrDebugReport by viewModel.lastOcrDebugReport.collectAsState()
-    val ocrStatusNote by viewModel.lastOcrStatusNote.collectAsState()
-    val ocrUsedFallback by viewModel.lastOcrUsedFallback.collectAsState()
-    val ocrUsedHighThinking by viewModel.lastOcrUsedHighThinking.collectAsState()
-    val ocrIsOffline by viewModel.lastOcrIsOffline.collectAsState()
+    val ocrDebugReport by viewModel.lastOcrDebugReport.collectAsStateWithLifecycle()
+    val ocrStatusNote by viewModel.lastOcrStatusNote.collectAsStateWithLifecycle()
+    val ocrUsedFallback by viewModel.lastOcrUsedFallback.collectAsStateWithLifecycle()
+    val ocrUsedHighThinking by viewModel.lastOcrUsedHighThinking.collectAsStateWithLifecycle()
+    val ocrIsOffline by viewModel.lastOcrIsOffline.collectAsStateWithLifecycle()
     var showOcrDebugModal by remember { mutableStateOf(false) }
 
     // Status states for all import methods (OCZEKIWANIE vs ZOSTAJE)
@@ -146,8 +147,8 @@ fun ImportTab(viewModel: AppViewModel) {
     val coroutineScope = rememberCoroutineScope()
     val clipboard = LocalClipboardManager.current
     val cameraPermissionState = rememberPermissionState(android.Manifest.permission.CAMERA)
-    val stagingList by viewModel.stagingList.collectAsState()
-    val showImapDialog by viewModel.showImapConfigDialog.collectAsState()
+    val stagingList by viewModel.stagingList.collectAsStateWithLifecycle()
+    val showImapDialog by viewModel.showImapConfigDialog.collectAsStateWithLifecycle()
     var editingStagingItem by remember { mutableStateOf<StagedItem?>(null) }
 
     var activeImportTarget by remember { mutableStateOf("inbound") }
@@ -371,7 +372,7 @@ fun ImportTab(viewModel: AppViewModel) {
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            Icons.Filled.Bolt,
+                            Icons.Outlined.Bolt,
                             contentDescription = null,
                             tint = SegmentCyan,
                             modifier = Modifier.size(16.dp)
@@ -418,7 +419,7 @@ fun ImportTab(viewModel: AppViewModel) {
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Icon(
-                                Icons.Filled.Tune,
+                                Icons.Outlined.Tune,
                                 contentDescription = null,
                                 tint = SegmentCyan,
                                 modifier = Modifier.size(16.dp)
@@ -450,7 +451,7 @@ fun ImportTab(viewModel: AppViewModel) {
                             modifier = Modifier.size(48.dp)
                         ) {
                             Icon(
-                                if (isGlobalHelperVisible) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                                if (isGlobalHelperVisible) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
                                 contentDescription = if (isGlobalHelperVisible) "Zwiń" else "Rozwiń",
                                 tint = TextSecondary,
                                 modifier = Modifier.size(20.dp)
@@ -495,7 +496,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                         horizontalArrangement = Arrangement.spacedBy(5.dp)
                                     ) {
                                         Icon(
-                                            if (st == "OCZEKIWANIE") Icons.Filled.Schedule else Icons.Filled.Inventory2,
+                                            if (st == "OCZEKIWANIE") Icons.Outlined.Schedule else Icons.Outlined.Inventory2,
                                             contentDescription = null,
                                             tint = if (isSel) stAccent else TextMuted,
                                             modifier = Modifier.size(14.dp)
@@ -520,11 +521,11 @@ fun ImportTab(viewModel: AppViewModel) {
 
         item(key = "import_imap") {
             // Box: IMAP Automated Inbox Sync & Verification
-            val isImapSyncing by viewModel.isImapSyncing.collectAsState()
-            val imapUser by viewModel.imapUser.collectAsState()
-            val imapHost by viewModel.imapHost.collectAsState()
-            val imapPort by viewModel.imapPort.collectAsState()
-            val lastSyncSummary by viewModel.lastSyncSummary.collectAsState()
+            val isImapSyncing by viewModel.isImapSyncing.collectAsStateWithLifecycle()
+            val imapUser by viewModel.imapUser.collectAsStateWithLifecycle()
+            val imapHost by viewModel.imapHost.collectAsStateWithLifecycle()
+            val imapPort by viewModel.imapPort.collectAsStateWithLifecycle()
+            val lastSyncSummary by viewModel.lastSyncSummary.collectAsStateWithLifecycle()
 
             Box(
                 modifier = Modifier
@@ -578,7 +579,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
-                                    Icons.Filled.Email,
+                                    Icons.Outlined.Email,
                                     contentDescription = null,
                                     tint = SegmentCyan,
                                     modifier = Modifier.size(15.dp)
@@ -606,7 +607,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                 modifier = Modifier.size(48.dp)
                             ) {
                                 Icon(
-                                    Icons.Filled.Settings,
+                                    Icons.Outlined.Settings,
                                     contentDescription = "Ustawienia IMAP",
                                     tint = TextSecondary,
                                     modifier = Modifier.size(20.dp)
@@ -637,7 +638,7 @@ fun ImportTab(viewModel: AppViewModel) {
                             contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp),
                             modifier = Modifier.heightIn(min = 48.dp)
                         ) {
-                            Icon(Icons.Filled.Tune, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.Tune, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text("SERWER / HASŁO", fontSize = 10.sp, color = TextSecondary, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
                         }
@@ -673,7 +674,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                     horizontalArrangement = Arrangement.spacedBy(5.dp)
                                 ) {
                                     Icon(
-                                        if (st == "OCZEKIWANIE") Icons.Filled.Schedule else Icons.Filled.Inventory2,
+                                        if (st == "OCZEKIWANIE") Icons.Outlined.Schedule else Icons.Outlined.Inventory2,
                                         contentDescription = null,
                                         tint = if (isSel) stAccent else TextMuted,
                                         modifier = Modifier.size(14.dp)
@@ -721,7 +722,7 @@ fun ImportTab(viewModel: AppViewModel) {
                             shape = RoundedCornerShape(10.dp),
                             enabled = !isImapSyncing
                         ) {
-                            Icon(Icons.Filled.Bolt, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(15.dp))
+                            Icon(Icons.Outlined.Bolt, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(15.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 "ODBIERZ ($imapImportStatus)",
@@ -746,7 +747,7 @@ fun ImportTab(viewModel: AppViewModel) {
                             border = BorderStroke(1.dp, BorderDark),
                             enabled = !isImapSyncing
                         ) {
-                            Icon(Icons.Filled.MoveToInbox, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.MoveToInbox, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 "DO BUFORA",
@@ -797,7 +798,7 @@ fun ImportTab(viewModel: AppViewModel) {
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                             modifier = Modifier.heightIn(min = 48.dp)
                         ) {
-                            Icon(Icons.Filled.ContentPaste, contentDescription = null, tint = SegmentCyan, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.ContentPaste, contentDescription = null, tint = SegmentCyan, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text("WKLEJ SCHOWEK", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = ChromePlatinum, maxLines = 1, softWrap = false)
                         }
@@ -835,7 +836,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                     horizontalArrangement = Arrangement.spacedBy(5.dp)
                                 ) {
                                     Icon(
-                                        if (st == "OCZEKIWANIE") Icons.Filled.Schedule else Icons.Filled.Inventory2,
+                                        if (st == "OCZEKIWANIE") Icons.Outlined.Schedule else Icons.Outlined.Inventory2,
                                         contentDescription = null,
                                         tint = if (isSel) stAccent else TextMuted,
                                         modifier = Modifier.size(14.dp)
@@ -900,7 +901,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                 .testTag("paste_to_db_button"),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Icon(Icons.Filled.Bolt, contentDescription = null, tint = SegmentCyan, modifier = Modifier.size(15.dp))
+                            Icon(Icons.Outlined.Bolt, contentDescription = null, tint = SegmentCyan, modifier = Modifier.size(15.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 "BAZA ($bulkPackageStatus)",
@@ -929,7 +930,7 @@ fun ImportTab(viewModel: AppViewModel) {
                             shape = RoundedCornerShape(10.dp),
                             border = BorderStroke(1.dp, BorderDark)
                         ) {
-                            Icon(Icons.Filled.MoveToInbox, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.MoveToInbox, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 "DO BUFORA",
@@ -1014,7 +1015,7 @@ fun ImportTab(viewModel: AppViewModel) {
                             .height(48.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Filled.Explore, contentDescription = null, tint = SegmentCyan, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.Explore, contentDescription = null, tint = SegmentCyan, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text("DODAJ SEKTORY", fontWeight = FontWeight.ExtraBold, fontSize = 11.sp, color = TextPrimary)
                     }
@@ -1046,7 +1047,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                     horizontalArrangement = Arrangement.spacedBy(5.dp)
                                 ) {
                                     Icon(
-                                        if (st == "OCZEKIWANIE") Icons.Filled.Schedule else Icons.Filled.Inventory2,
+                                        if (st == "OCZEKIWANIE") Icons.Outlined.Schedule else Icons.Outlined.Inventory2,
                                         contentDescription = null,
                                         tint = if (isSel) stAccent else TextMuted,
                                         modifier = Modifier.size(14.dp)
@@ -1086,7 +1087,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(autoDetectMode, color = TextPrimary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                                Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Outlined.KeyboardArrowDown, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp))
                             }
                         }
 
@@ -1128,7 +1129,7 @@ fun ImportTab(viewModel: AppViewModel) {
                             modifier = Modifier.fillMaxWidth().height(48.dp),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Icon(Icons.Filled.Description, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.Description, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text("PLIK DO BAZY ($fileImportStatus)", fontWeight = FontWeight.ExtraBold, fontSize = 11.sp, color = OnNeonInk)
                         }
@@ -1143,7 +1144,7 @@ fun ImportTab(viewModel: AppViewModel) {
                             modifier = Modifier.fillMaxWidth().height(48.dp),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Icon(Icons.Filled.Explore, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.Explore, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text("PLIK DO SEKTORÓW", fontWeight = FontWeight.ExtraBold, fontSize = 11.sp, color = TextPrimary)
                         }
@@ -1162,7 +1163,7 @@ fun ImportTab(viewModel: AppViewModel) {
                             modifier = Modifier.fillMaxWidth().height(48.dp),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Icon(Icons.Filled.UploadFile, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.UploadFile, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text("WCZYTAJ CSV / EXCEL ($fileImportStatus)", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                         }
@@ -1217,7 +1218,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
-                                    Icons.Filled.DocumentScanner,
+                                    Icons.Outlined.DocumentScanner,
                                     contentDescription = null,
                                     tint = SegmentCyan,
                                     modifier = Modifier.size(15.dp)
@@ -1286,7 +1287,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                     horizontalArrangement = Arrangement.spacedBy(5.dp)
                                 ) {
                                     Icon(
-                                        if (mode == "PACZKI") Icons.Filled.Inventory2 else Icons.Filled.Explore,
+                                        if (mode == "PACZKI") Icons.Outlined.Inventory2 else Icons.Outlined.Explore,
                                         contentDescription = null,
                                         tint = if (selected) SegmentCyan else TextMuted,
                                         modifier = Modifier.size(14.dp)
@@ -1328,7 +1329,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                         horizontalArrangement = Arrangement.spacedBy(5.dp)
                                     ) {
                                         Icon(
-                                            if (st == "OCZEKIWANIE") Icons.Filled.Schedule else Icons.Filled.Inventory2,
+                                            if (st == "OCZEKIWANIE") Icons.Outlined.Schedule else Icons.Outlined.Inventory2,
                                             contentDescription = null,
                                             tint = if (isSel) stAccent else TextMuted,
                                             modifier = Modifier.size(14.dp)
@@ -1369,7 +1370,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                 .testTag("ocr_camera_button"),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Icon(Icons.Filled.PhotoCamera, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.PhotoCamera, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text("APARAT", fontWeight = FontWeight.ExtraBold, fontSize = 11.sp, color = OnNeonInk)
                         }
@@ -1389,7 +1390,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                 .testTag("ocr_gallery_button"),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Icon(Icons.Filled.PhotoLibrary, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.PhotoLibrary, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text("GALERIA", color = ChromePlatinum, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                         }
@@ -1503,7 +1504,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                             onClick = { selectedBitmapForModal = null },
                                             modifier = Modifier.size(48.dp)
                                         ) {
-                                            Icon(Icons.Filled.Clear, contentDescription = "Zamknij", tint = TextPrimary)
+                                            Icon(Icons.Outlined.Clear, contentDescription = "Zamknij", tint = TextPrimary)
                                         }
                                     }
                                     Spacer(modifier = Modifier.height(12.dp))
@@ -1544,7 +1545,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                                 .height(48.dp),
                                             shape = RoundedCornerShape(10.dp)
                                         ) {
-                                            Icon(Icons.Filled.Bolt, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                                            Icon(Icons.Outlined.Bolt, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
                                             Spacer(modifier = Modifier.width(4.dp))
                                             Text("ANALIZUJ AI", color = OnNeonInk, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
                                         }
@@ -1597,7 +1598,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        Icon(Icons.Filled.Science, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
+                                        Icon(Icons.Outlined.Science, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
                                         Text("DIAGNOSTYKA OCR & PARSERA", color = TextPrimary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                     }
                                     Text(
@@ -1696,11 +1697,11 @@ fun ImportTab(viewModel: AppViewModel) {
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Icon(Icons.Filled.Science, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(18.dp))
+                                    Icon(Icons.Outlined.Science, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(18.dp))
                                     Text("RAPORT PARSERA DOKUMENTU", fontFamily = SpaceGroteskFontFamily, color = ChromePlatinum, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                                 }
                                 IconButton(onClick = { showOcrDebugModal = false }, modifier = Modifier.size(48.dp)) {
-                                    Icon(Icons.Filled.Close, contentDescription = "Zamknij", tint = TextPrimary)
+                                    Icon(Icons.Outlined.Close, contentDescription = "Zamknij", tint = TextPrimary)
                                 }
                             }
 
@@ -1900,7 +1901,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Icon(
-                                    imageVector = if (ocrIsOffline) Icons.Filled.Warning else Icons.Filled.Bolt,
+                                    imageVector = if (ocrIsOffline) Icons.Outlined.Warning else Icons.Outlined.Bolt,
                                     contentDescription = null,
                                     tint = badgeColor,
                                     modifier = Modifier.size(14.dp)
@@ -1937,7 +1938,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                     .testTag("bufor_accept_verified_btn")
                             ) {
                                 Icon(
-                                    Icons.Filled.CheckCircle,
+                                    Icons.Outlined.CheckCircle,
                                     contentDescription = null,
                                     tint = if (verifiedCount > 0) OnNeonInk else TextMuted,
                                     modifier = Modifier.size(15.dp)
@@ -2063,11 +2064,11 @@ fun ImportTab(viewModel: AppViewModel) {
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
                             placeholder = { Text("Filtruj AWB, sektor lub uwagę...", color = TextMuted, fontSize = 11.sp) },
-                            leadingIcon = { Icon(Icons.Filled.Search, null, tint = ChromePlatinum, modifier = Modifier.size(16.dp)) },
+                            leadingIcon = { Icon(Icons.Outlined.Search, null, tint = ChromePlatinum, modifier = Modifier.size(16.dp)) },
                             trailingIcon = {
                                 if (searchQuery.isNotBlank()) {
                                     IconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(48.dp)) {
-                                        Icon(Icons.Filled.Clear, "Wyczyść", tint = TextSecondary, modifier = Modifier.size(16.dp))
+                                        Icon(Icons.Outlined.Clear, "Wyczyść", tint = TextSecondary, modifier = Modifier.size(16.dp))
                                     }
                                 }
                             },
@@ -2101,7 +2102,7 @@ fun ImportTab(viewModel: AppViewModel) {
                     contentAlignment = Alignment.Center
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Icon(Icons.Filled.MoveToInbox, contentDescription = null, tint = TextMuted, modifier = Modifier.size(32.dp))
+                        Icon(Icons.Outlined.MoveToInbox, contentDescription = null, tint = TextMuted, modifier = Modifier.size(32.dp))
                         Text(
                             if (stagingList.isEmpty()) "Bufor przesyłek jest pusty" else "Brak przesyłek dla wybranego filtra",
                             color = TextSecondary,

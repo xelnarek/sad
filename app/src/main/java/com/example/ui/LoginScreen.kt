@@ -23,13 +23,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CloudQueue
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.ManageAccounts
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.VerifiedUser
+import androidx.compose.material.icons.outlined.CloudQueue
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.ManageAccounts
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -238,19 +238,13 @@ fun LoginScreen(
                     .widthIn(max = 500.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // Cohesive Architectural Graphite & White Emblem
+                // Cohesive flat Obsidian Steel emblem (1dp border, zero shadow/glow)
                 Box(
                     modifier = Modifier
                         .size(84.dp)
-                        .shadow(
-                            elevation = 10.dp,
-                            shape = CircleShape,
-                            ambientColor = Color.Black.copy(alpha = 0.45f),
-                            spotColor = Color.Black.copy(alpha = 0.55f)
-                        )
                         .clip(CircleShape)
-                        .background(ChromeBarSurface)
-                        .border(1.5.dp, ChromeBarBorderLight, CircleShape),
+                        .background(SteelChrome)
+                        .border(1.dp, SteelBorder, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Image(
@@ -330,19 +324,13 @@ fun LoginScreen(
                 if (isCloudSessionActive) {
                     val activeGoogleMail = verifiedGoogleEmail ?: savedWorkspaceEmail ?: AppViewModel.DEFAULT_WORKSPACE_EMAIL
 
-                    // Clean Google session row (crisp white HD card)
+                    // Clean Google session row (flat Surface1 card)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .shadow(
-                                elevation = 4.dp,
-                                shape = RoundedCornerShape(12.dp),
-                                ambientColor = Color.Black.copy(alpha = 0.28f),
-                                spotColor = Color.Black.copy(alpha = 0.36f)
-                            )
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(SurfaceDark)
-                            .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(SteelSurface1)
+                            .border(1.dp, SteelBorder, RoundedCornerShape(14.dp))
                             .padding(horizontal = 14.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -381,30 +369,28 @@ fun LoginScreen(
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    // Primary action button: deep obsidian fill, hairline chrome border, crisp white ink
+                    // Primary action button: Obsidian Steel accent fill (#6B9EC8), #0B0E12 ink, flat
                     Button(
                         onClick = { requestEnterAs(selectedProfile) },
                         enabled = !isLoading,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = ButtonPrimaryBg,
-                            contentColor = ButtonPrimaryText,
-                            disabledContainerColor = DarkBackgroundElevated,
-                            disabledContentColor = CanvasTextMuted
+                            containerColor = SteelAccent,
+                            contentColor = SteelOnAccent,
+                            disabledContainerColor = SteelSurface2,
+                            disabledContentColor = SteelTextDisabled
                         ),
-                        border = BorderStroke(1.dp, ChromeBarBorderLight),
-                        shape = RoundedCornerShape(12.dp),
-                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp, pressedElevation = 1.dp),
+                        shape = RoundedCornerShape(10.dp),
+                        elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 52.dp)
                             .testTag("login_enter_verified_button")
                     ) {
                         Text(
-                            text = "WEJDŹ DO SYSTEMU",
-                            color = ButtonPrimaryText,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 13.5.sp,
-                            letterSpacing = 0.6.sp
+                            text = "Wejdź do systemu",
+                            color = SteelOnAccent,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 14.sp
                         )
                     }
 
@@ -485,19 +471,13 @@ fun LoginScreen(
                         }
                     }
                 } else {
-                    // Unauthenticated Google Sign-In state (crisp HD white card on anthracite)
+                    // Unauthenticated Google Sign-In state (flat Obsidian Steel Surface1 card)
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .shadow(
-                                elevation = 4.dp,
-                                shape = RoundedCornerShape(14.dp),
-                                ambientColor = Color.Black.copy(alpha = 0.28f),
-                                spotColor = Color.Black.copy(alpha = 0.36f)
-                            )
                             .clip(RoundedCornerShape(14.dp))
-                            .background(SurfaceDark)
-                            .border(1.dp, BorderDark, RoundedCornerShape(14.dp))
+                            .background(SteelSurface1)
+                            .border(1.dp, SteelBorder, RoundedCornerShape(14.dp))
                             .padding(horizontal = 15.dp, vertical = 14.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
@@ -506,7 +486,7 @@ fun LoginScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.VerifiedUser,
+                                imageVector = Icons.Outlined.VerifiedUser,
                                 contentDescription = null,
                                 tint = TextPrimary,
                                 modifier = Modifier.size(16.dp)
@@ -565,30 +545,30 @@ fun LoginScreen(
                         },
                         enabled = !isLoading,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = ButtonPrimaryBg,
-                            contentColor = ButtonPrimaryText
+                            containerColor = SteelAccent,
+                            contentColor = SteelOnAccent,
+                            disabledContainerColor = SteelSurface2,
+                            disabledContentColor = SteelTextDisabled
                         ),
-                        border = BorderStroke(1.dp, ChromeBarBorderLight),
-                        shape = RoundedCornerShape(12.dp),
-                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp, pressedElevation = 1.dp),
+                        shape = RoundedCornerShape(10.dp),
+                        elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 52.dp)
                             .testTag("login_google_cloud_button")
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.CloudQueue,
+                            imageVector = Icons.Outlined.CloudQueue,
                             contentDescription = null,
-                            tint = ButtonPrimaryText,
-                            modifier = Modifier.size(18.dp)
+                            tint = SteelOnAccent,
+                            modifier = Modifier.size(20.dp)
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            text = "ZALOGUJ PRZEZ GOOGLE",
-                            color = ButtonPrimaryText,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 0.5.sp
+                            text = "Zaloguj przez Google",
+                            color = SteelOnAccent,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
 
@@ -631,32 +611,40 @@ fun LoginScreen(
                         enabled = !isLoading,
                         border = BorderStroke(
                             width = if (highlightBrowserFallback) 1.5.dp else 1.dp,
-                            color = if (highlightBrowserFallback) BorderActive else ButtonSecondaryBorder
+                            color = if (highlightBrowserFallback) SteelAccent else SteelBorderOverlay
                         ),
                         colors = ButtonDefaults.outlinedButtonColors(
-                            containerColor = ButtonSecondaryBg,
-                            contentColor = ButtonSecondaryText
+                            containerColor = SteelSurface2,
+                            contentColor = SteelTextPrimary
                         ),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(10.dp),
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)
                             .testTag("login_google_browser_button")
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.Language,
+                            imageVector = Icons.Outlined.Language,
                             contentDescription = null,
-                            tint = ButtonSecondaryText,
-                            modifier = Modifier.size(17.dp)
+                            tint = SteelTextSecondary,
+                            modifier = Modifier.size(18.dp)
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            text = "Zaloguj przez przeglądarkę (Dual App)",
-                            color = ButtonSecondaryText,
-                            fontSize = 12.sp,
+                            text = "Zaloguj przez przeglądarkę",
+                            color = SteelTextPrimary,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = "Dual App",
+                            color = SteelTextMuted,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Normal,
+                            maxLines = 1
                         )
                     }
 
@@ -688,7 +676,7 @@ fun LoginScreen(
                                 .testTag("login_add_google_account_button")
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.ManageAccounts,
+                                imageVector = Icons.Outlined.ManageAccounts,
                                 contentDescription = "Dodaj konto Google w profilu Dual App",
                                 tint = TextPrimary,
                                 modifier = Modifier.size(17.dp)
@@ -716,14 +704,9 @@ fun LoginScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .shadow(
-                                    elevation = 3.dp,
-                                    shape = RoundedCornerShape(10.dp),
-                                    ambientColor = Color.Black.copy(alpha = 0.25f)
-                                )
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(SurfaceDark)
-                                .border(1.dp, MicroStatusError.copy(alpha = 0.55f), RoundedCornerShape(10.dp))
+                                .background(SteelDangerSoft)
+                                .border(1.dp, SteelDanger.copy(alpha = 0.55f), RoundedCornerShape(10.dp))
                                 .padding(horizontal = 12.dp, vertical = 10.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.Top
@@ -793,11 +776,11 @@ fun LoginScreen(
                         .background(BorderOnCanvas, CircleShape)
                 )
                 Text(
-                    text = "KAPIKLUSKA WMS • ANTHRACITE HD",
-                    color = CanvasTextMuted,
+                    text = "KAPIKLUSKA WMS • OBSIDIAN STEEL",
+                    color = SteelTextMuted,
                     fontFamily = JetBrainsMonoFontFamily,
                     fontSize = 10.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Medium,
                     letterSpacing = 0.8.sp
                 )
             }
@@ -806,11 +789,10 @@ fun LoginScreen(
 
     if (showProfileEditorDialog) {
         val targetHasPin = editingProfileTarget?.let { pinProtectedNames.contains(it.lowercase(Locale.ROOT)) } == true
-        val callerIsAdmin = viewModel.isAdmin()
         OperatorProfileEditorDialog(
             initialName = editingProfileTarget.orEmpty(),
             hasExistingPin = targetHasPin,
-            requireCurrentPin = targetHasPin && !callerIsAdmin,
+            requireCurrentPin = targetHasPin,
             onDismiss = { showProfileEditorDialog = false },
             onSave = { newName, pinInput, shouldUpdatePin, currentPin ->
                 val ok = viewModel.saveOperatorProfile(
@@ -924,25 +906,19 @@ private fun WorkspaceAreaCard(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    val bgColor = SurfaceDark
-    val borderColor = if (selected) BorderActive else BorderSecondary
-    val borderWidth = if (selected) 2.dp else 1.dp
+    val bgColor = if (selected) SteelSurface2 else SteelSurface1
+    val borderColor = if (selected) SteelAccent else SteelBorder
+    val borderWidth = if (selected) 1.5.dp else 1.dp
     val cardShape = RoundedCornerShape(14.dp)
 
     Column(
         modifier = modifier
             .heightIn(min = 86.dp)
-            .shadow(
-                elevation = if (selected) 8.dp else 3.dp,
-                shape = cardShape,
-                ambientColor = Color.Black.copy(alpha = 0.34f),
-                spotColor = Color.Black.copy(alpha = 0.44f)
-            )
             .clip(cardShape)
             .background(bgColor)
             .border(borderWidth, borderColor, cardShape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 15.dp)
+            .padding(horizontal = 14.dp, vertical = 14.dp)
             .testTag(testTag),
         verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
@@ -953,10 +929,10 @@ private fun WorkspaceAreaCard(
         ) {
             Text(
                 text = title,
-                color = if (selected) TextPrimary else TextSecondary,
-                fontFamily = SpaceGroteskFontFamily,
-                fontSize = 15.5.sp,
-                fontWeight = FontWeight.Bold,
+                color = if (selected) SteelTextPrimary else SteelTextSecondary,
+                fontFamily = PlusJakartaSansFontFamily,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -964,20 +940,20 @@ private fun WorkspaceAreaCard(
                 Box(
                     modifier = Modifier
                         .size(8.dp)
-                        .background(BorderActive, CircleShape)
+                        .background(SteelAccent, CircleShape)
                 )
             } else {
                 Box(
                     modifier = Modifier
                         .size(8.dp)
-                        .border(1.5.dp, BorderLight, CircleShape)
+                        .border(1.5.dp, SteelBorderFocus, CircleShape)
                 )
             }
         }
         Text(
             text = subtitle,
-            color = if (selected) TextSecondary else TextMuted,
-            fontSize = 11.5.sp,
+            color = if (selected) SteelTextSecondary else SteelTextMuted,
+            fontSize = 12.sp,
             lineHeight = 16.sp,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
@@ -994,19 +970,14 @@ private fun StationProfileTile(
     onClick: () -> Unit,
     onEditClick: () -> Unit
 ) {
-    val bg = if (isSelected) SurfaceVariantDark else SurfaceDark
-    val borderColor = if (isSelected) BorderActive else BorderSecondary
+    val bg = if (isSelected) SteelSurface2 else SteelSurface1
+    val borderColor = if (isSelected) SteelAccent else SteelBorder
     val borderWidth = if (isSelected) 1.5.dp else 1.dp
     val shape = RoundedCornerShape(10.dp)
 
     Row(
         modifier = modifier
             .heightIn(min = 50.dp)
-            .shadow(
-                elevation = if (isSelected) 5.dp else 2.dp,
-                shape = shape,
-                ambientColor = Color.Black.copy(alpha = 0.25f)
-            )
             .clip(shape)
             .background(bg)
             .border(borderWidth, borderColor, shape)
@@ -1015,7 +986,7 @@ private fun StationProfileTile(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            imageVector = if (hasPin) Icons.Filled.Lock else Icons.Filled.Person,
+            imageVector = if (hasPin) Icons.Outlined.Lock else Icons.Outlined.Person,
             contentDescription = if (hasPin) "Profil chroniony PIN" else null,
             tint = if (isSelected) TextPrimary else TextMuted,
             modifier = Modifier.size(15.dp)
@@ -1035,7 +1006,7 @@ private fun StationProfileTile(
             modifier = Modifier.size(48.dp)
         ) {
             Icon(
-                imageVector = Icons.Filled.Edit,
+                imageVector = Icons.Outlined.Edit,
                 contentDescription = "Edytuj nazwę lub PIN profilu $name",
                 tint = TextMuted,
                 modifier = Modifier.size(15.dp)
@@ -1054,21 +1025,16 @@ private fun StationActionTile(
     Row(
         modifier = modifier
             .heightIn(min = 50.dp)
-            .shadow(
-                elevation = 2.dp,
-                shape = shape,
-                ambientColor = Color.Black.copy(alpha = 0.22f)
-            )
             .clip(shape)
-            .background(ButtonSecondaryBg)
-            .border(1.dp, ButtonSecondaryBorder, shape)
+            .background(SteelSurface2)
+            .border(1.dp, SteelBorderOverlay, shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
     ) {
         Icon(
-            imageVector = Icons.Filled.Edit,
+            imageVector = Icons.Outlined.Edit,
             contentDescription = null,
             tint = TextSecondary,
             modifier = Modifier.size(14.dp)

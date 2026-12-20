@@ -52,6 +52,7 @@ class TextToSpeechHelper(private val context: Context) : TextToSpeech.OnInitList
     private val audioTrackLock = Any()
     private var activeAudioTrack: AudioTrack? = null
     private var activeToneReleaseJob: Job? = null
+    private var activeOnlineTtsJob: Job? = null
     private var cachedTapTrack: AudioTrack? = null
     @Volatile
     private var lastTapAtMs: Long = 0L
@@ -253,10 +254,12 @@ class TextToSpeechHelper(private val context: Context) : TextToSpeech.OnInitList
         openAiVoice: String = "nova"
     ) {
         if (text.isBlank()) return
+        activeOnlineTtsJob?.cancel()
+        activeOnlineTtsJob = null
         val normalized = normalizeTextForSpeech(text, voiceMode)
         if (shouldPreferOnlineTts(ttsMode, openAiKey)) {
             val cleanKey = cleanApiKey(openAiKey)
-            ioScope.launch {
+            activeOnlineTtsJob = ioScope.launch {
                 val ok = speakWithOpenAi(normalized, cleanKey, openAiModel, openAiVoice)
                 if (!ok) {
                     mainHandler.post { speakLocal(normalized, voiceMode, TextToSpeech.QUEUE_FLUSH) }
@@ -774,6 +777,8 @@ class TextToSpeechHelper(private val context: Context) : TextToSpeech.OnInitList
     }
 
     fun shutdown() {
+        activeOnlineTtsJob?.cancel()
+        activeOnlineTtsJob = null
         cancelPendingDelayedSpeech()
         synchronized(pendingLock) {
             pendingSpeeches.clear()

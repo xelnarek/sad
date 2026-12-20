@@ -943,8 +943,8 @@ class FirestoreRepository {
         createUpstream: () -> Flow<T>,
         isHealthy: (T) -> Boolean
     ): Flow<T> {
-        val networkRetryDelaysMs = longArrayOf(2000L, 5000L, 10000L, 30000L)
-        val permissionRetryDelaysMs = longArrayOf(10000L, 30000L, 60000L, 120000L)
+        val networkRetryDelaysMs = longArrayOf(1000L, 2500L, 5000L, 12000L)
+        val permissionRetryDelaysMs = longArrayOf(8000L, 20000L, 45000L, 90000L)
         return flow {
             var retryAttempt = 0
             var tokenRefreshTried = false

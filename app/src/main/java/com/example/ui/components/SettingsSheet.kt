@@ -12,9 +12,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.automirrored.outlined.VolumeOff
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -36,6 +35,12 @@ import com.example.service.formatQuotaCooldownMessage
 import com.example.ui.theme.*
 import com.example.viewmodel.AppViewModel
 import kotlinx.coroutines.delay
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
 
 @Composable
 fun SettingsSheet(
@@ -127,7 +132,7 @@ fun SettingsSheet(
                             .padding(start = 16.dp, end = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Filled.Settings, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(19.dp))
+                        Icon(Icons.Outlined.Settings, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(19.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(
                             text = "Ustawienia",
@@ -138,7 +143,7 @@ fun SettingsSheet(
                             modifier = Modifier.weight(1f)
                         )
                         IconButton(onClick = onDismiss, modifier = Modifier.size(48.dp).testTag("settings_sheet_close")) {
-                            Icon(Icons.Filled.Close, contentDescription = "Zamknij ustawienia", tint = TextSecondary, modifier = Modifier.size(20.dp))
+                            Icon(Icons.Outlined.Close, contentDescription = "Zamknij ustawienia", tint = TextSecondary, modifier = Modifier.size(20.dp))
                         }
                     }
                     HorizontalDivider(color = BorderDark, thickness = 1.dp)
@@ -169,7 +174,7 @@ fun SettingsSheet(
                                 trailingIcon = {
                                     IconButton(onClick = { showImapPassword = !showImapPassword }, modifier = Modifier.size(48.dp)) {
                                         Icon(
-                                            imageVector = if (showImapPassword) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                                            imageVector = if (showImapPassword) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
                                             contentDescription = "Pokaż hasło",
                                             tint = TextSecondary,
                                             modifier = Modifier.size(18.dp)
@@ -322,7 +327,7 @@ fun SettingsSheet(
                                     modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                                 ) {
                                     Icon(
-                                        if (audioEnabled) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
+                                        if (audioEnabled) Icons.AutoMirrored.Outlined.VolumeUp else Icons.AutoMirrored.Outlined.VolumeOff,
                                         contentDescription = null,
                                         modifier = Modifier.size(16.dp)
                                     )
@@ -357,7 +362,7 @@ fun SettingsSheet(
                                 shape = RoundedCornerShape(10.dp),
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                             ) {
-                                Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text("TEST GŁOSU TTS (PL)", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                             }
@@ -429,7 +434,7 @@ fun SettingsSheet(
                             testTag = "settings_technical_details_toggle"
                         ) {
                             Text("Wersja: v${com.aistudio.kapikluska.kf5f.BuildConfig.VERSION_NAME} (build ${com.aistudio.kapikluska.kf5f.BuildConfig.VERSION_CODE})", color = TextPrimary, fontSize = 11.sp)
-                            Text("Chmura AI: Firebase AI Logic (gemini-helium / gemini-3.5-flash-lite) + App Check", color = TextSecondary, fontSize = 10.5.sp)
+                            Text("Rozpoznawanie OCR: chmura z automatycznym trybem lokalnym", color = TextSecondary, fontSize = 10.5.sp)
                             Text("Baza: ${viewModel.getActiveFirestoreDatabaseName()}", color = TextSecondary, fontSize = 10.5.sp)
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedButton(
@@ -575,7 +580,7 @@ private fun SettingsAccordionCard(
                 Text(subtitle, color = TextMuted, fontSize = 10.sp)
             }
             Icon(
-                imageVector = if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
                 contentDescription = null,
                 tint = TextSecondary,
                 modifier = Modifier.size(18.dp)

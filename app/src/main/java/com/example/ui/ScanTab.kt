@@ -29,16 +29,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Undo
-import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.ContentPaste
-import androidx.compose.material.icons.filled.Inventory2
-import androidx.compose.material.icons.filled.Print
-import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.automirrored.outlined.Undo
+import androidx.compose.material.icons.outlined.CameraAlt
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.ContentPaste
+import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -218,7 +218,7 @@ fun ScanTab(viewModel: AppViewModel) {
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                                     Icon(
-                                        imageVector = if (st == "OCZEKIWANIE") Icons.Filled.Schedule else Icons.Filled.Inventory2,
+                                        imageVector = if (st == "OCZEKIWANIE") Icons.Outlined.Schedule else Icons.Outlined.Inventory2,
                                         contentDescription = null,
                                         tint = if (isSel) ChromePlatinum else TextSecondary,
                                         modifier = Modifier.size(13.dp)
@@ -273,7 +273,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                 }
                             }
                         ) {
-                            Icon(Icons.Filled.ContentPaste, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.ContentPaste, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(5.dp))
                             Text("WKLEJ ZE SCHOWKA", color = ChromePlatinum, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                         }
@@ -374,7 +374,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Icon(Icons.Filled.CameraAlt, "Kamera", tint = ChromePlatinum, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Outlined.CameraAlt, "Kamera", tint = ChromePlatinum, modifier = Modifier.size(18.dp))
                                 Column {
                                     Text(
                                         "KAMERA LIVE SKANER",
@@ -405,7 +405,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                 modifier = Modifier
                                     .heightIn(min = 48.dp)
                             ) {
-                                Icon(Icons.Filled.Close, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(14.dp))
+                                Icon(Icons.Outlined.Close, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(14.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text("ZAMKNIJ", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = MicroStatusError)
                             }
@@ -704,7 +704,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                         .testTag("clear_awb_button")
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Filled.Close,
+                                        imageVector = Icons.Outlined.Close,
                                         contentDescription = "Wyczyść numer AWB",
                                         tint = TextSecondary,
                                         modifier = Modifier.size(18.dp)
@@ -771,7 +771,7 @@ fun ScanTab(viewModel: AppViewModel) {
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Icon(
-                                Icons.Filled.CameraAlt,
+                                Icons.Outlined.CameraAlt,
                                 contentDescription = "Aparat",
                                 modifier = Modifier.size(16.dp)
                             )
@@ -799,7 +799,7 @@ fun ScanTab(viewModel: AppViewModel) {
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Icon(
-                                Icons.Filled.ContentPaste,
+                                Icons.Outlined.ContentPaste,
                                 contentDescription = "Wklej masowo",
                                 modifier = Modifier.size(16.dp)
                             )
@@ -889,9 +889,9 @@ fun ScanTab(viewModel: AppViewModel) {
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 if (scanStatus.isError) {
-                                    Icon(Icons.Filled.Warning, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(14.dp))
+                                    Icon(Icons.Outlined.Warning, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(14.dp))
                                 } else {
-                                    Icon(Icons.Filled.QrCodeScanner, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(14.dp))
+                                    Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(14.dp))
                                 }
                                 Text(
                                     if (scanStatus.isError) "BŁĄD SKANU" else "STATUS SKANU",
@@ -917,7 +917,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                     .heightIn(min = 48.dp)
                                     .testTag("undo_last_scan_button")
                             ) {
-                                Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = "Cofnij ostatni skan", tint = TextSecondary, modifier = Modifier.size(15.dp))
+                                Icon(Icons.AutoMirrored.Outlined.Undo, contentDescription = "Cofnij ostatni skan", tint = TextSecondary, modifier = Modifier.size(15.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text("COFNIJ", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = TextSecondary)
                             }
@@ -970,7 +970,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                                     .heightIn(min = 48.dp),
                                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                                             ) {
-                                                Icon(Icons.Filled.ContentCopy, "Kopiuj AWB", tint = ChromePlatinum, modifier = Modifier.size(14.dp))
+                                                Icon(Icons.Outlined.ContentCopy, "Kopiuj AWB", tint = ChromePlatinum, modifier = Modifier.size(14.dp))
                                                 Spacer(modifier = Modifier.width(5.dp))
                                                 Text("KOPIUJ AWB", color = ChromePlatinum, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                                             }
@@ -986,7 +986,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                                 .testTag("scan_print_label_button"),
                                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                                         ) {
-                                            Icon(Icons.Filled.Print, "Drukuj etykietę", tint = ChromePlatinum, modifier = Modifier.size(15.dp))
+                                            Icon(Icons.Outlined.Print, "Drukuj etykietę", tint = ChromePlatinum, modifier = Modifier.size(15.dp))
                                             Spacer(modifier = Modifier.width(5.dp))
                                             Text("DRUKUJ ETYKIETĘ", color = ChromePlatinum, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                                         }
@@ -1105,7 +1105,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                                                Icon(Icons.Filled.Inventory2, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(14.dp))
+                                                Icon(Icons.Outlined.Inventory2, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(14.dp))
                                                 Text(
                                                     "WIELOPACZKA: $safeScanned z $safeTotal szt.",
                                                     color = ChromePlatinum,
@@ -1271,12 +1271,6 @@ fun ScanTab(viewModel: AppViewModel) {
                                 Row(
                                     modifier = Modifier
                                         .weight(1f)
-                                        .shadow(
-                                            elevation = 3.dp,
-                                            shape = RoundedCornerShape(14.dp),
-                                            ambientColor = Color.Black.copy(alpha = 0.28f),
-                                            spotColor = Color.Black.copy(alpha = 0.34f)
-                                        )
                                         .clip(RoundedCornerShape(14.dp))
                                         .background(
                                             Brush.verticalGradient(
@@ -1508,7 +1502,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                             fontWeight = FontWeight.Bold
                                         )
                                     } else {
-                                        Icon(Icons.Filled.Inventory2, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(15.dp))
+                                        Icon(Icons.Outlined.Inventory2, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(15.dp))
                                     }
                                 }
                                 Spacer(modifier = Modifier.width(10.dp))
@@ -1535,7 +1529,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                         modifier = Modifier.size(48.dp)
                                     ) {
                                         Icon(
-                                            Icons.Filled.ContentCopy,
+                                            Icons.Outlined.ContentCopy,
                                             contentDescription = "Kopiuj AWB",
                                             tint = ChromeSilver,
                                             modifier = Modifier.size(16.dp)
@@ -1594,12 +1588,6 @@ private fun WorkflowStatCard(
 ) {
     Column(
         modifier = modifier
-            .shadow(
-                elevation = 3.dp,
-                shape = RoundedCornerShape(12.dp),
-                ambientColor = Color.Black.copy(alpha = 0.28f),
-                spotColor = Color.Black.copy(alpha = 0.34f)
-            )
             .background(SurfaceDark, RoundedCornerShape(12.dp))
             .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
             .padding(horizontal = 10.dp, vertical = 10.dp),

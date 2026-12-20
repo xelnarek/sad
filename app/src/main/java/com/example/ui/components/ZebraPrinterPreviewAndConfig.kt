@@ -23,12 +23,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Print
-import androidx.compose.material.icons.filled.WifiFind
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.WifiFind
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -345,11 +345,11 @@ fun ZebraPrinterConfigDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(Icons.Filled.Print, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Outlined.Print, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
                     Text("KONFIGURACJA ZEBRA TCP/ZPL", fontFamily = SpaceGroteskFontFamily, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = TextPrimary)
                 }
                 IconButton(onClick = onDismiss, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.Filled.Close, contentDescription = "Zamknij konfigurację", tint = TextSecondary)
+                    Icon(Icons.Outlined.Close, contentDescription = "Zamknij konfigurację", tint = TextSecondary)
                 }
             }
         },
@@ -409,7 +409,7 @@ fun ZebraPrinterConfigDialog(
                                 Text(prof.name, color = if (active) ChromePlatinum else TextPrimary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                                 if (config.profiles.size > 1) {
                                     Icon(
-                                        Icons.Filled.Delete,
+                                        Icons.Outlined.Delete,
                                         contentDescription = "Usuń profil",
                                         tint = MicroStatusError,
                                         modifier = Modifier
@@ -565,7 +565,7 @@ fun ZebraPrinterConfigDialog(
                         },
                         modifier = Modifier.heightIn(min = 48.dp)
                     ) {
-                        Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
                         Text("DODAJ", fontSize = 10.sp)
                     }
@@ -579,7 +579,7 @@ fun ZebraPrinterConfigDialog(
                             .heightIn(min = 48.dp)
                             .testTag("zebra_test_connection_button")
                     ) {
-                        Icon(Icons.Filled.WifiFind, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.WifiFind, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
                         Text("TEST IP", color = ChromePlatinum, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                     }
@@ -590,7 +590,7 @@ fun ZebraPrinterConfigDialog(
                             .heightIn(min = 48.dp)
                             .testTag("zebra_print_test_button")
                     ) {
-                        Icon(Icons.Filled.Print, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.Print, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
                         Text("DRUK TEST", color = ChromeSilver, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                     }
@@ -605,7 +605,7 @@ fun ZebraPrinterConfigDialog(
                     .heightIn(min = 48.dp)
                     .testTag("zebra_save_config_button")
             ) {
-                Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
                 Text("ZAPISZ", color = OnNeonInk, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
             }

@@ -1,5 +1,6 @@
 package com.example.gate
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -37,22 +38,18 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.CloudOff
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material.icons.filled.Print
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.filled.Sync
+import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.outlined.AdminPanelSettings
+import androidx.compose.material.icons.outlined.Dashboard
+import androidx.compose.material.icons.outlined.Group
+import androidx.compose.material.icons.outlined.LocalShipping
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.MoveToInbox
+import androidx.compose.material.icons.outlined.Outbox
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.ViewModule
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -207,7 +204,7 @@ fun GateScreen(
     var stats by remember { mutableStateOf(GateStats()) }
     var kpiMetrics by remember { mutableStateOf(GateKpiMetrics()) }
 
-    val signedInCloudAccount by syncRepo.authStateFlow().collectAsState(initial = syncRepo.currentSignedInEmail())
+    val signedInCloudAccount by syncRepo.authStateFlow().collectAsStateWithLifecycle(initialValue = syncRepo.currentSignedInEmail())
     var isSyncingCloud by remember { mutableStateOf(false) }
     var isConnectingCloud by remember { mutableStateOf(false) }
     var isRealtimeConnected by remember { mutableStateOf(false) }
@@ -989,13 +986,16 @@ fun GateScreen(
         if (!isNetworkOnline || signedInCloudAccount.isNullOrBlank() || !hasPending || hasPermissionError) {
             return@LaunchedEffect
         }
-        var backoffMs = 15_000L
+        var backoffMs = 350L
+        val retryStepMs = longArrayOf(1_500L, 3_000L, 6_000L, 15_000L)
+        var attempt = 0
         while (isNetworkOnline && !signedInCloudAccount.isNullOrBlank() && !hasPermissionError) {
             kotlinx.coroutines.delay(backoffMs)
             if (!isSyncingCloud) {
                 syncCloudNow(silentIfNotSignedIn = true)
             }
-            backoffMs = (backoffMs * 2L).coerceAtMost(60_000L)
+            backoffMs = retryStepMs[minOf(attempt, retryStepMs.lastIndex)]
+            attempt++
         }
     }
     val cloudSyncSummary = GateCloudSyncSummary(
@@ -1117,7 +1117,7 @@ fun GateScreen(
                 if (onOpenSettings != null) {
                     DropdownMenuItem(
                         text = { Text("Ustawienia", color = TextPrimary, fontSize = 13.sp) },
-                        leadingIcon = { Icon(Icons.Filled.Settings, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
+                        leadingIcon = { Icon(Icons.Outlined.Settings, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
                         onClick = {
                             showGateOverflowMenu = false
                             onOpenSettings()
@@ -1127,7 +1127,7 @@ fun GateScreen(
                 }
                 DropdownMenuItem(
                     text = { Text("Odśwież synchronizację", color = TextPrimary, fontSize = 13.sp) },
-                    leadingIcon = { Icon(Icons.Filled.Refresh, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
+                    leadingIcon = { Icon(Icons.Outlined.Refresh, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
                     onClick = {
                         showGateOverflowMenu = false
                         when {
@@ -1144,16 +1144,29 @@ fun GateScreen(
                 )
                 DropdownMenuItem(
                     text = { Text("Szczegóły połączenia", color = TextPrimary, fontSize = 13.sp) },
-                    leadingIcon = { Icon(Icons.Filled.Group, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
+                    leadingIcon = { Icon(Icons.Outlined.Group, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
                     onClick = {
                         showGateOverflowMenu = false
                         showGateOnlineUsersDialog = true
                     }
                 )
+                DropdownMenuItem(
+                    text = { Text("Zespół i log", color = TextPrimary, fontSize = 13.sp) },
+                    leadingIcon = { Icon(Icons.Outlined.AdminPanelSettings, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(18.dp)) },
+                    onClick = {
+                        showGateOverflowMenu = false
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        if (audioEnabled) onPlayTone?.invoke("TAP")
+                        showDeliveryDossierModal = false
+                        showDispatchLoadingModal = false
+                        selectedTab = GateTab.TEAM_AND_LOG
+                    },
+                    modifier = Modifier.testTag("gate_menu_team_log")
+                )
                 HorizontalDivider(color = BorderDark)
                 DropdownMenuItem(
                     text = { Text("Przełącz na Paczki", color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) },
-                    leadingIcon = { Icon(Icons.Filled.SwapHoriz, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(18.dp)) },
+                    leadingIcon = { Icon(Icons.Outlined.SwapHoriz, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(18.dp)) },
                     onClick = {
                         showGateOverflowMenu = false
                         onSwitchToPaczki()
@@ -1162,7 +1175,7 @@ fun GateScreen(
                 )
                 DropdownMenuItem(
                     text = { Text("Wyloguj", color = MicroStatusError, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) },
-                    leadingIcon = { Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(18.dp)) },
+                    leadingIcon = { Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(18.dp)) },
                     onClick = {
                         showGateOverflowMenu = false
                         onLogout()
@@ -1183,7 +1196,7 @@ fun GateScreen(
                     accent = MicroStatusError
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Icon(Icons.Filled.Lock, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Outlined.Lock, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(20.dp))
                         Text(
                             "Poproś administratora o przypisanie roli BIURO, MAGAZYN lub KIEROWNIK.",
                             color = TextSecondary,
@@ -1262,7 +1275,7 @@ fun GateScreen(
                                 .height(48.dp)
                                 .testTag("gate_banner_retry_sync")
                         ) {
-                            Icon(Icons.Filled.Refresh, contentDescription = "Ponów synchronizację", tint = MicroStatusError, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.Refresh, contentDescription = "Ponów synchronizację", tint = MicroStatusError, modifier = Modifier.size(14.dp))
                             Spacer(Modifier.width(4.dp))
                             Text("PONÓW", color = MicroStatusError, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold)
                         }
@@ -1310,6 +1323,137 @@ fun GateScreen(
         }
 
         val gateTabEasing = remember { CubicBezierEasing(0.2f, 0.0f, 0.0f, 1.0f) }
+        val gatePrimaryNavTabs = remember {
+            listOf(
+                GateTab.DASHBOARD,
+                GateTab.DELIVERIES,
+                GateTab.DISPATCHES,
+                GateTab.REGISTRY,
+                GateTab.TRANSPORT
+            )
+        }
+        val gateAllNavTabs = remember { GateTab.entries }
+        val navigateGateTab: (GateTab) -> Unit = { targetTab ->
+            if (targetTab != selectedTab) {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                if (audioEnabled) onPlayTone?.invoke("TAP")
+                showDeliveryDossierModal = false
+                showDispatchLoadingModal = false
+                selectedTab = targetTab
+            }
+        }
+        val gateTabIcon: (GateTab) -> androidx.compose.ui.graphics.vector.ImageVector = { tab ->
+            when (tab) {
+                GateTab.DASHBOARD -> Icons.Outlined.Dashboard
+                GateTab.DELIVERIES -> Icons.Outlined.MoveToInbox
+                GateTab.DISPATCHES -> Icons.Outlined.Outbox
+                GateTab.REGISTRY -> Icons.Outlined.ViewModule
+                GateTab.TRANSPORT -> Icons.Outlined.LocalShipping
+                GateTab.TEAM_AND_LOG -> Icons.Outlined.AdminPanelSettings
+            }
+        }
+        val gateTabBadge: (GateTab) -> Int = { tab ->
+            when (tab) {
+                GateTab.DASHBOARD -> 0
+                GateTab.DELIVERIES -> stats.openDeliveries
+                GateTab.DISPATCHES -> stats.openDispatches
+                GateTab.REGISTRY -> stats.blockedUnits
+                GateTab.TRANSPORT -> stats.activeTransports
+                GateTab.TEAM_AND_LOG -> stats.agingAlertUnits + stats.blockedUnits
+            }
+        }
+
+        BoxWithConstraints(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+        ) {
+            val isGateTablet = maxWidth >= 840.dp
+            Row(modifier = Modifier.fillMaxSize()) {
+                if (isGateTablet) {
+                    NavigationRail(
+                        containerColor = SteelChrome,
+                        contentColor = SteelTextPrimary,
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .padding(end = 8.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .border(1.dp, SteelBorder, RoundedCornerShape(12.dp))
+                    ) {
+                        Spacer(Modifier.height(8.dp))
+                        gateAllNavTabs.forEach { tab ->
+                            val isSelected = selectedTab == tab
+                            val badgeCount = gateTabBadge(tab)
+                            NavigationRailItem(
+                                selected = isSelected,
+                                onClick = { navigateGateTab(tab) },
+                                modifier = Modifier.testTag("gate_nav_${tab.name.lowercase()}"),
+                                icon = {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .width(2.dp)
+                                                .height(22.dp)
+                                                .background(
+                                                    if (isSelected) SteelAccent else Color.Transparent,
+                                                    RoundedCornerShape(1.dp)
+                                                )
+                                        )
+                                        BadgedBox(
+                                            badge = {
+                                                if (badgeCount > 0) {
+                                                    Badge(
+                                                        containerColor = if (isSelected) SteelAccent else if (tab == GateTab.REGISTRY) SteelDangerSoft else SteelSurface2,
+                                                        contentColor = if (isSelected) SteelOnAccent else if (tab == GateTab.REGISTRY) SteelDanger else SteelTextPrimary
+                                                    ) {
+                                                        Text(
+                                                            text = if (badgeCount > 99) "99+" else badgeCount.toString(),
+                                                            fontFamily = JetBrainsMonoFontFamily,
+                                                            fontSize = 9.sp,
+                                                            fontWeight = FontWeight.SemiBold
+                                                        )
+                                                    }
+                                                }
+                                            }
+                                        ) {
+                                            Icon(
+                                                imageVector = gateTabIcon(tab),
+                                                contentDescription = tab.title,
+                                                modifier = Modifier.size(22.dp)
+                                            )
+                                        }
+                                    }
+                                },
+                                label = {
+                                    Text(
+                                        text = if (tab == GateTab.TEAM_AND_LOG) "Zespół" else tab.title,
+                                        fontSize = 10.sp,
+                                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                },
+                                colors = NavigationRailItemDefaults.colors(
+                                    selectedIconColor = SteelAccent,
+                                    selectedTextColor = SteelTextPrimary,
+                                    indicatorColor = Color.Transparent,
+                                    unselectedIconColor = SteelTextMuted,
+                                    unselectedTextColor = SteelTextMuted
+                                )
+                            )
+                        }
+                    }
+                }
+
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                ) {
         AnimatedContent(
             targetState = selectedTab,
             transitionSpec = {
@@ -2187,6 +2331,93 @@ fun GateScreen(
                     onWipeAllGateData = { triggerWipeAllGateData() },
                     onMessage = { postStatus(it) }
                 )
+            }
+        }
+                    if (!isGateTablet) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 6.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .border(1.dp, SteelBorder, RoundedCornerShape(14.dp))
+                                .background(SteelChrome)
+                        ) {
+                            NavigationBar(
+                                containerColor = SteelChrome,
+                                contentColor = SteelTextPrimary,
+                                tonalElevation = 0.dp,
+                                windowInsets = WindowInsets(0, 0, 0, 0),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                gatePrimaryNavTabs.forEach { tab ->
+                                    val isSelected = selectedTab == tab
+                                    val badgeCount = gateTabBadge(tab)
+                                    NavigationBarItem(
+                                        selected = isSelected,
+                                        onClick = { navigateGateTab(tab) },
+                                        modifier = Modifier.testTag("gate_nav_${tab.name.lowercase()}"),
+                                        icon = {
+                                            Column(
+                                                horizontalAlignment = Alignment.CenterHorizontally,
+                                                verticalArrangement = Arrangement.spacedBy(3.dp)
+                                            ) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .width(24.dp)
+                                                        .height(2.dp)
+                                                        .background(
+                                                            if (isSelected) SteelAccent else Color.Transparent,
+                                                            RoundedCornerShape(1.dp)
+                                                        )
+                                                )
+                                                BadgedBox(
+                                                    badge = {
+                                                        if (badgeCount > 0) {
+                                                            Badge(
+                                                                containerColor = if (isSelected) SteelAccent else if (tab == GateTab.REGISTRY) SteelDangerSoft else SteelSurface2,
+                                                                contentColor = if (isSelected) SteelOnAccent else if (tab == GateTab.REGISTRY) SteelDanger else SteelTextPrimary
+                                                            ) {
+                                                                Text(
+                                                                    text = if (badgeCount > 99) "99+" else badgeCount.toString(),
+                                                                    fontFamily = JetBrainsMonoFontFamily,
+                                                                    fontSize = 9.sp,
+                                                                    fontWeight = FontWeight.SemiBold
+                                                                )
+                                                            }
+                                                        }
+                                                    }
+                                                ) {
+                                                    Icon(
+                                                        imageVector = gateTabIcon(tab),
+                                                        contentDescription = tab.title,
+                                                        modifier = Modifier.size(22.dp)
+                                                    )
+                                                }
+                                            }
+                                        },
+                                        label = {
+                                            Text(
+                                                text = tab.title,
+                                                fontSize = 10.sp,
+                                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                                                maxLines = 1,
+                                                softWrap = false,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                        },
+                                        colors = NavigationBarItemDefaults.colors(
+                                            selectedIconColor = SteelAccent,
+                                            selectedTextColor = SteelTextPrimary,
+                                            indicatorColor = Color.Transparent,
+                                            unselectedIconColor = SteelTextMuted,
+                                            unselectedTextColor = SteelTextMuted
+                                        )
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

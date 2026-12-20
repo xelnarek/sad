@@ -1,5 +1,6 @@
 package com.example.ui
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
@@ -27,20 +28,20 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Inventory2
-import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Scale
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Scale
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -306,7 +307,7 @@ internal fun StagingItemCard(
                             .testTag("bufor_edit_item_btn_${item.awb}")
                     ) {
                         Icon(
-                            Icons.Filled.Edit,
+                            Icons.Outlined.Edit,
                             contentDescription = "Edytuj pozycję",
                             tint = if (isNeedsConfirm) MicroStatusWarning else ChromePlatinum,
                             modifier = Modifier.size(17.dp)
@@ -316,7 +317,7 @@ internal fun StagingItemCard(
                         onClick = onCopyAwb,
                         modifier = Modifier.size(48.dp)
                     ) {
-                        Icon(Icons.Filled.ContentCopy, contentDescription = "Kopiuj AWB", tint = TextSecondary, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.ContentCopy, contentDescription = "Kopiuj AWB", tint = TextSecondary, modifier = Modifier.size(16.dp))
                     }
                 }
             }
@@ -331,7 +332,7 @@ internal fun StagingItemCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Icon(Icons.Filled.Warning, contentDescription = null, tint = MicroStatusWarning, modifier = Modifier.size(14.dp))
+                    Icon(Icons.Outlined.Warning, contentDescription = null, tint = MicroStatusWarning, modifier = Modifier.size(14.dp))
                     Text(
                         text = item.issues.joinToString(" • "),
                         color = MicroStatusWarning,
@@ -357,7 +358,7 @@ internal fun StagingItemCard(
                             .padding(horizontal = 7.dp, vertical = 4.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                            Icon(Icons.Filled.Inventory2, contentDescription = null, tint = TextMuted, modifier = Modifier.size(11.dp))
+                            Icon(Icons.Outlined.Inventory2, contentDescription = null, tint = TextMuted, modifier = Modifier.size(11.dp))
                             Text(colliText, color = TextPrimary, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.5.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
                         }
                     }
@@ -368,7 +369,7 @@ internal fun StagingItemCard(
                             .padding(horizontal = 7.dp, vertical = 4.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                            Icon(Icons.Filled.Scale, contentDescription = null, tint = TextMuted, modifier = Modifier.size(11.dp))
+                            Icon(Icons.Outlined.Scale, contentDescription = null, tint = TextMuted, modifier = Modifier.size(11.dp))
                             Text(weightText, color = TextPrimary, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.5.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
                         }
                     }
@@ -407,9 +408,9 @@ internal fun StagingItemCard(
                         ) {
                             Icon(
                                 when {
-                                    isNeedsConfirm -> Icons.Filled.Warning
-                                    isPending -> Icons.Filled.Schedule
-                                    else -> Icons.Filled.Inventory2
+                                    isNeedsConfirm -> Icons.Outlined.Warning
+                                    isPending -> Icons.Outlined.Schedule
+                                    else -> Icons.Outlined.Inventory2
                                 },
                                 contentDescription = null,
                                 tint = statusBadgeColor,
@@ -428,7 +429,7 @@ internal fun StagingItemCard(
                                 softWrap = false,
                                 overflow = TextOverflow.Ellipsis
                             )
-                            Icon(Icons.Filled.Refresh, contentDescription = null, tint = statusBadgeColor, modifier = Modifier.size(12.dp))
+                            Icon(Icons.Outlined.Refresh, contentDescription = null, tint = statusBadgeColor, modifier = Modifier.size(12.dp))
                         }
                     }
                 } else {
@@ -442,7 +443,7 @@ internal fun StagingItemCard(
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.height(48.dp)
                 ) {
-                    Icon(Icons.Filled.Check, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(15.dp))
+                    Icon(Icons.Outlined.Check, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(15.dp))
                     Spacer(modifier = Modifier.width(3.dp))
                     Text("ZATWIERDŹ", color = OnNeonInk, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false)
                 }
@@ -454,7 +455,7 @@ internal fun StagingItemCard(
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.size(48.dp)
                 ) {
-                    Icon(Icons.Filled.Close, contentDescription = "Odrzuć", tint = MicroStatusError, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Outlined.Close, contentDescription = "Odrzuć", tint = MicroStatusError, modifier = Modifier.size(16.dp))
                 }
             }
         }
@@ -490,7 +491,7 @@ internal fun StagingItemEditDialog(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Icon(Icons.Filled.Edit, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(18.dp))
+                Icon(Icons.Outlined.Edit, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(18.dp))
                 Text(
                     text = if (isSector) "Edytuj sektor" else "Szybka edycja w BUFOR",
                     fontSize = 16.sp,
@@ -682,13 +683,13 @@ fun ImapConfigDialog(
     viewModel: AppViewModel,
     onDismiss: () -> Unit
 ) {
-    val currentHost by viewModel.imapHost.collectAsState()
-    val currentPort by viewModel.imapPort.collectAsState()
-    val currentUser by viewModel.imapUser.collectAsState()
-    val currentPass by viewModel.imapPassword.collectAsState()
-    val currentFilter by viewModel.imapSubjectFilter.collectAsState()
-    val isTesting by viewModel.isTestingImap.collectAsState()
-    val testResult by viewModel.imapTestResult.collectAsState()
+    val currentHost by viewModel.imapHost.collectAsStateWithLifecycle()
+    val currentPort by viewModel.imapPort.collectAsStateWithLifecycle()
+    val currentUser by viewModel.imapUser.collectAsStateWithLifecycle()
+    val currentPass by viewModel.imapPassword.collectAsStateWithLifecycle()
+    val currentFilter by viewModel.imapSubjectFilter.collectAsStateWithLifecycle()
+    val isTesting by viewModel.isTestingImap.collectAsStateWithLifecycle()
+    val testResult by viewModel.imapTestResult.collectAsStateWithLifecycle()
 
     var host by remember { mutableStateOf(currentHost) }
     var portText by remember { mutableStateOf(currentPort.toString()) }
@@ -712,7 +713,7 @@ fun ImapConfigDialog(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Icon(Icons.Filled.Email, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(18.dp))
+                Icon(Icons.Outlined.Email, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(18.dp))
                 Text(
                     "Konfiguracja Poczty IMAP",
                     fontFamily = SpaceGroteskFontFamily,
@@ -841,7 +842,7 @@ fun ImapConfigDialog(
                     trailingIcon = {
                         IconButton(onClick = { showPassword = !showPassword }) {
                             Icon(
-                                if (showPassword) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                                if (showPassword) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
                                 contentDescription = "Pokaż hasło",
                                 tint = TextSecondary,
                                 modifier = Modifier.size(16.dp)
@@ -892,7 +893,7 @@ fun ImapConfigDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.Top
                 ) {
-                    Icon(Icons.Filled.Lightbulb, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(16.dp))
                     Text(
                         "Wskazówka Gmail: Włącz weryfikację 2-etapową na koncie Google, wejdź w 'Hasła do aplikacji' i wygeneruj 16-znakowe hasło dla tej aplikacji.",
                         fontSize = 10.sp,
@@ -930,7 +931,7 @@ fun ImapConfigDialog(
                         Spacer(modifier = Modifier.width(6.dp))
                         Text("Sprawdzanie...", fontSize = 10.sp, color = ChromePlatinum)
                     } else {
-                        Icon(Icons.Filled.Search, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
+                        Icon(Icons.Outlined.Search, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text("TESTUJ POŁĄCZENIE ZE SKRZYNKĄ", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = ChromePlatinum)
                     }

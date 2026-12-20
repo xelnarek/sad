@@ -636,7 +636,7 @@ class SecurityAndVoiceAuditTest {
         val paczkiRoutes = com.example.ui.Screen::class.sealedSubclasses.mapNotNull { it.objectInstance?.title }
         assertFalse("Paczki module must not include GLOBAL button", paczkiRoutes.any { it.equals("GLOBAL", ignoreCase = true) })
         assertEquals(6, paczkiRoutes.size)
-        assertEquals(setOf("SKANUJ", "BUFOR", "IMPORT", "BAZA", "RAPORT", "WEB"), paczkiRoutes.toSet())
+        assertEquals(setOf("SKANUJ", "BUFOR", "T1/MRN", "BAZA", "RAPORT", "WEB"), paczkiRoutes.toSet())
     }
 
     @Test

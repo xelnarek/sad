@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -16,8 +17,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -53,7 +54,7 @@ fun AuditLogDialog(
     viewModel: AppViewModel,
     onDismissRequest: () -> Unit
 ) {
-    val logs by viewModel.auditLogs.collectAsState()
+    val logs by viewModel.auditLogs.collectAsStateWithLifecycle()
 
     AlertDialog(
         onDismissRequest = onDismissRequest,
@@ -70,7 +71,7 @@ fun AuditLogDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(
-                        Icons.Filled.History,
+                        Icons.Outlined.History,
                         contentDescription = null,
                         tint = ChromePlatinum,
                         modifier = Modifier.size(20.dp)
@@ -90,7 +91,7 @@ fun AuditLogDialog(
                         .testTag("close_audit_log_button")
                 ) {
                     Icon(
-                        Icons.Filled.Close,
+                        Icons.Outlined.Close,
                         contentDescription = "Zamknij dziennik",
                         tint = TextSecondary
                     )

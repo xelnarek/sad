@@ -4,163 +4,196 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 
-// Architectural Anthracite, Obsidian & Pure White HD palette:
-// Deep toned anthracite workspace backdrop, obsidian-black navigation chrome,
-// crisp pure white floating cards/dialogs/sub-menus with 1dp borders and subtle tonal shadow.
+// Obsidian Steel Design System (60/30/10, WCAG AA):
+// Strictly flat dark graphite hierarchy — zero white cards, zero gradients, zero glow, zero shadows.
+// Compose alpha format is 0xAARRGGBB (alpha first).
 
-// Layer 1: Anthracite Workspace Canvas (behind cards)
-val DarkBackground = Color(0xFF1B2028)         // Głębokie antracytowe tło robocze
-val CanvasBackdropTop = Color(0xFF151920)      // Górny ton głębi antracytu
-val CanvasBackdropBottom = Color(0xFF222833)   // Dolny ton przejścia HD
-val DarkBackgroundElevated = Color(0xFF252C38) // Podniesiona powierzchnia antracytowa na płótnie
-val BorderOnCanvas = Color(0xFF313A49)         // Wyraźna linia separacji bezpośrednio na antracycie
+// --- Canonical Obsidian Steel Tokens ---
+val SteelCanvas = Color(0xFF0B0E12)
+val SteelChrome = Color(0xFF0F1318)
+val SteelSurface1 = Color(0xFF141920)
+val SteelSurface2 = Color(0xFF1B222C)
+val SteelSurface3 = Color(0xFF232C38)
+val SteelBorder = Color(0xFF26303D)
+val SteelBorderOverlay = Color(0xFF313E50)
+val SteelBorderFocus = Color(0xFF465870)
 
-// Typography rendered directly on the dark anthracite canvas (outside white cards)
-val CanvasTextPrimary = Color(0xFFF4F6FA)      // Czysta biel typografii na antracycie
-val CanvasTextSecondary = Color(0xFFC2CBD8)    // Chłodny łupek podtytułów na antracycie
-val CanvasTextMuted = Color(0xFF8E9BB0)        // Stonowana etykieta meta na antracycie
+val SteelTextPrimary = Color(0xFFE3E8EF)    // ~15% (titles, KPI values, active input text, secondary btn label)
+val SteelTextSecondary = Color(0xFF97A3B4)  // ~55% (menus, rows, descriptions, standard icons)
+val SteelTextMuted = Color(0xFF8896AA)      // ~30% (labels, units, dates, hints, inactive icons)
+val SteelTextDisabled = Color(0xFF6E7D92)   // >= 3.4:1 contrast even on #232C38
 
-// Layer 2: Pure White Cards, Dialogs, Forms & Sub-Menus
-val SurfaceDark = Color(0xFFFFFFFF)            // Karty / panele / dialogi / podmenu (czysta biel HD)
-val SurfaceCard = SurfaceDark
-val SurfaceGlass = SurfaceDark
-val SurfaceObsidianGlass = DarkBackground
-val SurfaceVariantDark = Color(0xFFEFF2F7)     // Chłodny porcelanowy łupek (sub-panele, nagłówki tabel, wybrane kafle)
-val SurfaceDarkElevated = Color(0xFFF4F6FA)    // Delikatnie wyniesiona sekcja wewnątrz białej karty
-val SurfaceCardHighlight = Color(0xFFE3E8F0)   // Aktywne tło / wyróżniony wiersz / chip
-val SurfaceInput = Color(0xFFF4F6FA)           // Pola tekstowe i formularze
+val SteelAccent = Color(0xFF6B9EC8)         // Steel blue accent (max ~5%)
+val SteelAccentHover = Color(0xFF82B0D6)
+val SteelOnAccent = Color(0xFF0B0E12)
+val SteelAccentSoft = Color(0x1F6B9EC8)     // 12% alpha
+val SteelAccentBorder = Color(0x666B9EC8)   // 40% alpha
+val SteelScrim = Color(0xA6000000)          // 65% alpha
 
-// High-contrast obsidian & steel accents (for white surfaces)
-val ChromePlatinum = Color(0xFF131820)         // Główny obsydianowy akcent na bieli
-val ChromeSilver = Color(0xFF475569)           // Wtórny stalowy łupek
-val ChromeMuted = Color(0xFF647082)            // Stonowany szary techniczny
-val AccentBlue = Color(0xFF131820)
-val AccentCyan = Color(0xFF475569)
+val SteelSuccess = Color(0xFF3BB273)
+val SteelSuccessSoft = Color(0x1F3BB273)
+val SteelWarning = Color(0xFFD6983A)
+val SteelWarningSoft = Color(0x1FD6983A)
+val SteelDanger = Color(0xFFE06C6C)
+val SteelDangerSoft = Color(0x1FE06C6C)
+val SteelInfo = Color(0xFF6B9EC8)
+val SteelInfoSoft = Color(0x1F6B9EC8)
 
-// Crisp 1dp architectural borders (razor-sharp separation)
-val BorderDark = Color(0xFFCBD3DF)             // Obramowanie 1dp kart i separatorów
-val BorderSecondary = Color(0xFFB3BDCC)        // Obrys drugiego przycisku / formularzy
-val BorderLight = Color(0xFF99A5B8)            // Wzmocniony neutralny obrys
-val BorderActive = Color(0xFF0F131A)           // Aktywny obrys (obsydianowa czerń 1.5dp)
-val BorderGlow = BorderActive
-val BorderSpecular = BorderLight
-val BorderAmber = BorderLight
-val BorderGreen = BorderLight
-val BorderPurple = BorderLight
+// Dedicated thermal label paper exception (Zebra 100x150mm preview & barcode ONLY)
+val ThermalPaperWhite = Color(0xFFFFFFFF)
+val ThermalInkBlack = Color(0xFF000000)
 
-// High-contrast typography on white cards (WCAG AAA)
-val TextPrimary = Color(0xFF0F131A)            // Tekst główny (głęboki obsydian >17:1)
-val TextSecondary = Color(0xFF394252)          // Tekst poboczny (ciemny grafit >9:1)
-val TextMuted = Color(0xFF5A6577)              // Tekst meta (stalowy >5.5:1)
-val TextAccent = Color(0xFF10141B)
-val OnNeonInk = Color(0xFFFFFFFF)              // Biały atrament na ciemnych przyciskach CTA i badge'ach
+// --- Layer 1: Workspace Canvas ---
+val DarkBackground = SteelCanvas
+val CanvasBackdropTop = SteelCanvas
+val CanvasBackdropBottom = SteelCanvas
+val DarkBackgroundElevated = SteelSurface2
+val BorderOnCanvas = SteelBorder
 
-// Explicit button tokens
-val ButtonPrimaryBg = Color(0xFF10141B)        // Główny przycisk CTA (głęboka czerń obsydianu)
-val ButtonPrimaryText = Color(0xFFFFFFFF)      // Biała etykieta na CTA
-val ButtonSecondaryBg = Color(0xFFFFFFFF)      // Drugi przycisk (czysta biel)
-val ButtonSecondaryBorder = Color(0xFFB3BDCC)  // Wyraźna ramka 1dp
-val ButtonSecondaryText = Color(0xFF10141B)    // Obsydianowa etykieta
+// Typography rendered directly on the dark canvas
+val CanvasTextPrimary = SteelTextPrimary
+val CanvasTextSecondary = SteelTextSecondary
+val CanvasTextMuted = SteelTextMuted
 
-// Layer 0: Dedicated Deep Obsidian Navigation Chrome tokens (TopBar, BottomBar, NavigationRail)
-val ChromeBarSurface = Color(0xFF101318)       // Głęboka obsydianowa czerń-grafit ramy nawigacji
-val ChromeBarElevated = Color(0xFF1C212B)      // Aktywna pigułka statusu na pasku
-val ChromeBarIndicator = Color(0xFF2B3340)     // Wskaźnik aktywnej zakładki
-val ChromeBarBorder = Color(0xFF282F3C)        // Ostra linia 1dp na ramie
-val ChromeBarBorderLight = Color(0xFF3E4859)   // Wyraźniejszy obrys pigułki
-val ChromeBarText = Color(0xFFF8FAFC)          // Czysta biała typografia i ikony na ramie
-val ChromeBarSecondary = Color(0xFFD0D7E2)     // Srebrzysto-popielaty tekst poboczny na ramie
-val ChromeBarMuted = Color(0xFF919DAE)         // Stonowane nieaktywne ikony i etykiety
+// --- Layer 2: Flat Surfaces (Cards, Modals, Forms, Sub-menus) ---
+val SurfaceDark = SteelSurface1
+val SurfaceCard = SteelSurface1
+val SurfaceGlass = SteelSurface1
+val SurfaceObsidianGlass = SteelCanvas
+val SurfaceVariantDark = SteelSurface2
+val SurfaceDarkElevated = SteelSurface2
+val SurfaceCardHighlight = SteelSurface3
+val SurfaceInput = SteelSurface2
 
-// Dedicated Dark Live Camera Viewfinder tokens (maksymalny kontrast dla lasera i HUD)
-val ScannerViewfinderBg = Color(0xFF0D1015)
-val ScannerViewfinderHudBg = Color(0xD90D1015)
-val ScannerViewfinderBorder = Color(0xFF384152)
-val ScannerViewfinderLaser = Color(0xFFF8FAFC)
-val ScannerViewfinderText = Color(0xFFF8FAFC)
+// --- Steel Accent Aliases ---
+val ChromePlatinum = SteelTextPrimary
+val ChromeSilver = SteelTextSecondary
+val ChromeMuted = SteelTextMuted
+val AccentBlue = SteelAccent
+val AccentCyan = SteelAccent
 
-// Classy translucent modal backdrop scrim (used behind sheets & full-screen overlays)
-val ModalScrimColor = Color(0xFF090B0F)
+// --- Crisp 1dp Structural Borders ---
+val BorderDark = SteelBorder
+val BorderSecondary = SteelBorderOverlay
+val BorderLight = SteelBorderOverlay
+val BorderActive = SteelAccent
+val BorderGlow = SteelAccentBorder
+val BorderSpecular = SteelBorderOverlay
+val BorderAmber = SteelWarning
+val BorderGreen = SteelSuccess
+val BorderPurple = SteelBorderOverlay
+
+// --- Typography Tokens (WCAG AA) ---
+val TextPrimary = SteelTextPrimary
+val TextSecondary = SteelTextSecondary
+val TextMuted = SteelTextMuted
+val TextDisabled = SteelTextDisabled
+val TextAccent = SteelAccent
+val OnNeonInk = SteelOnAccent
+
+// --- Explicit Button Tokens (Primary: max 1 per screen/modal) ---
+val ButtonPrimaryBg = SteelAccent
+val ButtonPrimaryPressed = SteelAccentHover
+val ButtonPrimaryText = SteelOnAccent
+val ButtonSecondaryBg = SteelSurface2
+val ButtonSecondaryBorder = SteelBorderOverlay
+val ButtonSecondaryText = SteelTextPrimary
+
+// --- Layer 0: Dedicated Chrome Tokens (TopBar, BottomBar, NavigationRail) ---
+val ChromeBarSurface = SteelChrome
+val ChromeBarElevated = SteelSurface2
+val ChromeBarIndicator = SteelAccent
+val ChromeBarBorder = SteelBorder
+val ChromeBarBorderLight = SteelBorderOverlay
+val ChromeBarText = SteelTextPrimary
+val ChromeBarSecondary = SteelTextSecondary
+val ChromeBarMuted = SteelTextMuted
+
+// --- Live Camera Viewfinder Tokens ---
+val ScannerViewfinderBg = SteelCanvas
+val ScannerViewfinderHudBg = Color(0xCC0B0E12)
+val ScannerViewfinderBorder = SteelBorderOverlay
+val ScannerViewfinderLaser = SteelAccent
+val ScannerViewfinderText = SteelTextPrimary
+
+// Modal backdrop scrim
+val ModalScrimColor = SteelScrim
 
 // Neutral graphite scale
-val MonochromeTier1 = Color(0xFF0F131A)
-val MonochromeTier2 = Color(0xFF272E3A)
-val MonochromeTier3 = Color(0xFF434D5D)
-val MonochromeTier4 = Color(0xFF647082)
-val MonochromeTier5 = Color(0xFFCBD3DF)
+val MonochromeTier1 = SteelTextPrimary
+val MonochromeTier2 = SteelTextSecondary
+val MonochromeTier3 = SteelTextMuted
+val MonochromeTier4 = SteelTextDisabled
+val MonochromeTier5 = SteelBorderOverlay
 
-// Semantic status colors — refined, crisp & high-contrast on white and obsidian surfaces
-val MicroStatusLive = Color(0xFF15803D)        // OK / online / ZOSTAJE (głęboki szmaragd)
-val MicroStatusWarning = Color(0xFFC25E00)     // Uwaga / czeka / DHL (stonowany bursztyn)
-val MicroStatusError = Color(0xFFC81E1E)       // Błąd / SLA / WC / usuń (wyraźny karmazyn)
+// Semantic status tokens (dot 6dp, icon, or ~12% badge only — never full card bg)
+val MicroStatusLive = SteelSuccess
+val MicroStatusWarning = SteelWarning
+val MicroStatusError = SteelDanger
 
-// Compatibility aliases mapped strictly to graphite + restrained semantic dots
-val SegmentEmerald = MicroStatusLive
-val SegmentCyan = ChromePlatinum
-val SegmentAmber = MicroStatusWarning
-val SegmentViolet = ChromeSilver
-val SegmentCoral = MicroStatusError
-val SegmentOrchid = ChromeSilver
+// Compatibility aliases mapped strictly to Obsidian Steel palette
+val SegmentEmerald = SteelSuccess
+val SegmentCyan = SteelAccent
+val SegmentAmber = SteelWarning
+val SegmentViolet = SteelTextSecondary
+val SegmentCoral = SteelDanger
+val SegmentOrchid = SteelTextSecondary
 
-// Navigation/module surfaces unified to architectural obsidian chrome
-val BarScanObsidian = ChromeBarSurface
-val BarScanGraphite = ChromeBarElevated
-val BarScanGleam = ChromeBarText
+val BarScanObsidian = SteelChrome
+val BarScanGraphite = SteelSurface2
+val BarScanGleam = SteelTextPrimary
 
-val BarImportObsidian = ChromeBarSurface
-val BarImportGraphite = ChromeBarElevated
-val BarImportGleam = ChromeBarText
+val BarImportObsidian = SteelChrome
+val BarImportGraphite = SteelSurface2
+val BarImportGleam = SteelTextPrimary
 
-val BarT1Obsidian = ChromeBarSurface
-val BarT1Graphite = ChromeBarElevated
-val BarT1Gleam = ChromeBarText
+val BarT1Obsidian = SteelChrome
+val BarT1Graphite = SteelSurface2
+val BarT1Gleam = SteelTextPrimary
 
-val BarDbObsidian = ChromeBarSurface
-val BarDbGraphite = ChromeBarElevated
-val BarDbGleam = ChromeBarText
+val BarDbObsidian = SteelChrome
+val BarDbGraphite = SteelSurface2
+val BarDbGleam = SteelTextPrimary
 
-val BarReportObsidian = ChromeBarSurface
-val BarReportGraphite = ChromeBarElevated
-val BarReportGleam = ChromeBarText
+val BarReportObsidian = SteelChrome
+val BarReportGraphite = SteelSurface2
+val BarReportGleam = SteelTextPrimary
 
-val BarWebObsidian = ChromeBarSurface
-val BarWebGraphite = ChromeBarElevated
-val BarWebGleam = ChromeBarText
+val BarWebObsidian = SteelChrome
+val BarWebGraphite = SteelSurface2
+val BarWebGleam = SteelTextPrimary
 
-val BarPlatinumObsidian = ChromeBarSurface
-val BarPlatinumGraphite = ChromeBarElevated
-val BarPlatinumGleam = ChromeBarText
+val BarPlatinumObsidian = SteelChrome
+val BarPlatinumGraphite = SteelSurface2
+val BarPlatinumGleam = SteelTextPrimary
 
 // Semantic domain aliases
-val NeonPaton = ChromeSilver
-val NeonB25 = ChromeSilver
-val SectorB25 = ChromeSilver
-val NeonB10 = ChromeSilver
-val NeonWc = MicroStatusError
-val NeonZostaje = MicroStatusLive
-val NeonError = MicroStatusError
-val NeonIssued = MicroStatusLive
-val StatusWarning = MicroStatusWarning
-val ZoneViolet = ChromeSilver
-val AdrAmber = MicroStatusWarning
-val GlobalAmberGold = MicroStatusWarning
-val GlobalAmberBright = MicroStatusWarning
+val NeonPaton = SteelAccent
+val NeonB25 = SteelAccent
+val SectorB25 = SteelAccent
+val NeonB10 = SteelTextSecondary
+val NeonWc = SteelDanger
+val NeonZostaje = SteelSuccess
+val NeonError = SteelDanger
+val NeonIssued = SteelSuccess
+val StatusWarning = SteelWarning
+val ZoneViolet = SteelTextSecondary
+val AdrAmber = SteelWarning
+val GlobalAmberGold = SteelWarning
+val GlobalAmberBright = SteelWarning
 
-// Carrier accents restrained to crisp high-contrast industrial tones
-val CarrierDhlYellow = MicroStatusWarning
-val CarrierDhlRed = MicroStatusError
-val CarrierFedExPurple = ChromeSilver
-val CarrierFedExOrange = MicroStatusWarning
+val CarrierDhlYellow = SteelWarning
+val CarrierDhlRed = SteelDanger
+val CarrierFedExPurple = SteelAccent
+val CarrierFedExOrange = SteelWarning
 
-// Clean HD tonal brushes for canvas & crisp surface fills
-val CanvasBackdropBrush: Brush = Brush.verticalGradient(
-    colors = listOf(CanvasBackdropTop, DarkBackground, CanvasBackdropBottom)
-)
-val CardGradientDark: Brush = SolidColor(SurfaceDark)
-val SurfaceGradientCard: Brush = SolidColor(SurfaceDark)
-val GlowGradientCyan: Brush = SolidColor(SurfaceVariantDark)
-val GlowGradientGreen: Brush = SolidColor(SurfaceVariantDark)
-val GlowGradientAmber: Brush = SolidColor(SurfaceVariantDark)
-val GlowGradientViolet: Brush = SolidColor(SurfaceVariantDark)
-val HeaderGradient: Brush = SolidColor(ChromeBarSurface)
-val SpecularBorderBrush: Brush = SolidColor(BorderDark)
+// Flat SolidColor brushes (zero gradients, zero glow)
+val CanvasBackdropBrush: Brush = SolidColor(SteelCanvas)
+val CardGradientDark: Brush = SolidColor(SteelSurface1)
+val SurfaceGradientCard: Brush = SolidColor(SteelSurface1)
+val GlowGradientCyan: Brush = SolidColor(SteelSurface2)
+val GlowGradientGreen: Brush = SolidColor(SteelSurface2)
+val GlowGradientAmber: Brush = SolidColor(SteelSurface2)
+val GlowGradientViolet: Brush = SolidColor(SteelSurface2)
+val HeaderGradient: Brush = SolidColor(SteelChrome)
+val SpecularBorderBrush: Brush = SolidColor(SteelBorder)

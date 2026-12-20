@@ -27,25 +27,25 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.CloudUpload
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Inventory2
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.LocalShipping
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Print
-import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.Scale
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Block
+import androidx.compose.material.icons.outlined.CameraAlt
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.CloudDone
+import androidx.compose.material.icons.outlined.CloudUpload
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.LocalShipping
+import androidx.compose.material.icons.outlined.Place
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.Scale
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -162,7 +162,7 @@ internal fun GateTextField(
                 modifier = Modifier.size(48.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Filled.Close,
+                    imageVector = Icons.Outlined.Close,
                     contentDescription = "Wyczyść pole",
                     tint = TextSecondary,
                     modifier = Modifier.size(16.dp)
@@ -317,7 +317,7 @@ internal fun GateContainerZoneBadge(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Icon(Icons.Filled.Place, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(11.dp))
+        Icon(Icons.Outlined.Place, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(11.dp))
         Text(
             text = if (showNoRackTag) "STREFA $alleyLabel • BEZ REGAŁÓW" else "STREFA $alleyLabel",
             color = ChromePlatinum,
@@ -359,7 +359,7 @@ internal fun GateCumulativeWeightBadge(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Icon(Icons.Filled.Scale, contentDescription = null, tint = accentColor, modifier = Modifier.size(11.dp))
+        Icon(Icons.Outlined.Scale, contentDescription = null, tint = accentColor, modifier = Modifier.size(11.dp))
         Text(
             text = labelText,
             color = accentColor,
@@ -390,7 +390,7 @@ internal fun GateStagingAgeBadge(age: GateStagingAgeInfo) {
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         if (age.severity != GateStagingAgeSeverity.NORMAL) {
-            Icon(Icons.Filled.Warning, contentDescription = null, tint = color, modifier = Modifier.size(11.dp))
+            Icon(Icons.Outlined.Warning, contentDescription = null, tint = color, modifier = Modifier.size(11.dp))
         }
         Text(
             text = age.label,
@@ -420,7 +420,7 @@ internal fun GateDeliverySlaBadge(timeliness: GateDeliveryTimeliness) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Icon(Icons.Filled.Schedule, contentDescription = null, tint = color, modifier = Modifier.size(11.dp))
+        Icon(Icons.Outlined.Schedule, contentDescription = null, tint = color, modifier = Modifier.size(11.dp))
         Text(
             text = timeliness.label,
             color = color,
@@ -464,7 +464,7 @@ internal fun GatePhotoThumbnail(
                 verticalArrangement = Arrangement.Center
             ) {
                 Icon(
-                    imageVector = Icons.Filled.CameraAlt,
+                    imageVector = Icons.Outlined.CameraAlt,
                     contentDescription = if (photo == null) "Brak zdjęcia" else photo.displayName,
                     tint = if (photo == null) TextMuted.copy(alpha = 0.5f) else ChromeSilver,
                     modifier = Modifier.size(18.dp)
@@ -555,7 +555,7 @@ internal fun GateScannerDialog(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.weight(1f)
                     ) {
-                        Icon(Icons.Filled.QrCodeScanner, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
                         Column {
                             Text(title, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                             Text(subtitle, color = TextMuted, fontSize = 11.sp)
@@ -571,7 +571,7 @@ internal fun GateScannerDialog(
                             .size(48.dp)
                             .testTag("gate_scanner_close_button")
                     ) {
-                        Icon(Icons.Filled.Close, contentDescription = "Zamknij skaner", tint = TextPrimary)
+                        Icon(Icons.Outlined.Close, contentDescription = "Zamknij skaner", tint = TextPrimary)
                     }
                 }
 
@@ -805,7 +805,7 @@ internal fun GatePhotoPreviewDialog(
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(formatGateDateTime(photo.createdAt), color = TextMuted, fontSize = 10.sp)
                             Icon(
-                                imageVector = if (photo.syncStatus == GateSyncStatus.SYNCED) Icons.Filled.CloudDone else Icons.Filled.CloudUpload,
+                                imageVector = if (photo.syncStatus == GateSyncStatus.SYNCED) Icons.Outlined.CloudDone else Icons.Outlined.CloudUpload,
                                 contentDescription = photo.syncStatus.name,
                                 tint = when (photo.syncStatus) {
                                     GateSyncStatus.SYNCED -> MicroStatusLive
@@ -818,7 +818,7 @@ internal fun GatePhotoPreviewDialog(
                         }
                     }
                     IconButton(onClick = onDismiss, modifier = Modifier.size(48.dp)) {
-                        Icon(Icons.Filled.Close, contentDescription = "Zamknij podgląd", tint = TextPrimary)
+                        Icon(Icons.Outlined.Close, contentDescription = "Zamknij podgląd", tint = TextPrimary)
                     }
                 }
                 if (resolvedFile != null) {
@@ -864,7 +864,7 @@ internal fun GatePhotoPreviewDialog(
                                 .height(48.dp)
                                 .testTag("gate_photo_delete_button")
                         ) {
-                            Icon(Icons.Filled.DeleteOutline, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.DeleteOutline, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
                             Text("USUŃ ZDJĘCIE", color = MicroStatusError, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
@@ -897,7 +897,7 @@ internal fun GateBlockUnitDialog(
         shape = RoundedCornerShape(18.dp),
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Filled.Block, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(20.dp))
+                Icon(Icons.Outlined.Block, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(20.dp))
                 Text("ZABLOKUJ JEDNOSTKĘ", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
             }
         },
@@ -997,7 +997,7 @@ internal fun GateUnitTraceDialog(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Filled.Block, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Outlined.Block, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(18.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text("JEDNOSTKA ZABLOKOWANA (KWARANTANNA)", color = MicroStatusError, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                             Text(
@@ -1073,7 +1073,7 @@ internal fun GateUnitTraceDialog(
                             .weight(1f)
                             .height(48.dp)
                     ) {
-                        Icon(Icons.Filled.Print, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.Print, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
                         Text("DRUKUJ ZEBRA", fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                     }
@@ -1090,7 +1090,7 @@ internal fun GateUnitTraceDialog(
                             .testTag("gate_trace_block_toggle")
                     ) {
                         Icon(
-                            imageVector = if (isBlocked) Icons.Filled.CheckCircle else Icons.Filled.Block,
+                            imageVector = if (isBlocked) Icons.Outlined.CheckCircle else Icons.Outlined.Block,
                             contentDescription = null,
                             tint = if (isBlocked) ChromePlatinum else MicroStatusError,
                             modifier = Modifier.size(16.dp)
@@ -1199,12 +1199,6 @@ internal fun GateSegmentedStatusSubMenu(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(
-                elevation = 3.dp,
-                shape = RoundedCornerShape(14.dp),
-                ambientColor = Color.Black.copy(alpha = 0.28f),
-                spotColor = Color.Black.copy(alpha = 0.34f)
-            )
             .background(SurfaceDark, RoundedCornerShape(14.dp))
             .border(1.dp, BorderDark, RoundedCornerShape(14.dp))
             .padding(8.dp),
@@ -1327,7 +1321,7 @@ internal fun GateSegmentedStatusSubMenu(
                     horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.History,
+                        imageVector = Icons.Outlined.History,
                         contentDescription = archiveLabel,
                         tint = archiveFg,
                         modifier = Modifier.size(16.dp)
@@ -1421,7 +1415,7 @@ internal fun GateSegmentedStatusSubMenu(
                             .heightIn(min = 48.dp)
                             .then(if (primaryActionTestTag != null) Modifier.testTag(primaryActionTestTag) else Modifier)
                     ) {
-                        Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(5.dp))
                         Text(
                             text = primaryActionLabel,
@@ -1462,12 +1456,6 @@ internal fun GateStatusAccentCard(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .shadow(
-                elevation = 3.dp,
-                shape = shape,
-                ambientColor = Color.Black.copy(alpha = 0.25f),
-                spotColor = Color.Black.copy(alpha = 0.30f)
-            )
             .then(if (onClick != null) Modifier.tactilePressScale(interactionSource, pressedScale = 0.985f) else Modifier)
             .clip(shape)
             .background(cardBg)
@@ -1639,7 +1627,7 @@ internal fun GateLogisticsPackageCard(
             )
 
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                imageVector = Icons.AutoMirrored.Outlined.ArrowForward,
                 contentDescription = null,
                 tint = BorderLight,
                 modifier = Modifier.size(14.dp)
@@ -1672,7 +1660,7 @@ internal fun GateLogisticsPackageCard(
             )
 
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                imageVector = Icons.AutoMirrored.Outlined.ArrowForward,
                 contentDescription = null,
                 tint = BorderLight,
                 modifier = Modifier.size(14.dp)
@@ -1719,7 +1707,7 @@ internal fun GateLogisticsPackageCard(
                         label = "POŁĄCZ PAKIET NA STAŁE",
                         accent = ButtonPrimaryBg,
                         filled = true,
-                        icon = Icons.Filled.Link,
+                        icon = Icons.Outlined.Link,
                         testTagName = "gate_pkg_confirm_link_btn",
                         onClick = { onConfirmSuggestedLinks(tr, del, disp) }
                     )
@@ -1728,7 +1716,7 @@ internal fun GateLogisticsPackageCard(
                     GateQuickActionButton(
                         label = "+ ZAMELDUJ AUTO",
                         accent = TextPrimary,
-                        icon = Icons.Filled.LocalShipping,
+                        icon = Icons.Outlined.LocalShipping,
                         testTagName = "gate_pkg_checkin_transport_btn",
                         onClick = onCreateTransportForPackage
                     )
@@ -1737,7 +1725,7 @@ internal fun GateLogisticsPackageCard(
                     GateQuickActionButton(
                         label = "+ UTWÓRZ WYDANIE",
                         accent = TextPrimary,
-                        icon = Icons.Filled.Inventory2,
+                        icon = Icons.Outlined.Inventory2,
                         testTagName = "gate_pkg_create_dispatch_btn",
                         onClick = onCreateDispatchForPackage
                     )

@@ -48,8 +48,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.FlashlightOff
-import androidx.compose.material.icons.filled.FlashlightOn
+import androidx.compose.material.icons.outlined.FlashlightOff
+import androidx.compose.material.icons.outlined.FlashlightOn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -434,7 +434,7 @@ fun CameraScannerView(
                         .testTag("camera_torch_toggle_button")
                 ) {
                     Icon(
-                        imageVector = if (torchEnabled) Icons.Filled.FlashlightOn else Icons.Filled.FlashlightOff,
+                        imageVector = if (torchEnabled) Icons.Outlined.FlashlightOn else Icons.Outlined.FlashlightOff,
                         contentDescription = if (torchEnabled) "Wyłącz latarkę" else "Włącz latarkę",
                         tint = if (torchEnabled) ScannerViewfinderBg else ScannerViewfinderText,
                         modifier = Modifier.size(20.dp)

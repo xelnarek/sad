@@ -10,14 +10,14 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.Analytics
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.CloudOff
-import androidx.compose.material.icons.filled.DeleteForever
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.Sync
+import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.Analytics
+import androidx.compose.material.icons.outlined.CloudDone
+import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.DeleteForever
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -106,7 +106,7 @@ internal fun GateTeamAndLogTab(
                 accent = ChromeSilver,
                 headerAction = {
                     Icon(
-                        imageVector = Icons.Filled.Analytics,
+                        imageVector = Icons.Outlined.Analytics,
                         contentDescription = null,
                         tint = ChromePlatinum,
                         modifier = Modifier.size(20.dp)
@@ -184,9 +184,9 @@ internal fun GateTeamAndLogTab(
                         } else {
                             Icon(
                                 imageVector = if (cloudSyncSummary.isSignedIn && !cloudSyncSummary.hasPermissionError) {
-                                    Icons.Filled.CloudDone
+                                    Icons.Outlined.CloudDone
                                 } else {
-                                    Icons.Filled.CloudOff
+                                    Icons.Outlined.CloudOff
                                 },
                                 contentDescription = null,
                                 tint = statusAccent,
@@ -305,7 +305,7 @@ internal fun GateTeamAndLogTab(
                             .height(48.dp)
                             .testTag("gate_connect_google_button")
                     ) {
-                        Icon(Icons.Filled.AccountCircle, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.AccountCircle, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
                         Text("POŁĄCZ KONTO GOOGLE (TRYB LIVE)", fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
                     }
@@ -320,7 +320,7 @@ internal fun GateTeamAndLogTab(
                                 .height(48.dp)
                                 .testTag("gate_sync_now_button")
                         ) {
-                            Icon(Icons.Filled.Sync, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.Sync, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
                             Text(
                                 text = if (cloudSyncSummary.isSyncing) "SYNCHRONIZACJA..." else "WYMUSZ PEŁNĄ SYNCHRONIZACJĘ",
@@ -358,7 +358,7 @@ internal fun GateTeamAndLogTab(
                                     .testTag("gate_disconnect_google_button")
                             ) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.Logout,
+                                    imageVector = Icons.AutoMirrored.Outlined.Logout,
                                     contentDescription = null,
                                     tint = MicroStatusError,
                                     modifier = Modifier.size(15.dp)
@@ -506,7 +506,7 @@ internal fun GateTeamAndLogTab(
                             .height(48.dp)
                             .testTag("gate_wipe_all_button")
                     ) {
-                        Icon(Icons.Filled.DeleteForever, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Outlined.DeleteForever, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(
                             text = "WYCZYŚĆ CAŁĄ BAZĘ GATE (WSZYSTKO)",
@@ -523,7 +523,7 @@ internal fun GateTeamAndLogTab(
                             .height(48.dp)
                             .testTag("gate_clear_audit_button")
                     ) {
-                        Icon(Icons.Filled.DeleteOutline, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(17.dp))
+                        Icon(Icons.Outlined.DeleteOutline, contentDescription = null, tint = MicroStatusError, modifier = Modifier.size(17.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(
                             text = "WYCZYŚĆ DZIENNIK AUDYTU (${auditEvents.size})",
