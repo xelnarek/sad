@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firebase_project_id" translatable="false">gen-lang-client-0133869074</string>
+    <string name="firebase_storage_bucket" translatable="false">gen-lang-client-0133869074.firebasestorage.app</string>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-kapiklus-a53d2bc4-a764-447b-bb6b-2f91d7386fe8</string>
+    <string name="recaptcha_site_key" translatable="false">6Ldc5ksuAAAAAJh6sqC5QY-RKSVnYmt2lLbC0iem</string>
+</resources>

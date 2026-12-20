@@ -1,0 +1,556 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Require verified Google Sign-In across all warehouse collections (anonymous auth prohibited).
+    function isAuthenticated() {
+      return request.auth != null
+        && request.auth.uid is string
+        && request.auth.uid.size() > 0
+        && 'firebase' in request.auth.token
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && (!('email_verified' in request.auth.token) || request.auth.token.email_verified == true);
+    }
+
+    function isWarehouseUser() {
+      return isAuthenticated();
+    }
+
+    // T1/MRN, Gate CFS, and Paczki are shared across verified Google warehouse sessions.
+    function isGoogleWarehouseUser() {
+      return isWarehouseUser();
+    }
+
+    function isAdminUser() {
+      return isWarehouseUser() && (
+        ('admin' in request.auth.token && request.auth.token.admin == true)
+        || ('email' in request.auth.token
+            && 'email_verified' in request.auth.token
+            && request.auth.token.email is string
+            && request.auth.token.email.lower() in ["xelnarek2@gmail.com", "xelnarek@gmail.com"]
+            && request.auth.token.email_verified == true)
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+    function isSafeDocId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 140 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidServerTimestamps(data) {
+      return data.serverCreatedAt is timestamp
+        && data.serverCreatedAt <= request.time
+        && data.serverUpdatedAt is timestamp
+        && data.serverUpdatedAt <= request.time;
+    }
+
+    function immutableCreatorPreserved() {
+      return request.resource.data.createdByUid == resource.data.createdByUid
+        && request.resource.data.serverCreatedAt == resource.data.serverCreatedAt
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedByUid == request.auth.uid;
+    }
+
+    function isValidPackage(data) {
+      return data.keys().hasAll(['awb', 'status', 'dest'])
+        && data.keys().hasOnly([
+          'id', 'awb', 'colli', 'weight', 'scanned', 'status', 'dest',
+          'dateIn', 'historyTime', 'source', 'colliSource', 'weightSource'
+        ])
+        && data.awb is string && data.awb.size() >= 6 && data.awb.size() <= 40
+        && data.status in ['ZOSTAJE', 'OCZEKIWANIE', 'WYDANE']
+        && data.dest in ['PATON', 'B25', 'B10', 'WC', 'BRAK']
+        && (!('id' in data) || (data.id is string && data.id.size() <= 140))
+        && (!('colli' in data) || data.colli == null || (data.colli is int && data.colli >= 0 && data.colli <= 100000))
+        && (!('weight' in data) || data.weight == null || (data.weight is number && data.weight >= 0 && data.weight <= 100000))
+        && (!('scanned' in data) || (data.scanned is int && data.scanned >= 0 && data.scanned <= 100000))
+        && (!('dateIn' in data) || (data.dateIn is string && data.dateIn.size() <= 80))
+        && (!('historyTime' in data) || data.historyTime == null || (data.historyTime is string && data.historyTime.size() <= 80))
+        && (!('source' in data) || (data.source is string && data.source.size() <= 40))
+        && (!('colliSource' in data) || (data.colliSource is string && data.colliSource.size() <= 40))
+        && (!('weightSource' in data) || (data.weightSource is string && data.weightSource.size() <= 40));
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['id', 'timestamp', 'type', 'message', 'user'])
+        && data.keys().hasOnly(['id', 'timestamp', 'type', 'message', 'details', 'user'])
+        && data.id is string && data.id.size() >= 1 && data.id.size() <= 140
+        && data.timestamp is string && data.timestamp.size() >= 1 && data.timestamp.size() <= 80
+        && data.type is string && data.type.size() >= 1 && data.type.size() <= 40
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 500
+        && (!('details' in data) || (data.details is string && data.details.size() <= 2000))
+        && data.user is string && data.user.size() >= 1 && data.user.size() <= 140;
+    }
+
+    function isValidAtypicalRecord(data, recordId) {
+      return data.keys().hasAll(['id', 'documentNumber', 'documentType', 'carrierSide', 'status'])
+        && data.keys().hasOnly([
+          'id', 'documentGroupId', 'documentNumber', 'documentType', 'carrierSide',
+          'packageIndex', 'packageTotal', 'status', 'notes',
+          'createdAt', 'updatedAt', 'createdBy'
+        ])
+        && data.id is string && data.id == recordId && data.id.size() >= 1 && data.id.size() <= 140
+        && data.documentNumber is string && data.documentNumber.size() >= 1 && data.documentNumber.size() <= 120
+        && data.documentType is string && data.documentType.size() >= 1 && data.documentType.size() <= 40
+        && data.carrierSide is string && data.carrierSide.size() >= 1 && data.carrierSide.size() <= 40
+        && data.status is string && data.status.size() >= 1 && data.status.size() <= 60
+        && (!('documentGroupId' in data) || (data.documentGroupId is string && data.documentGroupId.size() <= 140))
+        && (!('packageIndex' in data) || (data.packageIndex is int && data.packageIndex >= 1 && data.packageIndex <= 10000))
+        && (!('packageTotal' in data) || (data.packageTotal is int && data.packageTotal >= 1 && data.packageTotal <= 10000))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
+        && (!('createdAt' in data) || (data.createdAt is int && data.createdAt >= 0))
+        && (!('updatedAt' in data) || (data.updatedAt is int && data.updatedAt >= 0))
+        && (!('createdBy' in data) || (data.createdBy is string && data.createdBy.size() <= 140));
+    }
+
+    function isValidGateUserRole(data) {
+      return data.keys().hasAll(['username', 'roles', 'updatedAt', 'updatedByUid', 'serverUpdatedAt'])
+        && data.keys().hasOnly(['username', 'roles', 'updatedAt', 'updatedByUid', 'serverUpdatedAt'])
+        && data.username is string && data.username.size() >= 1 && data.username.size() <= 140
+        && data.roles is list && data.roles.size() <= 3
+        && data.roles.hasOnly(['OFFICE', 'WAREHOUSE', 'MANAGER'])
+        && data.updatedAt is int && data.updatedAt >= 0
+        && data.updatedByUid is string && data.updatedByUid == request.auth.uid
+        && data.serverUpdatedAt is timestamp && data.serverUpdatedAt <= request.time;
+    }
+
+    match /admins/{uid} {
+      allow read: if isWarehouseUser() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /gate_user_roles/{roleId} {
+      // Role assignments are security-sensitive: only an established administrator can change them.
+      // Authenticated warehouse users may read assignments so the app can apply the correct UI permissions.
+      allow read: if isWarehouseUser();
+      allow create, update: if isAdminUser()
+        && isSafeDocId(roleId)
+        && isValidGateUserRole(request.resource.data);
+      allow delete: if isAdminUser() && isSafeDocId(roleId);
+    }
+
+    match /packages/{packageId} {
+      allow read: if isWarehouseUser();
+      allow create, update: if isWarehouseUser()
+        && isSafeDocId(packageId)
+        && isValidPackage(request.resource.data);
+      allow delete: if isWarehouseUser() && isSafeDocId(packageId);
+    }
+
+    match /atypical_records/{recordId} {
+      allow read: if isGoogleWarehouseUser();
+      allow create, update: if isGoogleWarehouseUser()
+        && isSafeDocId(recordId)
+        && isValidAtypicalRecord(request.resource.data, recordId);
+      allow delete: if isGoogleWarehouseUser() && isSafeDocId(recordId);
+    }
+
+    match /audit_logs/{logId} {
+      allow read: if isWarehouseUser();
+      allow create: if isWarehouseUser()
+        && isSafeDocId(logId)
+        && isValidAuditLog(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // Legacy unused collections locked down
+    match /users/{userId} {
+      allow read, write: if false;
+    }
+
+    match /system_config/{docId} {
+      allow read, write: if false;
+    }
+
+    function isValidActiveUserPresence(data) {
+      return data.keys().hasAll(['username', 'lastActive'])
+        && data.keys().hasOnly([
+          'username', 'lastActive', 'uid', 'email',
+          'installationId', 'sessionId', 'deviceName',
+          'appPackage', 'appVersion', 'connectionState',
+          'syncState', 'pendingCount'
+        ])
+        && data.username is string
+        && data.username.size() >= 1
+        && data.username.size() <= 140
+        && data.lastActive is int
+        && data.lastActive >= 0
+        && (!('uid' in data) || (data.uid is string && data.uid == request.auth.uid))
+        && (!('email' in data) || (data.email is string && data.email.size() <= 160))
+        && (!('installationId' in data) || (data.installationId is string && data.installationId.size() <= 140))
+        && (!('sessionId' in data) || (data.sessionId is string && data.sessionId.size() <= 140))
+        && (!('deviceName' in data) || (data.deviceName is string && data.deviceName.size() <= 140))
+        && (!('appPackage' in data) || (data.appPackage is string && data.appPackage.size() <= 160))
+        && (!('appVersion' in data) || (data.appVersion is string && data.appVersion.size() <= 60))
+        && (!('connectionState' in data) || (data.connectionState is string && data.connectionState.size() <= 80))
+        && (!('syncState' in data) || (data.syncState is string && data.syncState.size() <= 80))
+        && (!('pendingCount' in data) || (data.pendingCount is int && data.pendingCount >= 0 && data.pendingCount <= 100000));
+    }
+
+    match /active_users/{userId} {
+      allow read: if isWarehouseUser();
+      allow create, update: if isWarehouseUser()
+        && isSafeDocId(userId)
+        && isValidActiveUserPresence(request.resource.data);
+      allow delete: if isWarehouseUser()
+        && isSafeDocId(userId)
+        && (resource == null || !('uid' in resource.data) || resource.data.uid == request.auth.uid);
+    }
+
+    // -------------------------------------------------------------------------
+    // KapiKluska Global (GATE / CFS) Collections
+    // -------------------------------------------------------------------------
+
+    function isValidGateDelivery(data) {
+      return data.keys().hasAll([
+          'reference', 'kind', 'supplier', 'plannedUnits', 'alley', 'notes',
+          'createdAt', 'updatedAt', 'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
+        ])
+        && data.keys().hasOnly([
+          'reference', 'kind', 'supplier', 'principal', 'bookingRef', 'fileHbl',
+          'shipper', 'consignee', 'etd', 'originKind',
+          'plannedUnits', 'grossWeightKg', 'alley', 'notes',
+          'adrUnCode', 'adrClass', 'adrPackingGroup', 'adrNotes',
+          'sealNumbers', 'cirStatus', 'cirNotes', 'reportSentAt', 'reportSentBy',
+          'createdAt', 'updatedAt', 'closedAt', 'ramp', 'arrivedAt', 'plannedAt', 'slotStartTime', 'slotEndTime',
+          'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
+        ])
+        && data.reference is string && data.reference.size() >= 1 && data.reference.size() <= 120
+        && data.kind in ['IMPORT', 'EXPORT']
+        && data.supplier is string && data.supplier.size() <= 200
+        && data.plannedUnits is int && data.plannedUnits >= 0 && data.plannedUnits <= 100000
+        && data.alley is string && data.alley.size() >= 1 && data.alley.size() <= 100
+        && data.notes is string && data.notes.size() <= 1000
+        && data.createdAt is int && data.createdAt >= 0
+        && data.updatedAt is int && data.updatedAt >= 0
+        && data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 140
+        && data.updatedByUid is string && data.updatedByUid.size() >= 1 && data.updatedByUid.size() <= 140
+        && isValidServerTimestamps(data)
+        && (!('principal' in data) || (data.principal is string && data.principal.size() <= 160))
+        && (!('bookingRef' in data) || (data.bookingRef is string && data.bookingRef.size() <= 120))
+        && (!('fileHbl' in data) || (data.fileHbl is string && data.fileHbl.size() <= 120))
+        && (!('shipper' in data) || (data.shipper is string && data.shipper.size() <= 200))
+        && (!('consignee' in data) || (data.consignee is string && data.consignee.size() <= 200))
+        && (!('etd' in data) || (data.etd is string && data.etd.size() <= 80))
+        && (!('originKind' in data) || data.originKind in ['PIERWOTNE', 'OBCE'])
+        && (!('grossWeightKg' in data) || (data.grossWeightKg is number && data.grossWeightKg >= 0))
+        && (!('adrUnCode' in data) || (data.adrUnCode is string && data.adrUnCode.size() <= 20))
+        && (!('adrClass' in data) || (data.adrClass is string && data.adrClass.size() <= 20))
+        && (!('adrPackingGroup' in data) || (data.adrPackingGroup is string && data.adrPackingGroup.size() <= 20))
+        && (!('adrNotes' in data) || (data.adrNotes is string && data.adrNotes.size() <= 500))
+        && (!('sealNumbers' in data) || (data.sealNumbers is string && data.sealNumbers.size() <= 300))
+        && (!('cirStatus' in data) || data.cirStatus in ['OK', 'IRREGULARITY'])
+        && (!('cirNotes' in data) || (data.cirNotes is string && data.cirNotes.size() <= 1000))
+        && (!('reportSentAt' in data) || (data.reportSentAt is int && data.reportSentAt >= 0))
+        && (!('reportSentBy' in data) || (data.reportSentBy is string && data.reportSentBy.size() <= 140))
+        && (!('closedAt' in data) || (data.closedAt is int && data.closedAt >= 0))
+        && (!('ramp' in data) || (data.ramp is string && data.ramp.size() <= 50))
+        && (!('arrivedAt' in data) || (data.arrivedAt is int && data.arrivedAt >= 0))
+        && (!('plannedAt' in data) || (data.plannedAt is int && data.plannedAt >= 0))
+        && (!('slotStartTime' in data) || (data.slotStartTime is int && data.slotStartTime >= 0))
+        && (!('slotEndTime' in data) || (data.slotEndTime is int && data.slotEndTime >= 0));
+    }
+
+    function isValidGateUnit(data) {
+      return data.keys().hasAll([
+          'deliveryId', 'externalCode', 'unitType', 'state',
+          'createdAt', 'updatedAt', 'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
+        ])
+        && data.keys().hasOnly([
+          'deliveryId', 'externalCode', 'unitType', 'lengthCm', 'widthCm', 'heightCm',
+          'origin', 'packageCount', 'grossWeightKg', 'location', 'sealNumber', 'createdBy',
+          'state', 'dispatchId', 'blockedReason', 'blockedAt',
+          'createdAt', 'updatedAt', 'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
+        ])
+        && data.deliveryId is string && data.deliveryId.size() >= 1 && data.deliveryId.size() <= 140
+        && data.externalCode is string && data.externalCode.size() >= 1 && data.externalCode.size() <= 120
+        && data.unitType is string && data.unitType.size() >= 1 && data.unitType.size() <= 60
+        && data.state in ['IN_STAGING', 'ASSIGNED_TO_LOAD', 'LOADED', 'BLOCKED']
+        && data.createdAt is int && data.createdAt >= 0
+        && data.updatedAt is int && data.updatedAt >= 0
+        && data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 140
+        && data.updatedByUid is string && data.updatedByUid.size() >= 1 && data.updatedByUid.size() <= 140
+        && isValidServerTimestamps(data)
+        && (!('lengthCm' in data) || (data.lengthCm is number && data.lengthCm > 0))
+        && (!('widthCm' in data) || (data.widthCm is number && data.widthCm > 0))
+        && (!('heightCm' in data) || (data.heightCm is number && data.heightCm > 0))
+        && (!('origin' in data) || data.origin in ['OBCE', 'PIERWOTNE'])
+        && (!('packageCount' in data) || (data.packageCount is int && data.packageCount >= 1 && data.packageCount <= 100000))
+        && (!('grossWeightKg' in data) || (data.grossWeightKg is number && data.grossWeightKg >= 0))
+        && (!('location' in data) || (data.location is string && data.location.size() <= 100))
+        && (!('sealNumber' in data) || (data.sealNumber is string && data.sealNumber.size() <= 120))
+        && (!('createdBy' in data) || (data.createdBy is string && data.createdBy.size() <= 140))
+        && (!('dispatchId' in data) || (data.dispatchId is string && data.dispatchId.size() >= 1 && data.dispatchId.size() <= 140))
+        && (!('blockedReason' in data) || (data.blockedReason is string && data.blockedReason.size() <= 300))
+        && (!('blockedAt' in data) || (data.blockedAt is int && data.blockedAt >= 0));
+    }
+
+    function isValidGateDispatch(data) {
+      return data.keys().hasAll([
+          'reference', 'vehicle', 'driver',
+          'createdAt', 'updatedAt', 'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
+        ])
+        && data.keys().hasOnly([
+          'reference', 'vehicle', 'driver',
+          'createdAt', 'updatedAt', 'completedAt', 'ramp', 'slotStartTime', 'slotEndTime',
+          'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
+        ])
+        && data.reference is string && data.reference.size() >= 1 && data.reference.size() <= 120
+        && data.vehicle is string && data.vehicle.size() >= 1 && data.vehicle.size() <= 120
+        && data.driver is string && data.driver.size() <= 120
+        && data.createdAt is int && data.createdAt >= 0
+        && data.updatedAt is int && data.updatedAt >= 0
+        && data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 140
+        && data.updatedByUid is string && data.updatedByUid.size() >= 1 && data.updatedByUid.size() <= 140
+        && isValidServerTimestamps(data)
+        && (!('completedAt' in data) || (data.completedAt is int && data.completedAt >= 0))
+        && (!('ramp' in data) || (data.ramp is string && data.ramp.size() <= 50))
+        && (!('slotStartTime' in data) || (data.slotStartTime is int && data.slotStartTime >= 0))
+        && (!('slotEndTime' in data) || (data.slotEndTime is int && data.slotEndTime >= 0));
+    }
+
+    function isValidGateDispatchUnit(data) {
+      return data.keys().hasAll([
+          'dispatchId', 'unitId', 'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
+        ])
+        && data.keys().hasOnly([
+          'dispatchId', 'unitId', 'loadedAt',
+          'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
+        ])
+        && data.dispatchId is string && data.dispatchId.size() >= 1 && data.dispatchId.size() <= 140
+        && data.unitId is string && data.unitId.size() >= 1 && data.unitId.size() <= 140
+        && data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 140
+        && data.updatedByUid is string && data.updatedByUid.size() >= 1 && data.updatedByUid.size() <= 140
+        && isValidServerTimestamps(data)
+        && (!('loadedAt' in data) || (data.loadedAt is int && data.loadedAt >= 0));
+    }
+
+    function isValidGatePhoto(data) {
+      return data.keys().hasAll([
+          'deliveryId', 'relativePath', 'displayName', 'syncStatus',
+          'createdAt', 'updatedAt', 'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
+        ])
+        && data.keys().hasOnly([
+          'deliveryId', 'relativePath', 'displayName', 'category', 'storagePath', 'remoteUrl', 'syncStatus',
+          'createdAt', 'updatedAt', 'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
+        ])
+        && data.deliveryId is string && data.deliveryId.size() >= 1 && data.deliveryId.size() <= 140
+        && data.relativePath is string && data.relativePath.size() >= 1 && data.relativePath.size() <= 300
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 160
+        && data.syncStatus in ['PENDING', 'SYNCING', 'SYNCED', 'ERROR']
+        && data.createdAt is int && data.createdAt >= 0
+        && data.updatedAt is int && data.updatedAt >= 0
+        && data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 140
+        && data.updatedByUid is string && data.updatedByUid.size() >= 1 && data.updatedByUid.size() <= 140
+        && isValidServerTimestamps(data)
+        && (!('category' in data) || data.category in ['ON_TRUCK', 'IN_WAREHOUSE', 'MARKING_LABEL', 'OTHER'])
+        && (!('storagePath' in data) || (data.storagePath is string && data.storagePath.size() <= 400))
+        && (!('remoteUrl' in data) || (data.remoteUrl is string && data.remoteUrl.size() <= 1000));
+    }
+
+    function isValidGatePhotoBlob(data) {
+      return data.keys().hasAll([
+          'photoId', 'deliveryId', 'base64Data', 'createdAt', 'updatedAt',
+          'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
+        ])
+        && data.keys().hasOnly([
+          'photoId', 'deliveryId', 'base64Data', 'sizeBytes', 'createdAt', 'updatedAt',
+          'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
+        ])
+        && data.photoId is string && data.photoId.size() >= 1 && data.photoId.size() <= 140
+        && data.deliveryId is string && data.deliveryId.size() >= 1 && data.deliveryId.size() <= 140
+        && data.base64Data is string && data.base64Data.size() >= 1 && data.base64Data.size() <= 950000
+        && data.createdAt is int && data.createdAt >= 0
+        && data.updatedAt is int && data.updatedAt >= 0
+        && data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 140
+        && data.updatedByUid is string && data.updatedByUid.size() >= 1 && data.updatedByUid.size() <= 140
+        && isValidServerTimestamps(data)
+        && (!('sizeBytes' in data) || (data.sizeBytes is int && data.sizeBytes >= 0));
+    }
+
+    function isValidGateAuditEvent(data) {
+      return data.keys().hasAll(['action', 'details', 'createdAt', 'createdByUid', 'serverCreatedAt'])
+        && data.keys().hasOnly(['deliveryId', 'unitCode', 'action', 'details', 'createdAt', 'createdByUid', 'serverCreatedAt'])
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 80
+        && data.details is string && data.details.size() >= 1 && data.details.size() <= 1000
+        && data.createdAt is int && data.createdAt >= 0
+        && data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 140
+        && data.serverCreatedAt is timestamp && data.serverCreatedAt <= request.time
+        && (!('deliveryId' in data) || (data.deliveryId is string && data.deliveryId.size() <= 140))
+        && (!('unitCode' in data) || (data.unitCode is string && data.unitCode.size() <= 120));
+    }
+
+    function isValidGateReopenEvent(data) {
+      return data.keys().hasAll([
+          'dispatchId', 'reason', 'reopenedBy', 'previousCompletedAt', 'reopenedAt', 'createdByUid', 'serverCreatedAt'
+        ])
+        && data.keys().hasOnly([
+          'dispatchId', 'reason', 'reopenedBy', 'previousCompletedAt', 'reopenedAt', 'createdByUid', 'serverCreatedAt'
+        ])
+        && data.dispatchId is string && data.dispatchId.size() >= 1 && data.dispatchId.size() <= 140
+        && data.reason is string && data.reason.size() >= 8 && data.reason.size() <= 500
+        && data.reopenedBy is string && data.reopenedBy.size() >= 1 && data.reopenedBy.size() <= 120
+        && data.previousCompletedAt is int && data.previousCompletedAt >= 0
+        && data.reopenedAt is int && data.reopenedAt >= 0
+        && data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 140
+        && data.serverCreatedAt is timestamp && data.serverCreatedAt <= request.time;
+    }
+
+    function isValidGateDriver(data) {
+      return data.keys().hasAll([
+          'name', 'company', 'licensePlate', 'phone', 'badgeNumber',
+          'checkInTime', 'status', 'notes', 'createdAt', 'updatedAt',
+          'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'company', 'licensePlate', 'phone', 'badgeNumber',
+          'deliveryId', 'dispatchId', 'checkInTime', 'checkOutTime',
+          'status', 'notes', 'createdAt', 'updatedAt',
+          'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
+        ])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 140
+        && data.company is string && data.company.size() <= 160
+        && data.licensePlate is string && data.licensePlate.size() >= 1 && data.licensePlate.size() <= 40
+        && data.phone is string && data.phone.size() <= 40
+        && data.badgeNumber is string && data.badgeNumber.size() <= 60
+        && data.checkInTime is int && data.checkInTime >= 0
+        && data.status in ['CHECKED_IN', 'AT_RAMP', 'CHECKED_OUT', 'BLOCKED']
+        && data.notes is string && data.notes.size() <= 1000
+        && data.createdAt is int && data.createdAt >= 0
+        && data.updatedAt is int && data.updatedAt >= 0
+        && data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 140
+        && data.updatedByUid is string && data.updatedByUid.size() >= 1 && data.updatedByUid.size() <= 140
+        && isValidServerTimestamps(data)
+        && (!('deliveryId' in data) || (data.deliveryId is string && data.deliveryId.size() <= 140))
+        && (!('dispatchId' in data) || (data.dispatchId is string && data.dispatchId.size() <= 140))
+        && (!('checkOutTime' in data) || (data.checkOutTime is int && data.checkOutTime >= 0));
+    }
+
+    match /gate_deliveries/{deliveryId} {
+      allow read: if isWarehouseUser();
+      allow create: if isWarehouseUser()
+        && isSafeDocId(deliveryId)
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.updatedByUid == request.auth.uid
+        && isValidGateDelivery(request.resource.data);
+      allow update: if isWarehouseUser()
+        && isSafeDocId(deliveryId)
+        && isValidGateDelivery(request.resource.data)
+        && immutableCreatorPreserved();
+      allow delete: if isWarehouseUser() && isSafeDocId(deliveryId);
+    }
+
+    match /gate_units/{unitId} {
+      allow read: if isWarehouseUser();
+      allow create: if isWarehouseUser()
+        && isSafeDocId(unitId)
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.updatedByUid == request.auth.uid
+        && isValidGateUnit(request.resource.data);
+      allow update: if isWarehouseUser()
+        && isSafeDocId(unitId)
+        && isValidGateUnit(request.resource.data)
+        && immutableCreatorPreserved();
+      allow delete: if isWarehouseUser()
+        && isSafeDocId(unitId)
+        && (resource.data.state == 'IN_STAGING' || isAdminUser());
+    }
+
+    match /gate_dispatches/{dispatchId} {
+      allow read: if isWarehouseUser();
+      allow create: if isWarehouseUser()
+        && isSafeDocId(dispatchId)
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.updatedByUid == request.auth.uid
+        && isValidGateDispatch(request.resource.data);
+      allow update: if isWarehouseUser()
+        && isSafeDocId(dispatchId)
+        && isValidGateDispatch(request.resource.data)
+        && immutableCreatorPreserved();
+      allow delete: if isWarehouseUser() && isSafeDocId(dispatchId);
+    }
+
+    match /gate_dispatch_units/{assignmentId} {
+      allow read: if isWarehouseUser();
+      allow create: if isWarehouseUser()
+        && isSafeDocId(assignmentId)
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.updatedByUid == request.auth.uid
+        && isValidGateDispatchUnit(request.resource.data);
+      allow update: if isWarehouseUser()
+        && isSafeDocId(assignmentId)
+        && isValidGateDispatchUnit(request.resource.data)
+        && request.resource.data.createdByUid == resource.data.createdByUid
+        && request.resource.data.serverCreatedAt == resource.data.serverCreatedAt
+        && request.resource.data.updatedByUid == request.auth.uid;
+      allow delete: if isWarehouseUser() && isSafeDocId(assignmentId);
+    }
+
+    match /gate_photos/{photoId} {
+      allow read: if isWarehouseUser();
+      allow create: if isWarehouseUser()
+        && isSafeDocId(photoId)
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.updatedByUid == request.auth.uid
+        && isValidGatePhoto(request.resource.data);
+      allow update: if isWarehouseUser()
+        && isSafeDocId(photoId)
+        && isValidGatePhoto(request.resource.data)
+        && immutableCreatorPreserved();
+      allow delete: if isWarehouseUser() && isSafeDocId(photoId);
+    }
+
+    match /gate_photo_blobs/{photoId} {
+      allow read: if isWarehouseUser();
+      allow create: if isWarehouseUser()
+        && isSafeDocId(photoId)
+        && request.resource.data.photoId == photoId
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.updatedByUid == request.auth.uid
+        && isValidGatePhotoBlob(request.resource.data);
+      allow update: if isWarehouseUser()
+        && isSafeDocId(photoId)
+        && request.resource.data.photoId == photoId
+        && isValidGatePhotoBlob(request.resource.data)
+        && immutableCreatorPreserved();
+      allow delete: if isWarehouseUser() && isSafeDocId(photoId);
+    }
+
+    match /gate_audit/{eventId} {
+      allow read: if isWarehouseUser();
+      allow create: if isWarehouseUser()
+        && isSafeDocId(eventId)
+        && request.resource.data.createdByUid == request.auth.uid
+        && isValidGateAuditEvent(request.resource.data);
+      allow update: if false;
+      allow delete: if isWarehouseUser() && isSafeDocId(eventId);
+    }
+
+    match /gate_dispatch_reopen_history/{reopenId} {
+      allow read: if isWarehouseUser();
+      allow create: if isWarehouseUser()
+        && isSafeDocId(reopenId)
+        && request.resource.data.createdByUid == request.auth.uid
+        && isValidGateReopenEvent(request.resource.data);
+      allow update: if false;
+      allow delete: if isWarehouseUser() && isSafeDocId(reopenId);
+    }
+
+    match /gate_drivers/{driverId} {
+      allow read: if isWarehouseUser();
+      allow create: if isWarehouseUser()
+        && isSafeDocId(driverId)
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.updatedByUid == request.auth.uid
+        && isValidGateDriver(request.resource.data);
+      allow update: if isWarehouseUser()
+        && isSafeDocId(driverId)
+        && isValidGateDriver(request.resource.data)
+        && immutableCreatorPreserved();
+      allow delete: if isWarehouseUser() && isSafeDocId(driverId);
+    }
+  }
+}

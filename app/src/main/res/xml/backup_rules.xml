@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="dta_secure_vault.xml" />
+    <exclude domain="sharedpref" path="kapi_secure_credentials.xml" />
+    <exclude domain="file" path="kapi_credentials_vault.json" />
+</full-backup-content>

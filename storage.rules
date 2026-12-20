@@ -1,0 +1,33 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isWarehouseUser() {
+      return request.auth != null
+        && request.auth.uid is string
+        && request.auth.uid.size() > 0
+        && 'firebase' in request.auth.token
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && (!('email_verified' in request.auth.token) || request.auth.token.email_verified == true);
+    }
+
+    // GATE photos are shared by authenticated Google warehouse sessions. Firestore remains
+    // the metadata source of truth. Uploads stay constrained to JPEG files up to 5 MiB.
+    match /gate_photos/{deliveryId}/{fileName} {
+      allow read: if isWarehouseUser();
+      allow create, update: if isWarehouseUser()
+        && deliveryId.matches('^[a-zA-Z0-9_-]{1,140}$')
+        && fileName.matches('^[a-zA-Z0-9_-]+\\.jpg$')
+        && request.resource != null
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType == 'image/jpeg';
+      allow delete: if isWarehouseUser()
+        && deliveryId.matches('^[a-zA-Z0-9_-]{1,140}$')
+        && fileName.matches('^[a-zA-Z0-9_-]+\\.jpg$');
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
