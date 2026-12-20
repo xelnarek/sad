@@ -470,14 +470,17 @@ fun LabelPrintEditorDialog(
         confirmButton = {
             Button(
                 onClick = onPrint,
-                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = com.example.ui.theme.ButtonPrimaryBg,
+                    contentColor = com.example.ui.theme.ButtonPrimaryText
+                ),
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .testTag("print_label_confirm_button")
             ) {
-                Icon(Icons.Outlined.Print, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(17.dp))
+                Icon(Icons.Outlined.Print, contentDescription = null, tint = com.example.ui.theme.ButtonPrimaryText, modifier = Modifier.size(17.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("DRUKUJ ZPL", color = OnNeonInk, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
+                Text("DRUKUJ ZPL", color = com.example.ui.theme.ButtonPrimaryText, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
             }
         },
         dismissButton = {

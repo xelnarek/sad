@@ -437,6 +437,7 @@ fun MainScreen(
                             ) {
                                 primaryTabs.forEach { screen ->
                                     val isSelected = currentRoute == screen.route
+                                    val tabAccent = screen.barGleamColor
                                     val badgeCount = when (screen) {
                                         Screen.Import -> stagingCount
                                         Screen.Database -> inboundCount
@@ -455,36 +456,46 @@ fun MainScreen(
                                                     modifier = Modifier
                                                         .width(24.dp)
                                                         .height(2.dp)
-                                                        .background(if (isSelected) SteelAccent else Color.Transparent, RoundedCornerShape(1.dp))
+                                                        .background(if (isSelected) tabAccent else Color.Transparent, RoundedCornerShape(1.dp))
                                                 )
-                                                BadgedBox(
-                                                    badge = {
-                                                        if (badgeCount > 0) {
-                                                            Badge(
-                                                                containerColor = if (isSelected) SteelAccent else SteelSurface2,
-                                                                contentColor = if (isSelected) SteelOnAccent else SteelTextPrimary
-                                                            ) {
-                                                                Text(
-                                                                    text = if (badgeCount > 99) "99+" else badgeCount.toString(),
-                                                                    fontFamily = JetBrainsMonoFontFamily,
-                                                                    fontSize = 9.sp,
-                                                                    fontWeight = FontWeight.SemiBold
-                                                                )
+                                                Box(
+                                                    modifier = Modifier
+                                                        .clip(RoundedCornerShape(8.dp))
+                                                        .background(if (isSelected) tabAccent.copy(alpha = 0.14f) else Color.Transparent)
+                                                        .padding(horizontal = 10.dp, vertical = 3.dp),
+                                                    contentAlignment = Alignment.Center
+                                                ) {
+                                                    BadgedBox(
+                                                        badge = {
+                                                            if (badgeCount > 0) {
+                                                                Badge(
+                                                                    containerColor = if (isSelected) tabAccent else SteelSurface2,
+                                                                    contentColor = if (isSelected) SteelOnAccent else SteelTextPrimary
+                                                                ) {
+                                                                    Text(
+                                                                        text = if (badgeCount > 99) "99+" else badgeCount.toString(),
+                                                                        fontFamily = JetBrainsMonoFontFamily,
+                                                                        fontSize = 9.sp,
+                                                                        fontWeight = FontWeight.SemiBold
+                                                                    )
+                                                                }
                                                             }
                                                         }
+                                                    ) {
+                                                        Icon(
+                                                            imageVector = screen.icon,
+                                                            contentDescription = screen.title,
+                                                            tint = if (isSelected) tabAccent else SteelTextMuted,
+                                                            modifier = Modifier.size(21.dp)
+                                                        )
                                                     }
-                                                ) {
-                                                    Icon(
-                                                        imageVector = screen.icon,
-                                                        contentDescription = screen.title,
-                                                        modifier = Modifier.size(22.dp)
-                                                    )
                                                 }
                                             }
                                         },
                                         label = {
                                             Text(
                                                 text = screen.title,
+                                                color = if (isSelected) SteelTextPrimary else SteelTextMuted,
                                                 fontSize = 10.sp,
                                                 fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                                                 maxLines = 1,
@@ -493,7 +504,7 @@ fun MainScreen(
                                             )
                                         },
                                         colors = NavigationBarItemDefaults.colors(
-                                            selectedIconColor = SteelAccent,
+                                            selectedIconColor = tabAccent,
                                             selectedTextColor = SteelTextPrimary,
                                             indicatorColor = Color.Transparent,
                                             unselectedIconColor = SteelTextMuted,
@@ -523,6 +534,7 @@ fun MainScreen(
                             Spacer(Modifier.height(8.dp))
                             allItems.forEach { screen ->
                                 val isSelected = currentRoute == screen.route
+                                val tabAccent = screen.barGleamColor
                                 val badgeCount = when (screen) {
                                     Screen.Import -> stagingCount
                                     Screen.Database -> inboundCount
@@ -542,38 +554,48 @@ fun MainScreen(
                                                     .width(2.dp)
                                                     .height(22.dp)
                                                     .background(
-                                                        if (isSelected) SteelAccent else Color.Transparent,
+                                                        if (isSelected) tabAccent else Color.Transparent,
                                                         RoundedCornerShape(1.dp)
                                                     )
                                             )
-                                            BadgedBox(
-                                                badge = {
-                                                    if (badgeCount > 0) {
-                                                        Badge(
-                                                            containerColor = if (isSelected) SteelAccent else SteelSurface2,
-                                                            contentColor = if (isSelected) SteelOnAccent else SteelTextPrimary
-                                                        ) {
-                                                            Text(
-                                                                text = if (badgeCount > 99) "99+" else badgeCount.toString(),
-                                                                fontFamily = JetBrainsMonoFontFamily,
-                                                                fontSize = 9.sp,
-                                                                fontWeight = FontWeight.SemiBold
-                                                            )
+                                            Box(
+                                                modifier = Modifier
+                                                    .clip(RoundedCornerShape(8.dp))
+                                                    .background(if (isSelected) tabAccent.copy(alpha = 0.14f) else Color.Transparent)
+                                                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                BadgedBox(
+                                                    badge = {
+                                                        if (badgeCount > 0) {
+                                                            Badge(
+                                                                containerColor = if (isSelected) tabAccent else SteelSurface2,
+                                                                contentColor = if (isSelected) SteelOnAccent else SteelTextPrimary
+                                                            ) {
+                                                                Text(
+                                                                    text = if (badgeCount > 99) "99+" else badgeCount.toString(),
+                                                                    fontFamily = JetBrainsMonoFontFamily,
+                                                                    fontSize = 9.sp,
+                                                                    fontWeight = FontWeight.SemiBold
+                                                                )
+                                                            }
                                                         }
                                                     }
+                                                ) {
+                                                    Icon(
+                                                        imageVector = screen.icon,
+                                                        contentDescription = screen.title,
+                                                        tint = if (isSelected) tabAccent else SteelTextMuted,
+                                                        modifier = Modifier.size(21.dp)
+                                                    )
                                                 }
-                                            ) {
-                                                Icon(
-                                                    imageVector = screen.icon,
-                                                    contentDescription = screen.title,
-                                                    modifier = Modifier.size(22.dp)
-                                                )
                                             }
                                         }
                                     },
                                     label = {
                                         Text(
                                             text = screen.title,
+                                            color = if (isSelected) SteelTextPrimary else SteelTextMuted,
                                             fontSize = 10.sp,
                                             fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                                             maxLines = 1,
@@ -582,7 +604,7 @@ fun MainScreen(
                                         )
                                     },
                                     colors = NavigationRailItemDefaults.colors(
-                                        selectedIconColor = SteelAccent,
+                                        selectedIconColor = tabAccent,
                                         selectedTextColor = SteelTextPrimary,
                                         indicatorColor = Color.Transparent,
                                         unselectedIconColor = SteelTextMuted,
@@ -860,7 +882,7 @@ fun MainScreen(
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth(),
                                     colors = OutlinedTextFieldDefaults.colors(
-                                        focusedBorderColor = ChromePlatinum,
+                                        focusedBorderColor = SteelAccent,
                                         unfocusedBorderColor = BorderDark,
                                         focusedTextColor = TextPrimary,
                                         unfocusedTextColor = TextPrimary
@@ -880,10 +902,10 @@ fun MainScreen(
                                             viewModel.setUserEmail(editEmailText.trim().ifBlank { null })
                                             isEditingEmail = false
                                         },
-                                        colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                                        colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                                         shape = RoundedCornerShape(8.dp)
                                     ) {
-                                        Text("ZAPISZ", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = OnNeonInk)
+                                        Text("ZAPISZ", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = ButtonPrimaryText)
                                     }
                                 }
                             } else {

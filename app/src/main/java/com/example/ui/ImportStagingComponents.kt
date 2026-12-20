@@ -80,6 +80,8 @@ import com.example.ui.components.uhdGlassSurface
 import com.example.ui.theme.AwbMonoStyle
 import com.example.ui.theme.BorderDark
 import com.example.ui.theme.BorderLight
+import com.example.ui.theme.ButtonPrimaryBg
+import com.example.ui.theme.ButtonPrimaryText
 import com.example.ui.theme.ChromePlatinum
 import com.example.ui.theme.ChromeSilver
 import com.example.ui.theme.JetBrainsMonoFontFamily
@@ -90,6 +92,7 @@ import com.example.ui.theme.SegmentAmber
 import com.example.ui.theme.SegmentCyan
 import com.example.ui.theme.SegmentEmerald
 import com.example.ui.theme.SpaceGroteskFontFamily
+import com.example.ui.theme.SteelAccent
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceDarkElevated
 import com.example.ui.theme.SurfaceInput
@@ -438,14 +441,14 @@ internal fun StagingItemCard(
 
                 Button(
                     onClick = onAccept,
-                    colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                    colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.height(48.dp)
                 ) {
-                    Icon(Icons.Outlined.Check, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(15.dp))
+                    Icon(Icons.Outlined.Check, contentDescription = null, tint = ButtonPrimaryText, modifier = Modifier.size(15.dp))
                     Spacer(modifier = Modifier.width(3.dp))
-                    Text("ZATWIERDŹ", color = OnNeonInk, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false)
+                    Text("ZATWIERDŹ", color = ButtonPrimaryText, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false)
                 }
                 Button(
                     onClick = onReject,
@@ -666,12 +669,12 @@ internal fun StagingItemEditDialog(
                         val (cAwb, pColli, pWeight) = parseInputs()
                         onSave(cAwb, pColli, pWeight, destText, selectedStatus, true)
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                    colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                         .testTag("bufor_edit_save_accept_btn")
                 ) {
-                    Text("DO BAZY", color = OnNeonInk, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+                    Text("DO BAZY", color = ButtonPrimaryText, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
                 }
             }
         }
@@ -786,7 +789,7 @@ fun ImapConfigDialog(
                         label = { Text("Serwer IMAP (Host)", fontSize = 10.sp) },
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = ChromePlatinum,
+                            focusedBorderColor = SteelAccent,
                             unfocusedBorderColor = BorderDark,
                             focusedTextColor = TextPrimary,
                             unfocusedTextColor = TextPrimary,
@@ -806,7 +809,7 @@ fun ImapConfigDialog(
                             keyboardType = KeyboardType.Number
                         ),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = ChromePlatinum,
+                            focusedBorderColor = SteelAccent,
                             unfocusedBorderColor = BorderDark,
                             focusedTextColor = TextPrimary,
                             unfocusedTextColor = TextPrimary,
@@ -823,7 +826,7 @@ fun ImapConfigDialog(
                     label = { Text("Adres E-mail / Login", fontSize = 10.sp) },
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = ChromePlatinum,
+                        focusedBorderColor = SteelAccent,
                         unfocusedBorderColor = BorderDark,
                         focusedTextColor = TextPrimary,
                         unfocusedTextColor = TextPrimary,
@@ -850,7 +853,7 @@ fun ImapConfigDialog(
                         }
                     },
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = ChromePlatinum,
+                        focusedBorderColor = SteelAccent,
                         unfocusedBorderColor = BorderDark,
                         focusedTextColor = TextPrimary,
                         unfocusedTextColor = TextPrimary,
@@ -866,7 +869,7 @@ fun ImapConfigDialog(
                     label = { Text("Filtr (np. DTA numery paczek)", fontSize = 10.sp) },
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = ChromePlatinum,
+                        focusedBorderColor = SteelAccent,
                         unfocusedBorderColor = BorderDark,
                         focusedTextColor = TextPrimary,
                         unfocusedTextColor = TextPrimary,
@@ -946,11 +949,11 @@ fun ImapConfigDialog(
                     viewModel.showImapConfigDialog.value = false
                     viewModel.syncFromInbox(directToDb = true)
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                 shape = RoundedCornerShape(8.dp),
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {
-                Text("ZAPISZ I POBIERZ", fontWeight = FontWeight.ExtraBold, fontSize = 10.sp, color = OnNeonInk)
+                Text("ZAPISZ I POBIERZ", fontWeight = FontWeight.ExtraBold, fontSize = 10.sp, color = ButtonPrimaryText)
             }
         },
         dismissButton = {

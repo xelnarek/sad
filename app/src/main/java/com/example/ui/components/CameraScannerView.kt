@@ -162,12 +162,15 @@ fun CameraScannerView(
             Spacer(modifier = Modifier.height(10.dp))
             Button(
                 onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) },
-                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = com.example.ui.theme.ButtonPrimaryBg,
+                    contentColor = com.example.ui.theme.ButtonPrimaryText
+                ),
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .testTag("grant_camera_permission_button")
             ) {
-                Text("ZEZWÓL NA KAMERĘ", color = OnNeonInk, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                Text("ZEZWÓL NA KAMERĘ", color = com.example.ui.theme.ButtonPrimaryText, fontWeight = FontWeight.Bold, fontSize = 11.sp)
             }
         }
         return

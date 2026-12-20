@@ -174,7 +174,7 @@ internal fun GateDashboardTab(
 
     val totalAlertsCount = summary.duplicateBookingAlerts.size + summary.unreportedExportAlerts.size
     val devanningActiveCount = (summary.devanningTotalCount - summary.devanningCompletedCount).coerceAtLeast(0)
-    val heroAccent = ChromePlatinum
+    val heroAccent = SteelAccent
     val heroRoleLabel = when (selectedRoleView) {
         GateDashboardRoleView.OFFICE -> "BIURO • AWIZACJE I RAPORTY"
         GateDashboardRoleView.WAREHOUSE -> "MAGAZYN • PRZYJĘCIA I WYDANIA"
@@ -295,13 +295,12 @@ internal fun GateDashboardTab(
             }
         }
 
-        // Hero Banner: Flat dark graphite summary card
+        // Hero Banner: Dimensional dark graphite summary card with top highlight
         item(key = "global_hero", contentType = "hero") {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(SurfaceDark, RoundedCornerShape(14.dp))
-                    .border(1.dp, BorderDark, RoundedCornerShape(14.dp))
+                    .uhdGlassSurface(RoundedCornerShape(15.dp), accentColor = heroAccent)
             ) {
                 Column(
                     modifier = Modifier.padding(14.dp),
@@ -324,7 +323,7 @@ internal fun GateDashboardTab(
                                 )
                                 Text(
                                     text = heroRoleLabel,
-                                    color = TextSecondary,
+                                    color = SteelAccent,
                                     fontFamily = SpaceGroteskFontFamily,
                                     fontSize = 10.5.sp,
                                     fontWeight = FontWeight.Bold,
@@ -344,7 +343,7 @@ internal fun GateDashboardTab(
                         }
                         GateStatusBadge(
                             text = if (totalAlertsCount == 0) "Brak alertów" else "Alerty: $totalAlertsCount",
-                            color = if (totalAlertsCount == 0) TextSecondary else MicroStatusWarning,
+                            color = if (totalAlertsCount == 0) SegmentEmerald else MicroStatusWarning,
                             isPulsing = false
                         )
                     }
@@ -367,9 +366,9 @@ internal fun GateDashboardTab(
                                         .weight(1f)
                                         .heightIn(min = 48.dp)
                                         .clip(RoundedCornerShape(8.dp))
-                                        .background(if (isSel) SurfaceVariantDark else Color.Transparent)
+                                        .background(if (isSel) SteelAccentSoft else Color.Transparent)
                                         .then(
-                                            if (isSel) Modifier.border(1.dp, BorderActive, RoundedCornerShape(8.dp))
+                                            if (isSel) Modifier.border(1.5.dp, SteelAccent, RoundedCornerShape(8.dp))
                                             else Modifier
                                         )
                                         .clickable { selectedRoleView = roleView }
@@ -378,7 +377,7 @@ internal fun GateDashboardTab(
                                 ) {
                                     Text(
                                         text = roleView.label,
-                                        color = if (isSel) TextPrimary else TextSecondary,
+                                        color = if (isSel) SteelAccent else TextSecondary,
                                         fontSize = 10.5.sp,
                                         fontWeight = FontWeight.ExtraBold,
                                         maxLines = 1
@@ -499,24 +498,24 @@ internal fun GateDashboardTab(
                     GateSectionCard(
                         title = "KOLEJKA BIURA (PRIORYTETY)",
                         subtitle = "Brakujące raporty 100%, sloty czasowe i duplikaty bookingów",
-                        accent = TextSecondary
+                        accent = SteelAccent
                     ) {
                         GlobalKpiGrid(
                             listOf(
                                 GateDashboardMetric(
                                     "Do raportu 100%",
                                     summary.exportToReport,
-                                    if (summary.exportToReport > 0) MicroStatusWarning else TextPrimary
+                                    if (summary.exportToReport > 0) MicroStatusWarning else SegmentEmerald
                                 ) { onOpenDeliveriesSegment(GateDeliveryModeFilter.EXPORT_CFS, firstUnreportedSeg) },
                                 GateDashboardMetric(
                                     "Bez slotu / rampy",
                                     pendingMissingSlotCount,
-                                    if (pendingMissingSlotCount > 0) MicroStatusWarning else TextSecondary
+                                    if (pendingMissingSlotCount > 0) MicroStatusWarning else SegmentViolet
                                 ) { onOpenDeliveriesSegment(GateDeliveryModeFilter.ALL, GateWorkSegment.PENDING) },
                                 GateDashboardMetric(
                                     "Duplikaty booking",
                                     summary.duplicateBookingAlerts.size,
-                                    if (summary.duplicateBookingAlerts.size > 0) MicroStatusError else TextPrimary
+                                    if (summary.duplicateBookingAlerts.size > 0) MicroStatusError else SteelAccent
                                 ) {
                                     val dupId = summary.duplicateBookingAlerts.firstOrNull()?.deliveryIds?.firstOrNull()
                                     val dupDel = deliveries.firstOrNull { it.id == dupId }
@@ -526,7 +525,7 @@ internal fun GateDashboardTab(
                                 GateDashboardMetric(
                                     "Czeka na magazyn",
                                     pendingDeliveries.size,
-                                    TextPrimary
+                                    SegmentAmber
                                 ) { onOpenDeliveriesSegment(GateDeliveryModeFilter.ALL, GateWorkSegment.PENDING) }
                             )
                         )
@@ -536,29 +535,29 @@ internal fun GateDashboardTab(
                     GateSectionCard(
                         title = "KOLEJKA MAGAZYNU (PRZYJĘCIA I WYDANIA)",
                         subtitle = "Dostawy od BIURA czekające na rampę, aktywne rozładunki i załadunki",
-                        accent = TextSecondary
+                        accent = SegmentEmerald
                     ) {
                         GlobalKpiGrid(
                             listOf(
                                 GateDashboardMetric(
                                     "Nowe od BIURA",
                                     pendingDeliveries.size,
-                                    if (pendingDeliveries.isNotEmpty()) MicroStatusWarning else TextSecondary
+                                    if (pendingDeliveries.isNotEmpty()) MicroStatusWarning else SegmentEmerald
                                 ) { onOpenDeliveriesSegment(GateDeliveryModeFilter.ALL, GateWorkSegment.PENDING) },
                                 GateDashboardMetric(
                                     "Na rampie",
                                     receivedDeliveriesCount,
-                                    TextPrimary
+                                    SegmentEmerald
                                 ) { onOpenDeliveriesSegment(GateDeliveryModeFilter.ALL, GateWorkSegment.RECEIVED) },
                                 GateDashboardMetric(
                                     "Wydania otwarte",
                                     openDispatchesCount,
-                                    TextPrimary
+                                    SteelAccent
                                 ) { onOpenDispatchesSegment(GateWorkSegment.PENDING) },
                                 GateDashboardMetric(
                                     "Pojazdy na bramie",
                                     stats.activeTransports,
-                                    if (stats.activeTransports > 0) MicroStatusWarning else TextSecondary,
+                                    if (stats.activeTransports > 0) SegmentAmber else TextSecondary,
                                     onOpenTransports
                                 )
                             )
@@ -569,7 +568,7 @@ internal fun GateDashboardTab(
                     GateSectionCard(
                         title = "PRZEKAZANIE BIURO ↔ MAGAZYN",
                         subtitle = "BIURO tworzy dostawy • Jednolita rola MAGAZYN obsługuje przyjęcia i wydania",
-                        accent = TextSecondary
+                        accent = SteelAccent
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -588,9 +587,9 @@ internal fun GateDashboardTab(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Icon(Icons.Outlined.LocalShipping, contentDescription = null, tint = if (pendingDeliveries.isNotEmpty()) MicroStatusWarning else TextSecondary, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Outlined.LocalShipping, contentDescription = null, tint = if (pendingDeliveries.isNotEmpty()) MicroStatusWarning else SteelAccent, modifier = Modifier.size(18.dp))
                                 Column {
-                                    Text("BIURO → MAGAZYN", color = TextSecondary, fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold)
+                                    Text("BIURO → MAGAZYN", color = SteelAccent, fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold)
                                     Text("${pendingDeliveries.size} do przyjęcia", color = TextPrimary, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
                                 }
                             }
@@ -619,7 +618,7 @@ internal fun GateDashboardTab(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Column {
-                                    Text("MAGAZYN → BIURO", color = TextSecondary, fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold)
+                                    Text("MAGAZYN → BIURO", color = SegmentEmerald, fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold)
                                     Text("${summary.exportToReport} do raportu", color = TextPrimary, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
                                 }
                             }
@@ -650,15 +649,15 @@ internal fun GateDashboardTab(
                 GateSectionCard(
                     title = "ZAŁADUNKI (WYDANIA OUTBOUND)",
                     subtitle = "Bieżący status awizacji wydań i załadunków na rampach",
-                    accent = TextSecondary,
+                    accent = SteelAccentHover,
                     headerAction = {
                         TextButton(
                             onClick = onOpenDispatches,
                             modifier = Modifier.minimumInteractiveComponentSize()
                         ) {
-                            Text("OTWÓRZ", color = TextPrimary, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+                            Text("OTWÓRZ", color = SteelAccentHover, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                             Spacer(Modifier.width(4.dp))
-                            Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(14.dp))
+                            Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null, tint = SteelAccentHover, modifier = Modifier.size(14.dp))
                         }
                     }
                 ) {
@@ -667,13 +666,13 @@ internal fun GateDashboardTab(
                             GateDashboardMetric("Oczekujące", summary.loadingsPending, if (summary.loadingsPending > 0) MicroStatusWarning else TextSecondary) {
                                 onOpenDispatchesSegment(GateWorkSegment.PENDING)
                             },
-                            GateDashboardMetric("W trakcie", summary.loadingsInProgress, TextPrimary) {
+                            GateDashboardMetric("W trakcie", summary.loadingsInProgress, SteelAccent) {
                                 onOpenDispatchesSegment(GateWorkSegment.RECEIVED)
                             },
-                            GateDashboardMetric("Planowane", summary.loadingsPlanned, TextSecondary) {
+                            GateDashboardMetric("Planowane", summary.loadingsPlanned, SegmentViolet) {
                                 onOpenDispatchesSegment(GateWorkSegment.PENDING)
                             },
-                            GateDashboardMetric("Zakończone", summary.loadingsCompleted, TextPrimary) {
+                            GateDashboardMetric("Zakończone", summary.loadingsCompleted, SegmentEmerald) {
                                 onOpenDispatchesSegment(GateWorkSegment.ARCHIVE)
                             }
                         )
@@ -683,15 +682,15 @@ internal fun GateDashboardTab(
                 GateSectionCard(
                     title = "EKSPORT (KONSOLIDACJA CFS)",
                     subtitle = "Przesyłki eksportowe, formowanie palet i raportowanie 100% do administracji",
-                    accent = TextSecondary,
+                    accent = SegmentEmerald,
                     headerAction = {
                         TextButton(
                             onClick = onOpenExportDeliveries,
                             modifier = Modifier.minimumInteractiveComponentSize()
                         ) {
-                            Text("DOSTAWY EX", color = TextPrimary, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+                            Text("DOSTAWY EX", color = SegmentEmerald, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                             Spacer(Modifier.width(4.dp))
-                            Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(14.dp))
+                            Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null, tint = SegmentEmerald, modifier = Modifier.size(14.dp))
                         }
                     }
                 ) {
@@ -700,20 +699,20 @@ internal fun GateDashboardTab(
                     } ?: GateWorkSegment.ARCHIVE
                     GlobalKpiGrid(
                         listOf(
-                            GateDashboardMetric("Do przyjęcia", summary.exportToReceive, if (summary.exportToReceive > 0) MicroStatusWarning else TextSecondary) {
+                            GateDashboardMetric("Do przyjęcia", summary.exportToReceive, if (summary.exportToReceive > 0) SegmentAmber else TextSecondary) {
                                 onOpenDeliveriesSegment(GateDeliveryModeFilter.EXPORT_CFS, GateWorkSegment.PENDING)
                             },
                             GateDashboardMetric(
                                 "Do raportu",
                                 summary.exportToReport,
-                                if (summary.exportToReport > 0) MicroStatusWarning else TextPrimary
+                                if (summary.exportToReport > 0) SegmentCoral else SegmentEmerald
                             ) {
                                 onOpenDeliveriesSegment(GateDeliveryModeFilter.EXPORT_CFS, firstUnreportedSeg)
                             },
-                            GateDashboardMetric("Przyjęte dziś", summary.exportReceivedToday, TextPrimary) {
+                            GateDashboardMetric("Przyjęte dziś", summary.exportReceivedToday, SegmentEmerald) {
                                 onOpenDeliveriesSegment(GateDeliveryModeFilter.EXPORT_CFS, GateWorkSegment.RECEIVED)
                             },
-                            GateDashboardMetric("Na stanie", summary.exportInStock, ChromePlatinum, onOpenStockTable)
+                            GateDashboardMetric("Na stanie", summary.exportInStock, SegmentViolet, onOpenStockTable)
                         )
                     )
                 }
@@ -731,13 +730,12 @@ internal fun GateDashboardTab(
             val devanningInteraction = remember { MutableInteractionSource() }
             val haptic = LocalHapticFeedback.current
             val devanningComplete = summary.devanningPercent >= 100 && summary.devanningTotalCount > 0
-            val devanningAccent = if (devanningComplete) MicroStatusLive else TextPrimary
+            val devanningAccent = if (devanningComplete) MicroStatusLive else SegmentViolet
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .tactilePressScale(devanningInteraction)
-                    .background(SurfaceDark, RoundedCornerShape(14.dp))
-                    .border(1.dp, BorderDark, RoundedCornerShape(14.dp))
+                    .uhdGlassSurface(RoundedCornerShape(15.dp), accentColor = devanningAccent)
                     .clickable(
                         interactionSource = devanningInteraction,
                         indication = androidx.compose.foundation.LocalIndication.current,
@@ -762,7 +760,16 @@ internal fun GateDashboardTab(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Icon(Icons.Outlined.LocalShipping, contentDescription = null, tint = devanningAccent, modifier = Modifier.size(20.dp))
+                            Box(
+                                modifier = Modifier
+                                    .size(32.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(devanningAccent.copy(alpha = 0.14f))
+                                    .border(1.dp, devanningAccent.copy(alpha = 0.4f), RoundedCornerShape(8.dp)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(Icons.Outlined.LocalShipping, contentDescription = null, tint = devanningAccent, modifier = Modifier.size(18.dp))
+                            }
                             Column {
                                 Text(
                                     text = "ROZFORMOWANIA (IMPORT DEVANNING)",
@@ -806,7 +813,7 @@ internal fun GateDashboardTab(
             GateSectionCard(
                 title = "OBSŁUGA ADR (${summary.adrDeliveries.size})",
                 subtitle = "Aktywne przesyłki niebezpieczne (UN / Klasa / Grupa pakowania)",
-                accent = if (summary.adrDeliveries.isEmpty()) ChromeSilver else MicroStatusWarning
+                accent = if (summary.adrDeliveries.isEmpty()) SegmentEmerald else MicroStatusWarning
             ) {
                 if (summary.adrDeliveries.isEmpty()) {
                     Row(
@@ -899,11 +906,11 @@ internal fun GateDashboardTab(
             GateSectionCard(
                 title = "INFORMACJE I ALERTY",
                 subtitle = "Automatyczna kontrola awizacji wydań (OUT), duplikatów bookingów i raportów (EX)",
-                accent = if (totalAlertsCount > 0) MicroStatusWarning else ChromeSilver
+                accent = if (totalAlertsCount > 0) SegmentCoral else SteelAccent
             ) {
                 GlobalAlertBannerTile(
                     codeBadge = "OUT",
-                    badgeBg = ChromePlatinum,
+                    badgeBg = SteelAccent,
                     containerBg = SurfaceInput,
                     borderColor = BorderDark,
                     title = "Nie wykryto uwag do działu awizacji wydań.",
@@ -972,8 +979,7 @@ private fun GlobalKpiTile(
         modifier = modifier
             .minimumInteractiveComponentSize()
             .tactilePressScale(interactionSource, pressedScale = 0.955f)
-            .background(SurfaceInput, RoundedCornerShape(12.dp))
-            .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
+            .uhdGlassSurface(RoundedCornerShape(12.dp), accentColor = accent)
             .clickable(
                 interactionSource = interactionSource,
                 indication = androidx.compose.foundation.LocalIndication.current,
@@ -982,10 +988,17 @@ private fun GlobalKpiTile(
                     onClick()
                 }
             )
-            .padding(horizontal = 8.dp, vertical = 10.dp),
+            .padding(horizontal = 8.dp, vertical = 9.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {
+        Box(
+            modifier = Modifier
+                .width(24.dp)
+                .height(2.5.dp)
+                .clip(RoundedCornerShape(2.dp))
+                .background(accent.copy(alpha = 0.85f))
+        )
         Text(
             text = animatedCount.toString(),
             color = accent,
@@ -1105,8 +1118,7 @@ private fun GateHomeModuleLauncherGrid(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .background(SurfaceDark, RoundedCornerShape(16.dp))
-            .border(1.dp, BorderDark, RoundedCornerShape(16.dp))
+            .uhdGlassSurface(RoundedCornerShape(16.dp), accentColor = SteelAccent)
             .padding(12.dp)
     ) {
         val columns = GateLayoutBreakpoints.navigationColumnCount(maxWidth.value)
@@ -1116,14 +1128,23 @@ private fun GateHomeModuleLauncherGrid(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "MODUŁY KAPIKLUSKA GLOBAL",
-                    color = ChromePlatinum,
-                    fontFamily = SpaceGroteskFontFamily,
-                    fontSize = 11.5.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = 0.7.sp
-                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(
+                        modifier = Modifier
+                            .width(3.dp)
+                            .height(14.dp)
+                            .clip(RoundedCornerShape(2.dp))
+                            .background(SteelAccent)
+                    )
+                    Text(
+                        text = "MODUŁY KAPIKLUSKA GLOBAL",
+                        color = SteelAccent,
+                        fontFamily = SpaceGroteskFontFamily,
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 0.7.sp
+                    )
+                }
                 Text(
                     text = "WYBIERZ SEKCJĘ",
                     color = TextMuted,
@@ -1140,6 +1161,7 @@ private fun GateHomeModuleLauncherGrid(
                 ) {
                     rowTabs.forEach { tab ->
                         val isCurrent = tab == GateTab.DASHBOARD
+                        val tabAccent = gateTabAccent(tab)
                         val code = String.format(java.util.Locale.US, "%02d", tab.ordinal + 1)
                         val countInt: Int = when (tab) {
                             GateTab.DASHBOARD -> 0
@@ -1166,23 +1188,21 @@ private fun GateHomeModuleLauncherGrid(
                             GateTab.TRANSPORT -> "Pojazdy i rampy"
                             GateTab.TEAM_AND_LOG -> "Role i dziennik"
                         }
-                        val tileShape = RoundedCornerShape(12.dp)
+                        val tileShape = RoundedCornerShape(13.dp)
                         Column(
                             modifier = Modifier
                                 .weight(1f)
-                                .heightIn(min = 82.dp)
-                                .clip(tileShape)
-                                .background(if (isCurrent) SteelSurface2 else SteelSurface1)
-                                .border(
-                                    width = if (isCurrent) 1.5.dp else 1.dp,
-                                    color = if (isCurrent) SteelAccent else SteelBorder,
-                                    shape = tileShape
+                                .heightIn(min = 86.dp)
+                                .uhdGlassSurface(
+                                    shape = tileShape,
+                                    accentColor = tabAccent,
+                                    highlighted = isCurrent
                                 )
                                 .clickable {
                                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     onSelectTab(tab)
                                 }
-                                .padding(horizontal = 12.dp, vertical = 10.dp)
+                                .padding(horizontal = 11.dp, vertical = 10.dp)
                                 .testTag("gate_tab_${tab.name.lowercase()}"),
                             verticalArrangement = Arrangement.SpaceBetween
                         ) {
@@ -1193,37 +1213,47 @@ private fun GateHomeModuleLauncherGrid(
                             ) {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(7.dp)
                                 ) {
-                                    Icon(
-                                        imageVector = tabIcon,
-                                        contentDescription = null,
-                                        tint = if (isCurrent) SteelAccent else SteelTextSecondary,
-                                        modifier = Modifier.size(18.dp)
-                                    )
+                                    Box(
+                                        modifier = Modifier
+                                            .size(30.dp)
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .background(tabAccent.copy(alpha = 0.14f))
+                                            .border(1.dp, tabAccent.copy(alpha = 0.4f), RoundedCornerShape(8.dp)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = tabIcon,
+                                            contentDescription = null,
+                                            tint = tabAccent,
+                                            modifier = Modifier.size(17.dp)
+                                        )
+                                    }
                                     Text(
                                         text = code,
-                                        color = SteelTextMuted,
+                                        color = tabAccent.copy(alpha = 0.85f),
                                         fontFamily = JetBrainsMonoFontFamily,
                                         fontSize = 10.5.sp,
-                                        fontWeight = FontWeight.Medium
+                                        fontWeight = FontWeight.SemiBold
                                     )
                                 }
                                 if (countBadge != null) {
+                                    val badgeColor = if (tab == GateTab.TEAM_AND_LOG) SteelDanger else tabAccent
                                     Box(
                                         modifier = Modifier
                                             .clip(RoundedCornerShape(8.dp))
-                                            .background(if (tab == GateTab.TEAM_AND_LOG) SteelDangerSoft else SteelWarningSoft)
+                                            .background(badgeColor.copy(alpha = 0.16f))
                                             .border(
                                                 1.dp,
-                                                (if (tab == GateTab.TEAM_AND_LOG) SteelDanger else SteelWarning).copy(alpha = 0.45f),
+                                                badgeColor.copy(alpha = 0.45f),
                                                 RoundedCornerShape(8.dp)
                                             )
                                             .padding(horizontal = 7.dp, vertical = 2.dp)
                                     ) {
                                         Text(
                                             text = countBadge,
-                                            color = if (tab == GateTab.TEAM_AND_LOG) SteelDanger else SteelWarning,
+                                            color = badgeColor,
                                             fontFamily = JetBrainsMonoFontFamily,
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.SemiBold
@@ -1270,19 +1300,18 @@ private fun GatePulpitKpiStrip(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .background(SurfaceDark, RoundedCornerShape(12.dp))
-            .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
+            .uhdGlassSurface(RoundedCornerShape(12.dp), accentColor = BorderLight)
             .padding(horizontal = 10.dp, vertical = 8.dp)
             .testTag("gate_pulpit_kpi_strip")
     ) {
         val columns = GateLayoutBreakpoints.headerMetricColumnCount(maxWidth.value)
         val metrics = listOf(
-            Triple("PRZES.", stats.openDeliveries, TextSecondary),
-            Triple("NA STANIE", stats.stagingUnits, TextSecondary),
-            Triple("TRANSPORTY", stats.activeTransports, TextSecondary),
+            Triple("PRZES.", stats.openDeliveries, SegmentEmerald),
+            Triple("NA STANIE", stats.stagingUnits, SegmentViolet),
+            Triple("TRANSPORTY", stats.activeTransports, SegmentAmber),
             Triple("ALERTY", alertsCount, if (alertsCount > 0) MicroStatusWarning else TextMuted),
             Triple("ZABLOK.", stats.blockedUnits, if (stats.blockedUnits > 0) MicroStatusError else TextMuted),
-            Triple("ZAŁAD.", stats.openDispatches, TextSecondary)
+            Triple("ZAŁAD.", stats.openDispatches, SteelAccent)
         )
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             metrics.chunked(columns).forEach { rowMetrics ->
@@ -1343,7 +1372,7 @@ private fun GatePulpitCloudConnectBanner(
                     } else {
                         "TRYB LOKALNY — BRAK SYNCHRONIZACJI LIVE"
                     },
-                    color = ChromePlatinum,
+                    color = MicroStatusWarning,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -1368,7 +1397,7 @@ private fun GatePulpitCloudConnectBanner(
                 enabled = !isConnectingCloud,
                 onClick = onConnectGoogle,
                 shape = RoundedCornerShape(10.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
                 modifier = Modifier
                     .weight(1f)
@@ -1396,7 +1425,7 @@ private fun GatePulpitCloudConnectBanner(
             ) {
                 Text(
                     text = if (isConnectingCloud) "..." else "PRZEGLĄDARKA (KLON)",
-                    color = ChromePlatinum,
+                    color = SteelAccent,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 10.sp,
                     maxLines = 1
@@ -1513,7 +1542,7 @@ private fun GateDashboardUnifiedPackagesSection(
     GateSectionCard(
         title = "PAKIETY LOGISTYCZNE",
         subtitle = "Jeden widok łączący Awizację, Transport i Wydanie (${filtered.size} poz.)",
-        accent = ChromePlatinum,
+        accent = SegmentAmber,
         headerAction = {
             if (toLinkCount > 0) {
                 GateStatusBadge(
@@ -1544,11 +1573,11 @@ private fun GateDashboardUnifiedPackagesSection(
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = SurfaceInput,
                     unfocusedContainerColor = SurfaceInput,
-                    focusedBorderColor = ChromePlatinum,
+                    focusedBorderColor = SteelAccent,
                     unfocusedBorderColor = BorderDark,
                     focusedTextColor = TextPrimary,
                     unfocusedTextColor = TextPrimary,
-                    cursorColor = ChromePlatinum
+                    cursorColor = SteelAccent
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1567,20 +1596,26 @@ private fun GateDashboardUnifiedPackagesSection(
                         UnifiedPkgFilter.ACTIVE -> activeCount
                         UnifiedPkgFilter.DONE -> doneCount
                     }
+                    val chipAccent = when (f) {
+                        UnifiedPkgFilter.ALL -> SteelAccent
+                        UnifiedPkgFilter.TO_LINK -> SegmentAmber
+                        UnifiedPkgFilter.ACTIVE -> SegmentEmerald
+                        UnifiedPkgFilter.DONE -> SegmentViolet
+                    }
                     FilterChip(
                         selected = filter == f,
                         onClick = { filter = f },
                         colors = FilterChipDefaults.filterChipColors(
                             containerColor = SurfaceInput,
                             labelColor = TextSecondary,
-                            selectedContainerColor = ChromePlatinum,
-                            selectedLabelColor = OnNeonInk
+                            selectedContainerColor = chipAccent.copy(alpha = 0.16f),
+                            selectedLabelColor = chipAccent
                         ),
                         border = FilterChipDefaults.filterChipBorder(
                             enabled = true,
                             selected = filter == f,
                             borderColor = BorderDark,
-                            selectedBorderColor = ChromePlatinum
+                            selectedBorderColor = chipAccent
                         ),
                         label = {
                             Text(
@@ -1631,7 +1666,7 @@ private fun GateDashboardUnifiedPackagesSection(
                     ) {
                         Text(
                             text = if (showAll) "POKAŻ MNIEJ" else "POKAŻ WSZYSTKIE (${filtered.size})",
-                            color = ChromePlatinum,
+                            color = SteelAccent,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold
                         )

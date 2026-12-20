@@ -391,11 +391,11 @@ fun DatabaseTab(viewModel: AppViewModel) {
                             "ZOSTAJE" -> NeonZostaje
                             "OCZEKIWANIE" -> SegmentAmber
                             "WYMAGA POTWIERDZENIA" -> MicroStatusWarning
-                            else -> ChromePlatinum
+                            else -> SteelAccent
                         }
 
                         val chipBg = when {
-                            isSelected -> SurfaceCardHighlight
+                            isSelected -> chipAccent.copy(alpha = 0.16f)
                             isWarningFilter -> SurfaceDark
                             else -> SurfaceDark
                         }
@@ -697,14 +697,14 @@ fun DatabaseTab(viewModel: AppViewModel) {
 
                         Button(
                             onClick = { showBatchPrintConfirm = true },
-                            colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                            colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                             modifier = Modifier.weight(1.15f).heightIn(min = 48.dp),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Icon(Icons.Outlined.Print, contentDescription = "Drukuj serię etykiet", tint = OnNeonInk, modifier = Modifier.size(15.dp))
+                            Icon(Icons.Outlined.Print, contentDescription = "Drukuj serię etykiet", tint = ButtonPrimaryText, modifier = Modifier.size(15.dp))
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("DRUK (${filteredList.size})", color = OnNeonInk, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
+                            Text("DRUK (${filteredList.size})", color = ButtonPrimaryText, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
                         }
                     }
 
@@ -957,7 +957,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                         .padding(vertical = 3.5.dp)
                         .uhdGlassSurface(
                             shape = RoundedCornerShape(14.dp),
-                            accentColor = if (isSelected) SegmentViolet else BorderDark,
+                            accentColor = if (isSelected) SegmentViolet else if (sectorBarColor != MonochromeTier4) sectorBarColor else BorderDark,
                             highlighted = isSelected
                         )
                         .drawBehind {
@@ -1191,14 +1191,14 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                         onClick = { viewModel.openPrintEditorForPackage(pkg) },
                                         modifier = Modifier.size(48.dp)
                                     ) {
-                                        Icon(Icons.Outlined.Print, "Drukuj etykietę", tint = ChromePlatinum, modifier = Modifier.size(18.dp))
+                                        Icon(Icons.Outlined.Print, "Drukuj etykietę", tint = SteelAccent, modifier = Modifier.size(18.dp))
                                     }
 
                                     IconButton(
                                         onClick = { activeTrackingPkg = pkg },
                                         modifier = Modifier.size(48.dp)
                                     ) {
-                                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, "Śledzenie", tint = ChromePlatinum, modifier = Modifier.size(17.dp))
+                                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, "Śledzenie", tint = SteelAccentHover, modifier = Modifier.size(17.dp))
                                     }
 
                                     IconButton(
@@ -1252,13 +1252,13 @@ fun DatabaseTab(viewModel: AppViewModel) {
                             activeDetailPkg = null
                             viewModel.openPrintEditorForPackage(selected)
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                        colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                         modifier = Modifier.fillMaxWidth().height(48.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Outlined.Print, "Drukuj", tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.Print, "Drukuj", tint = ButtonPrimaryText, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("EDYTUJ I DRUKUJ ETYKIETĘ (ZEBRA)", color = OnNeonInk, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                        Text("EDYTUJ I DRUKUJ ETYKIETĘ (ZEBRA)", color = ButtonPrimaryText, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                     }
                     if (isPiotrAdmin) {
                         Spacer(modifier = Modifier.height(4.dp))
@@ -1269,9 +1269,9 @@ fun DatabaseTab(viewModel: AppViewModel) {
                             modifier = Modifier.fillMaxWidth().height(48.dp),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Icon(Icons.Outlined.ContentCopy, "Kopiuj", tint = ChromePlatinum, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.ContentCopy, "Kopiuj", tint = SteelAccent, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("KOPIUJ TEN NUMER AWB (ADMIN)", color = ChromePlatinum, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                            Text("KOPIUJ TEN NUMER AWB (ADMIN)", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                         }
                     }
                 }
@@ -1281,7 +1281,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                     onClick = { activeDetailPkg = null },
                     modifier = Modifier.heightIn(min = 48.dp)
                 ) {
-                    Text("ZAMKNIJ", color = ChromePlatinum, fontWeight = FontWeight.Bold)
+                    Text("ZAMKNIJ", color = SteelAccent, fontWeight = FontWeight.Bold)
                 }
             },
             containerColor = SurfaceDark,
@@ -1305,11 +1305,11 @@ fun DatabaseTab(viewModel: AppViewModel) {
                             activeTrackingPkg = null
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = SurfaceVariantDark),
-                        border = BorderStroke(1.dp, BorderLight),
+                        border = BorderStroke(1.dp, CarrierFedExPurple.copy(alpha = 0.65f)),
                         modifier = Modifier.fillMaxWidth().height(48.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Text("ŚLEDŹ W FEDEX CARGO", color = TextPrimary, fontWeight = FontWeight.Bold)
+                        Text("ŚLEDŹ W FEDEX CARGO", color = CarrierFedExPurple, fontWeight = FontWeight.Bold)
                     }
 
                     Button(
@@ -1318,11 +1318,11 @@ fun DatabaseTab(viewModel: AppViewModel) {
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                             activeTrackingPkg = null
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                        colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                         modifier = Modifier.fillMaxWidth().height(48.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Text("ŚLEDŹ W DHL EXPRESS", color = OnNeonInk, fontWeight = FontWeight.Bold)
+                        Text("ŚLEDŹ W DHL EXPRESS", color = ButtonPrimaryText, fontWeight = FontWeight.Bold)
                     }
                 }
             },
@@ -1440,12 +1440,12 @@ fun DatabaseTab(viewModel: AppViewModel) {
                         showBatchPrintConfirm = false
                         viewModel.printFilteredPackagesBatch(filteredList, expandBatchMultiColli)
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                    colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                     modifier = Modifier.heightIn(min = 48.dp)
                 ) {
-                    Icon(Icons.Outlined.Print, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Outlined.Print, contentDescription = null, tint = ButtonPrimaryText, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("DRUKUJ ($labelCount ETYKIET)", color = OnNeonInk, fontWeight = FontWeight.ExtraBold)
+                    Text("DRUKUJ ($labelCount ETYKIET)", color = ButtonPrimaryText, fontWeight = FontWeight.ExtraBold)
                 }
             },
             dismissButton = {

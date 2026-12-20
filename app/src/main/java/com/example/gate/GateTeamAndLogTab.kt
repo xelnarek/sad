@@ -103,12 +103,12 @@ internal fun GateTeamAndLogTab(
             GateSectionCard(
                 title = "ZARZĄDZANIE — KPI I STATYSTYKI E-BRAMY",
                 subtitle = "Bieżąca skuteczność operacyjna terminalu, terminowość SLA i obciążenie ramp.",
-                accent = ChromeSilver,
+                accent = SteelAccent,
                 headerAction = {
                     Icon(
                         imageVector = Icons.Outlined.Analytics,
                         contentDescription = null,
-                        tint = ChromePlatinum,
+                        tint = SteelAccent,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -116,12 +116,12 @@ internal fun GateTeamAndLogTab(
                 BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
                     val columns = if (maxWidth < 460.dp) 2 else 4
                     val metrics = listOf(
-                        Triple("SLA NA CZAS", "${kpiMetrics.onTimePercent}%", if (kpiMetrics.onTimePercent >= 85) ChromePlatinum else MicroStatusWarning),
-                        Triple("DOSTAWY", "${kpiMetrics.closedDeliveries}/${kpiMetrics.totalDeliveries}", ChromePlatinum),
+                        Triple("SLA NA CZAS", "${kpiMetrics.onTimePercent}%", if (kpiMetrics.onTimePercent >= 85) SegmentEmerald else MicroStatusWarning),
+                        Triple("DOSTAWY", "${kpiMetrics.closedDeliveries}/${kpiMetrics.totalDeliveries}", SteelAccent),
                         Triple("ROZBIEŻN.", kpiMetrics.discrepancyCount.toString(), if (kpiMetrics.discrepancyCount > 0) MicroStatusWarning else TextMuted),
                         Triple("BLOKADY", kpiMetrics.blockedUnits.toString(), if (kpiMetrics.blockedUnits > 0) MicroStatusError else TextMuted),
-                        Triple("JEDN. ZAŁAD.", "${kpiMetrics.totalUnitsLoaded}/${kpiMetrics.totalUnitsRegistered}", ChromeSilver),
-                        Triple("TRANSP. NA TER.", kpiMetrics.activeTransportsCount.toString(), ChromePlatinum),
+                        Triple("JEDN. ZAŁAD.", "${kpiMetrics.totalUnitsLoaded}/${kpiMetrics.totalUnitsRegistered}", SegmentViolet),
+                        Triple("TRANSP. NA TER.", kpiMetrics.activeTransportsCount.toString(), SegmentAmber),
                         Triple("ŚR. POBYT", "${kpiMetrics.avgTransportDwellMinutes}m", TextPrimary)
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -157,9 +157,9 @@ internal fun GateTeamAndLogTab(
 
         item(key = "gate_cloud_sync_card") {
             val statusAccent = when {
-                cloudSyncSummary.isRealtimeActive -> ChromePlatinum
+                cloudSyncSummary.isRealtimeActive -> SegmentEmerald
                 cloudSyncSummary.hasPermissionError -> MicroStatusError
-                cloudSyncSummary.isSignedIn -> ChromeSilver
+                cloudSyncSummary.isSignedIn -> SteelAccent
                 else -> MicroStatusWarning
             }
             GateSectionCard(
@@ -214,7 +214,7 @@ internal fun GateTeamAndLogTab(
                         } else {
                             "Konto chmury Google: ${cloudSyncSummary.signedInEmail ?: "Połączono"}"
                         },
-                        color = if (cloudSyncSummary.hasPermissionError) MicroStatusWarning else ChromePlatinum,
+                        color = if (cloudSyncSummary.hasPermissionError) MicroStatusWarning else SegmentEmerald,
                         fontSize = 11.5.sp,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -299,7 +299,7 @@ internal fun GateTeamAndLogTab(
                     Button(
                         enabled = !cloudSyncSummary.isSyncing,
                         onClick = onConnectGoogleAccount,
-                        colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                        colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(48.dp)
@@ -314,7 +314,7 @@ internal fun GateTeamAndLogTab(
                         Button(
                             enabled = !cloudSyncSummary.isSyncing,
                             onClick = onSyncCloudNow,
-                            colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                            colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(48.dp)
@@ -335,7 +335,7 @@ internal fun GateTeamAndLogTab(
                             OutlinedButton(
                                 enabled = !cloudSyncSummary.isSyncing,
                                 onClick = onConnectGoogleAccount,
-                                border = BorderStroke(1.dp, if (cloudSyncSummary.isAnonymousSession) BorderLight else BorderDark),
+                                border = BorderStroke(1.dp, if (cloudSyncSummary.isAnonymousSession) SteelAccent.copy(alpha = 0.65f) else BorderDark),
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(48.dp)
@@ -343,7 +343,7 @@ internal fun GateTeamAndLogTab(
                             ) {
                                 Text(
                                     text = if (cloudSyncSummary.isAnonymousSession) "POŁĄCZ GOOGLE" else "ZMIEŃ KONTO",
-                                    color = if (cloudSyncSummary.isAnonymousSession) ChromePlatinum else TextSecondary,
+                                    color = if (cloudSyncSummary.isAnonymousSession) SteelAccent else TextSecondary,
                                     fontSize = 10.5.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -377,7 +377,7 @@ internal fun GateTeamAndLogTab(
                 GateSectionCard(
                     title = "ADMINISTRACJA RÓL GATE",
                     subtitle = "Uprawnienia działają natychmiast w zakładce GATE i trybie bramowym oraz synchronizują się z chmurą (wymagane konto Google administratora).",
-                    accent = ChromeSilver
+                    accent = SegmentViolet
                 ) {
                     if (users.isEmpty()) {
                         Text("Brak zdefiniowanych operatorów.", color = TextMuted, fontSize = 11.sp)
@@ -401,24 +401,24 @@ internal fun GateTeamAndLogTab(
                                         .heightIn(min = 48.dp)
                                         .clip(RoundedCornerShape(10.dp))
                                         .background(if (roleUser == user) SurfaceCardHighlight else SurfaceInput)
-                                        .border(1.dp, if (roleUser == user) ChromePlatinum else BorderDark, RoundedCornerShape(10.dp))
+                                        .border(1.dp, if (roleUser == user) SegmentViolet else BorderDark, RoundedCornerShape(10.dp))
                                         .clickable { roleUser = user }
                                         .padding(horizontal = 10.dp, vertical = 8.dp),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(user, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                                    Text(roleSummary, color = if (normalizedForSummary.isEmpty()) TextMuted else ChromePlatinum, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+                                    Text(roleSummary, color = if (normalizedForSummary.isEmpty()) TextMuted else SegmentViolet, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
                                 }
                             }
                         }
 
                         if (roleUser.isNotBlank()) {
                             HorizontalDivider(color = BorderDark)
-                            Text("ROLE DLA: $roleUser", color = ChromePlatinum, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text("ROLE DLA: $roleUser", color = SegmentViolet, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                             val checkColors = CheckboxDefaults.colors(
-                                checkedColor = ChromePlatinum,
-                                checkmarkColor = OnNeonInk,
+                                checkedColor = ButtonPrimaryBg,
+                                checkmarkColor = ButtonPrimaryText,
                                 uncheckedColor = TextMuted
                             )
                             Row(
@@ -465,7 +465,7 @@ internal fun GateTeamAndLogTab(
                                         onMessage("Nie udało się zapisać ról GATE.")
                                     }
                                 },
-                                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                                colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(48.dp)
@@ -598,7 +598,7 @@ internal fun GateTeamAndLogTab(
                         fontSize = 10.sp
                     )
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(event.action, color = ChromePlatinum, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+                        Text(event.action, color = SteelAccent, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                         Text(event.details, color = TextSecondary, fontSize = 11.sp)
                     }
                 }

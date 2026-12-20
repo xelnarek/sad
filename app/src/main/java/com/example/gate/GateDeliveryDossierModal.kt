@@ -173,7 +173,7 @@ internal fun GateDeliveryDossierModal(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .uhdAmbientBackdrop(primaryGlow = ChromePlatinum, secondaryGlow = ChromeSilver)
+                    .uhdAmbientBackdrop(primaryGlow = SteelAccent, secondaryGlow = SegmentViolet)
                     .statusBarsPadding()
                     .displayCutoutPadding()
                     .navigationBarsPadding()
@@ -201,7 +201,7 @@ internal fun GateDeliveryDossierModal(
                             border = BorderStroke(1.dp, BorderLight),
                             colors = ButtonDefaults.outlinedButtonColors(
                                 containerColor = SurfaceVariantDark,
-                                contentColor = ChromePlatinum
+                                contentColor = SteelAccent
                             ),
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
                             modifier = Modifier
@@ -352,11 +352,11 @@ internal fun GateDeliveryDossierModal(
                                                 .height(48.dp)
                                                 .testTag("gate_assign_delivery_slot_btn")
                                         ) {
-                                            Icon(Icons.Outlined.Schedule, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                                            Icon(Icons.Outlined.Schedule, contentDescription = null, tint = SteelAccent, modifier = Modifier.size(16.dp))
                                             Spacer(Modifier.width(6.dp))
                                             Text(
                                                 text = if (delivery.slotStartTime != null) "ZMIEŃ OKNO CZASOWE RAMPY" else "ZAREZERWUJ SLOT RAMPY (E-BRAMA)",
-                                                color = ChromePlatinum,
+                                                color = SteelAccent,
                                                 fontWeight = FontWeight.Bold,
                                                 fontSize = 10.5.sp
                                             )
@@ -492,7 +492,7 @@ internal fun GateDeliveryDossierModal(
                                     ) {
                                         GateQuickActionButton(
                                             label = "ZAMKNIJ PRZYJĘCIE",
-                                            accent = ChromePlatinum,
+                                            accent = SegmentAmber,
                                             icon = Icons.Outlined.Lock,
                                             enabled = !busy,
                                             modifier = Modifier.weight(1f),
@@ -551,7 +551,7 @@ internal fun GateDeliveryDossierModal(
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text(
                                                 text = "PALETY / OPAKOWANIA (${units.size}/${delivery.plannedUnits})",
-                                                color = ChromePlatinum,
+                                                color = SteelAccent,
                                                 fontFamily = SpaceGroteskFontFamily,
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.ExtraBold
@@ -613,11 +613,11 @@ internal fun GateDeliveryDossierModal(
                                                     modifier = Modifier
                                                         .size(50.dp)
                                                         .clip(RoundedCornerShape(12.dp))
-                                                        .background(ChromePlatinum)
-                                                        .border(1.dp, ChromePlatinum, RoundedCornerShape(12.dp))
+                                                        .background(ButtonPrimaryBg)
+                                                        .border(1.dp, SteelAccentHover, RoundedCornerShape(12.dp))
                                                         .testTag("gate_scan_unit_code_button")
                                                 ) {
-                                                    Icon(Icons.Outlined.QrCodeScanner, contentDescription = "Skanuj kod E-Bramy aparatem", tint = OnNeonInk)
+                                                    Icon(Icons.Outlined.QrCodeScanner, contentDescription = "Skanuj kod E-Bramy aparatem", tint = ButtonPrimaryText)
                                                 }
                                             }
                                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -626,7 +626,7 @@ internal fun GateDeliveryDossierModal(
                                                         label = if (option == "Brak") "TYP: BRAK" else option,
                                                         selected = unitType == option,
                                                         modifier = Modifier.weight(1f),
-                                                        accent = ChromePlatinum
+                                                        accent = ButtonPrimaryBg
                                                     ) { unitType = option }
                                                 }
                                             }
@@ -652,7 +652,7 @@ internal fun GateDeliveryDossierModal(
                                                                     .background(if (isChosen) SurfaceCardHighlight else SurfaceInput)
                                                                     .border(
                                                                         width = if (isChosen) 1.5.dp else 1.dp,
-                                                                        color = if (isChosen) ChromePlatinum else BorderDark,
+                                                                        color = if (isChosen) SteelAccent else BorderDark,
                                                                         shape = RoundedCornerShape(10.dp)
                                                                     )
                                                                     .clickable {
@@ -732,8 +732,8 @@ internal fun GateDeliveryDossierModal(
                                                 )
                                             }
                                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                                GateChoiceButton("POCH.: OBCE", unitOrigin == "OBCE", Modifier.weight(1f), ChromePlatinum) { unitOrigin = "OBCE" }
-                                                GateChoiceButton("POCH.: PIERWOTNE", unitOrigin == "PIERWOTNE", Modifier.weight(1f), ChromePlatinum) { unitOrigin = "PIERWOTNE" }
+                                                GateChoiceButton("POCH.: OBCE", unitOrigin == "OBCE", Modifier.weight(1f), SegmentAmber) { unitOrigin = "OBCE" }
+                                                GateChoiceButton("POCH.: PIERWOTNE", unitOrigin == "PIERWOTNE", Modifier.weight(1f), SegmentEmerald) { unitOrigin = "PIERWOTNE" }
                                             }
                                             val missingFields = buildList {
                                                 if (unitCode.isBlank()) add("kod palety")
@@ -776,8 +776,8 @@ internal fun GateDeliveryDossierModal(
                                                     unitSeal = ""
                                                 },
                                                 colors = ButtonDefaults.buttonColors(
-                                                    containerColor = ChromePlatinum,
-                                                    contentColor = OnNeonInk,
+                                                    containerColor = ButtonPrimaryBg,
+                                                    contentColor = ButtonPrimaryText,
                                                     disabledContainerColor = SurfaceCardHighlight,
                                                     disabledContentColor = TextMuted
                                                 ),
@@ -830,8 +830,8 @@ internal fun GateDeliveryDossierModal(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             item(key = "dossier_photo_actions") {
-                                GateStatusAccentCard(accent = ChromePlatinum) {
-                                    Text("KATEGORIE DOKUMENTACJI ZDJĘCIOWEJ", color = ChromePlatinum, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+                                GateStatusAccentCard(accent = SegmentCoral) {
+                                    Text("KATEGORIE DOKUMENTACJI ZDJĘCIOWEJ", color = SegmentCoral, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
                                     val canAddPhoto = canReceive && !isClosed && delivery.arrivedAt != null
                                     if (!canAddPhoto) {
                                         Text(
@@ -948,7 +948,7 @@ internal fun GateDeliveryDossierModal(
                                                 )
                                                 Text(
                                                     text = photo.category.label,
-                                                    color = ChromePlatinum,
+                                                    color = TextPrimary,
                                                     fontSize = 10.sp,
                                                     fontWeight = FontWeight.Bold,
                                                     maxLines = 1,
@@ -1010,7 +1010,7 @@ internal fun GateDeliveryDossierModal(
                         showCloseDialog = false
                         onCloseDelivery(delivery.id)
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                    colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                     modifier = Modifier.heightIn(min = 48.dp)
                 ) { Text("POTWIERDŹ ZAMKNIĘCIE", fontWeight = FontWeight.Bold) }
             },

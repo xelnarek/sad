@@ -265,7 +265,7 @@ internal fun GateDeliveriesTab(
                 onSelectSegment = onWorkSegmentChange,
                 secondaryActionLabel = if (activeFiltersCount > 0) "FILTRY ($activeFiltersCount)" else "SZUKAJ / FILTRY",
                 secondaryActionSelected = showFiltersPanel || activeFiltersCount > 0,
-                secondaryActionAccent = ChromePlatinum,
+                secondaryActionAccent = SteelAccent,
                 secondaryActionTestTag = "gate_deliveries_toggle_filters",
                 onSecondaryAction = { showFiltersPanel = !showFiltersPanel },
                 primaryActionLabel = if (canCreateDelivery) "NOWA AWIZACJA" else null,
@@ -286,13 +286,18 @@ internal fun GateDeliveriesTab(
                 ) {
                     GateDeliveryModeFilter.entries.forEach { mode ->
                         val selected = modeFilter == mode
+                        val modeAccent = when (mode) {
+                            GateDeliveryModeFilter.ALL -> SteelAccent
+                            GateDeliveryModeFilter.EXPORT_CFS -> SegmentEmerald
+                            GateDeliveryModeFilter.IMPORT_DEVANNING -> SegmentViolet
+                        }
                         val tabBg by animateColorAsState(
-                            targetValue = if (selected) ChromePlatinum else Color.Transparent,
+                            targetValue = if (selected) modeAccent.copy(alpha = 0.16f) else Color.Transparent,
                             animationSpec = tween(180, easing = FastOutSlowInEasing),
                             label = "delModeBg_${mode.name}"
                         )
                         val tabText by animateColorAsState(
-                            targetValue = if (selected) OnNeonInk else TextSecondary,
+                            targetValue = if (selected) modeAccent else TextSecondary,
                             animationSpec = tween(180),
                             label = "delModeText_${mode.name}"
                         )
@@ -302,6 +307,7 @@ internal fun GateDeliveriesTab(
                                 .height(48.dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(tabBg)
+                                .then(if (selected) Modifier.border(1.5.dp, modeAccent, RoundedCornerShape(8.dp)) else Modifier)
                                 .clickable { onModeFilterChange(mode) }
                                 .padding(horizontal = 6.dp)
                                 .testTag("gate_mode_${mode.name.lowercase()}"),
@@ -354,13 +360,13 @@ internal fun GateDeliveriesTab(
                                     .height(48.dp)
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(SurfaceInput)
-                                    .border(1.dp, if (filterDayOffset != null) ChromePlatinum else BorderDark, RoundedCornerShape(10.dp))
+                                    .border(1.dp, if (filterDayOffset != null) SteelAccent else BorderDark, RoundedCornerShape(10.dp))
                                     .clickable { filterDayOffset = if (filterDayOffset == null) 0 else null },
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
                                     text = filterDateLabel,
-                                    color = if (filterDayOffset != null) ChromePlatinum else TextSecondary,
+                                    color = if (filterDayOffset != null) SteelAccent else TextSecondary,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -429,7 +435,7 @@ internal fun GateDeliveriesTab(
                                 border = BorderStroke(1.dp, BorderLight),
                                 modifier = Modifier.fillMaxWidth().height(48.dp)
                             ) {
-                                Text("WYCZYŚĆ FILTRY ($activeFiltersCount)", color = ChromePlatinum, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+                                Text("WYCZYŚĆ FILTRY ($activeFiltersCount)", color = SteelAccent, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -480,7 +486,7 @@ internal fun GateDeliveriesTab(
                         if (activeFiltersCount > 0) {
                             GateQuickActionButton(
                                 label = "WYCZYŚĆ FILTRY",
-                                accent = ChromePlatinum,
+                                accent = SteelAccent,
                                 onClick = {
                                     searchText = ""
                                     selectedPrincipal = null
@@ -715,7 +721,7 @@ internal fun GateDeliveriesTab(
                         quickCloseDelivery = null
                         onCloseDelivery(del.id)
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                    colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                     modifier = Modifier.heightIn(min = 48.dp)
                 ) { Text("POTWIERDŹ ZAMKNIĘCIE", fontWeight = FontWeight.Bold) }
             },
@@ -881,7 +887,7 @@ private fun GateDeliverySegmentCard(
         ) {
             Text(
                 text = "Palety: ${delivery.actualUnits} / Plan: ${delivery.plannedUnits} • Foto: ${deliveryPhotos.size}",
-                color = if (delivery.actualUnits != delivery.plannedUnits && delivery.closedAt != null) MicroStatusWarning else ChromePlatinum,
+                color = if (delivery.actualUnits != delivery.plannedUnits && delivery.closedAt != null) MicroStatusWarning else SteelAccent,
                 fontFamily = JetBrainsMonoFontFamily,
                 fontSize = 10.5.sp,
                 fontWeight = FontWeight.Bold
@@ -942,7 +948,7 @@ private fun GateDeliverySegmentCard(
                     }
                     GateQuickActionButton(
                         label = "DOSSIER",
-                        accent = ChromePlatinum,
+                        accent = SteelAccent,
                         enabled = !busy,
                         modifier = Modifier.weight(1f),
                         onClick = onOpenDossier
@@ -963,7 +969,7 @@ private fun GateDeliverySegmentCard(
                         )
                         GateQuickActionButton(
                             label = "ZDJĘCIE",
-                            accent = ChromePlatinum,
+                            accent = SegmentCoral,
                             icon = Icons.Outlined.CameraAlt,
                             enabled = !busy,
                             modifier = Modifier.weight(1f),
@@ -971,7 +977,7 @@ private fun GateDeliverySegmentCard(
                         )
                         GateQuickActionButton(
                             label = "ZAMKNIJ",
-                            accent = TextPrimary,
+                            accent = SegmentAmber,
                             icon = Icons.Outlined.Lock,
                             enabled = !busy,
                             modifier = Modifier.weight(1f),
@@ -980,7 +986,7 @@ private fun GateDeliverySegmentCard(
                     } else {
                         GateQuickActionButton(
                             label = "OTWÓRZ DOSSIER",
-                            accent = ChromePlatinum,
+                            accent = SteelAccent,
                             modifier = Modifier.weight(1f),
                             onClick = onOpenDossier
                         )
@@ -990,7 +996,7 @@ private fun GateDeliverySegmentCard(
                 GateWorkSegment.ARCHIVE -> {
                     GateQuickActionButton(
                         label = "DOSSIER",
-                        accent = ChromePlatinum,
+                        accent = SteelAccent,
                         enabled = !busy,
                         modifier = Modifier.weight(1f),
                         onClick = onOpenDossier
@@ -1182,10 +1188,10 @@ private fun GateCreateDeliveryDialog(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        GateChoiceButton("EKSPORT (CFS)", kind == GateDeliveryKind.EXPORT, Modifier.weight(1f), ChromePlatinum) {
+                        GateChoiceButton("EKSPORT (CFS)", kind == GateDeliveryKind.EXPORT, Modifier.weight(1f), SegmentEmerald) {
                             kind = GateDeliveryKind.EXPORT
                         }
-                        GateChoiceButton("ROZFORMOWANIE IMP.", kind == GateDeliveryKind.IMPORT, Modifier.weight(1f), ChromePlatinum) {
+                        GateChoiceButton("ROZFORMOWANIE IMP.", kind == GateDeliveryKind.IMPORT, Modifier.weight(1f), SegmentViolet) {
                             kind = GateDeliveryKind.IMPORT
                         }
                     }
@@ -1210,8 +1216,8 @@ private fun GateCreateDeliveryDialog(
                         )
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        GateChoiceButton("PIERWOTNE", originKind == "PIERWOTNE", Modifier.weight(1f), ChromePlatinum) { originKind = "PIERWOTNE" }
-                        GateChoiceButton("OBCE", originKind == "OBCE", Modifier.weight(1f), ChromePlatinum) { originKind = "OBCE" }
+                        GateChoiceButton("PIERWOTNE", originKind == "PIERWOTNE", Modifier.weight(1f), ButtonPrimaryBg) { originKind = "PIERWOTNE" }
+                        GateChoiceButton("OBCE", originKind == "OBCE", Modifier.weight(1f), SegmentAmber) { originKind = "OBCE" }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         GateTextField(supplier, { supplier = it }, "Przewoźnik / Transport", Modifier.weight(1f))
@@ -1411,8 +1417,8 @@ internal fun GateAssignDeliverySlotDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    GateChoiceButton("DZIŚ", dayOffset == 0, Modifier.weight(1f), ChromePlatinum) { dayOffset = 0 }
-                    GateChoiceButton("JUTRO", dayOffset == 1, Modifier.weight(1f), ChromePlatinum) { dayOffset = 1 }
+                    GateChoiceButton("DZIŚ", dayOffset == 0, Modifier.weight(1f), ButtonPrimaryBg) { dayOffset = 0 }
+                    GateChoiceButton("JUTRO", dayOffset == 1, Modifier.weight(1f), SegmentViolet) { dayOffset = 1 }
                 }
                 Text("Rampa:", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 FlowRow(
@@ -1470,7 +1476,7 @@ internal fun GateAssignDeliverySlotDialog(
                     val (sStart, sEnd) = slotBoundsForDay(dayOffset, selectedWindow)
                     onConfirm(selectedRamp, sStart, sEnd)
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                 modifier = Modifier.height(48.dp)
             ) { Text("REZERWUJ SLOT", fontWeight = FontWeight.Bold) }
         },

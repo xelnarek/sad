@@ -1125,13 +1125,13 @@ fun ImportTab(viewModel: AppViewModel) {
                                 activeImportTarget = "inbound"
                                 filePickerLauncher.launch("*/*")
                             },
-                            colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                            colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                             modifier = Modifier.fillMaxWidth().height(48.dp),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Icon(Icons.Outlined.Description, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.Description, contentDescription = null, tint = ButtonPrimaryText, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("PLIK DO BAZY ($fileImportStatus)", fontWeight = FontWeight.ExtraBold, fontSize = 11.sp, color = OnNeonInk)
+                            Text("PLIK DO BAZY ($fileImportStatus)", fontWeight = FontWeight.ExtraBold, fontSize = 11.sp, color = ButtonPrimaryText)
                         }
 
                         Button(
@@ -1539,15 +1539,15 @@ fun ImportTab(viewModel: AppViewModel) {
                                                 selectedBitmapForModal = null
                                             },
                                             enabled = !isAnalyzing,
-                                            colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                                            colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                                             modifier = Modifier
                                                 .weight(1f)
                                                 .height(48.dp),
                                             shape = RoundedCornerShape(10.dp)
                                         ) {
-                                            Icon(Icons.Outlined.Bolt, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                                            Icon(Icons.Outlined.Bolt, contentDescription = null, tint = ButtonPrimaryText, modifier = Modifier.size(16.dp))
                                             Spacer(modifier = Modifier.width(4.dp))
-                                            Text("ANALIZUJ AI", color = OnNeonInk, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
+                                            Text("ANALIZUJ AI", color = ButtonPrimaryText, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
                                         }
                                         OutlinedButton(
                                             onClick = { selectedBitmapForModal = null },
@@ -1824,11 +1824,11 @@ fun ImportTab(viewModel: AppViewModel) {
 
                             Button(
                                 onClick = { showOcrDebugModal = false },
-                                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                                colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                                 shape = RoundedCornerShape(10.dp),
                                 modifier = Modifier.fillMaxWidth().height(48.dp)
                             ) {
-                                Text("ZAMKNIJ RAPORT", color = OnNeonInk, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
+                                Text("ZAMKNIJ RAPORT", color = ButtonPrimaryText, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
                             }
                         }
                     }
@@ -1927,7 +1927,8 @@ fun ImportTab(viewModel: AppViewModel) {
                                 onClick = { viewModel.acceptAllStaging() },
                                 enabled = verifiedCount > 0,
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = ChromePlatinum,
+                                    containerColor = ButtonPrimaryBg,
+                                    contentColor = ButtonPrimaryText,
                                     disabledContainerColor = SurfaceVariantDark
                                 ),
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
@@ -1940,7 +1941,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                 Icon(
                                     Icons.Outlined.CheckCircle,
                                     contentDescription = null,
-                                    tint = if (verifiedCount > 0) OnNeonInk else TextMuted,
+                                    tint = if (verifiedCount > 0) ButtonPrimaryText else TextMuted,
                                     modifier = Modifier.size(15.dp)
                                 )
                                 Spacer(modifier = Modifier.width(5.dp))
@@ -1948,7 +1949,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                     text = if (reviewCount > 0) "ZATWIERDŹ GOTOWE ($verifiedCount)" else "ZATWIERDŹ ($verifiedCount)",
                                     fontSize = 10.5.sp,
                                     fontWeight = FontWeight.ExtraBold,
-                                    color = if (verifiedCount > 0) OnNeonInk else TextMuted,
+                                    color = if (verifiedCount > 0) ButtonPrimaryText else TextMuted,
                                     maxLines = 1,
                                     softWrap = false,
                                     overflow = TextOverflow.Ellipsis
@@ -2077,7 +2078,7 @@ fun ImportTab(viewModel: AppViewModel) {
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = TextPrimary,
                                 unfocusedTextColor = TextPrimary,
-                                focusedBorderColor = ChromePlatinum,
+                                focusedBorderColor = SteelAccent,
                                 unfocusedBorderColor = BorderDark,
                                 focusedContainerColor = SurfaceInput,
                                 unfocusedContainerColor = SurfaceInput

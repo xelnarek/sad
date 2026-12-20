@@ -757,7 +757,7 @@ private fun GateDispatchesEmptyState(
                 textAlign = TextAlign.Center
             )
             if (hasSearch) {
-                GateQuickActionButton(label = "WYCZYŚĆ WYSZUKIWANIE", accent = ChromePlatinum, onClick = onClearSearch)
+                GateQuickActionButton(label = "WYCZYŚĆ WYSZUKIWANIE", accent = SteelAccent, onClick = onClearSearch)
             } else if (segment == GateWorkSegment.PENDING && canDispatch) {
                 GateQuickActionButton(label = "+ UTWÓRZ WYDANIE", accent = TextPrimary, filled = false, onClick = onCreateNew)
             }
@@ -883,7 +883,7 @@ private fun GateDispatchSegmentCard(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            dispatch.ramp?.let { GateStatusBadge("RAMPA $it", ChromePlatinum) }
+            dispatch.ramp?.let { GateStatusBadge("RAMPA $it", SteelAccentHover) }
             val dispWeightKg = remember(dispatchUnits) { dispatchUnits.mapNotNull { it.grossWeightKg }.sum() }
             if (dispWeightKg > 0.0) {
                 GateStatusBadge("${formatGateWeightKg(dispWeightKg)} kg", ChromeSilver)
@@ -916,7 +916,7 @@ private fun GateDispatchSegmentCard(
                 if (canDispatch) {
                     GateQuickActionButton(
                         label = "SKANUJ / ŁADUJ",
-                        accent = if (isAllLoaded) ChromePlatinum else ButtonPrimaryBg,
+                        accent = if (isAllLoaded) SteelAccent else ButtonPrimaryBg,
                         filled = !isAllLoaded,
                         icon = Icons.Outlined.QrCodeScanner,
                         modifier = Modifier.weight(1.2f),
@@ -937,7 +937,7 @@ private fun GateDispatchSegmentCard(
                 }
                 GateQuickActionButton(
                     label = "ZEBRA",
-                    accent = ChromePlatinum,
+                    accent = SegmentViolet,
                     icon = Icons.Outlined.Print,
                     enabled = !busy && dispatch.unitCount > 0,
                     modifier = Modifier.weight(0.9f),
@@ -946,7 +946,7 @@ private fun GateDispatchSegmentCard(
             } else {
                 GateQuickActionButton(
                     label = "PODGLĄD",
-                    accent = ChromePlatinum,
+                    accent = SteelAccentHover,
                     modifier = Modifier.weight(1f),
                     onClick = onOpenLoading
                 )
@@ -1301,7 +1301,7 @@ private fun GateCreateDispatchDialog(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
                                         text = del?.let { "${it.kind.name} • ${it.reference} (${it.alley})" } ?: "Dostawa $delId",
-                                        color = ChromePlatinum,
+                                        color = TextPrimary,
                                         fontSize = 10.5.sp,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -1322,7 +1322,7 @@ private fun GateCreateDispatchDialog(
                                 ) {
                                     Text(
                                         text = if (allSelected) "ODZNACZ" else "+ CAŁA DOSTAWA",
-                                        color = if (allSelected) TextPrimary else ChromePlatinum,
+                                        color = if (allSelected) TextSecondary else SteelAccent,
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.ExtraBold
                                     )

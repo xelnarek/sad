@@ -600,14 +600,17 @@ fun ZebraPrinterConfigDialog(
         confirmButton = {
             Button(
                 onClick = { onSaveConfig(currentConfigSnapshot()) },
-                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = com.example.ui.theme.ButtonPrimaryBg,
+                    contentColor = com.example.ui.theme.ButtonPrimaryText
+                ),
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .testTag("zebra_save_config_button")
             ) {
-                Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = com.example.ui.theme.ButtonPrimaryText, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("ZAPISZ", color = OnNeonInk, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
+                Text("ZAPISZ", color = com.example.ui.theme.ButtonPrimaryText, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
             }
         },
         dismissButton = {

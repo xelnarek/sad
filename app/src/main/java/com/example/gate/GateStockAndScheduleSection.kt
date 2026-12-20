@@ -65,7 +65,7 @@ internal fun GateWarehouseStockTable(
     GateSectionCard(
         title = "STANY MAGAZYNOWE CFS (${filteredRows.size})",
         subtitle = "Zestawienie przesyłek w strefach kontenerowych (bez regałów) • ADR, File/HBL, Ilość i Waga sumaryczna",
-        accent = ChromePlatinum
+        accent = SegmentEmerald
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
             val stackControls = maxWidth < 390.dp
@@ -151,7 +151,7 @@ internal fun GateWarehouseStockTable(
                         border = BorderStroke(1.dp, BorderLight),
                         modifier = Modifier.heightIn(min = 48.dp)
                     ) {
-                        Text("WYCZYŚĆ FILTRY", color = ChromePlatinum, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text("WYCZYŚĆ FILTRY", color = SteelAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -224,7 +224,7 @@ internal fun GateWarehouseStockTable(
                         Column(modifier = Modifier.width(136.dp)) {
                             Text(
                                 text = d.reference,
-                                color = ChromePlatinum,
+                                color = TextPrimary,
                                 fontWeight = FontWeight.ExtraBold,
                                 fontSize = 12.sp,
                                 maxLines = 1,
@@ -253,7 +253,7 @@ internal fun GateWarehouseStockTable(
                         // Ilość
                         Text(
                             text = "${d.actualUnits}/${d.plannedUnits}",
-                            color = if (d.actualUnits >= d.plannedUnits && d.plannedUnits > 0) ChromePlatinum else MicroStatusWarning,
+                            color = if (d.actualUnits >= d.plannedUnits && d.plannedUnits > 0) SegmentEmerald else MicroStatusWarning,
                             fontFamily = JetBrainsMonoFontFamily,
                             fontWeight = FontWeight.Bold,
                             fontSize = 11.5.sp,
@@ -278,7 +278,7 @@ internal fun GateWarehouseStockTable(
                                     wSummary.declaredGrossWeightKg != null -> "${formatGateWeightKg(wSummary.declaredGrossWeightKg)} kg"
                                     else -> "--"
                                 },
-                                color = if (wSummary.weighedUnitsCount > 0) ChromePlatinum else TextSecondary,
+                                color = if (wSummary.weighedUnitsCount > 0) SteelAccent else TextSecondary,
                                 fontFamily = JetBrainsMonoFontFamily,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 11.sp
@@ -308,7 +308,7 @@ internal fun GateWarehouseStockTable(
 private fun StockHeaderCell(title: String, width: androidx.compose.ui.unit.Dp) {
     Text(
         text = title,
-        color = ChromePlatinum,
+        color = SteelAccent,
         fontSize = 10.5.sp,
         fontWeight = FontWeight.ExtraBold,
         modifier = Modifier.width(width)
@@ -461,7 +461,7 @@ internal fun GateHourlyMovementSchedule(
                 if (dayOffset != 0) {
                     Text(
                         text = "Wróć do dzisiaj",
-                        color = ChromePlatinum,
+                        color = SteelAccent,
                         fontSize = 10.5.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier
@@ -470,7 +470,7 @@ internal fun GateHourlyMovementSchedule(
                             .padding(horizontal = 8.dp, vertical = 4.dp)
                     )
                 } else {
-                    Text("Dzisiaj • Ruchy: ${movements.size}", color = ChromePlatinum, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Dzisiaj • Ruchy: ${movements.size}", color = SteelAccent, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
             OutlinedButton(
@@ -500,7 +500,7 @@ internal fun GateHourlyMovementSchedule(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(modifier = Modifier.width(106.dp)) {
-                    Text("Godzina / Suma", color = ChromePlatinum, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
+                    Text("Godzina / Suma", color = SteelAccent, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
                 }
                 GATE_SCHEDULE_COLUMNS.forEach { colName ->
                     Box(
@@ -511,7 +511,7 @@ internal fun GateHourlyMovementSchedule(
                     ) {
                         Text(
                             text = colName,
-                            color = if (colName.startsWith("Outbound")) ChromePlatinum else ChromeSilver,
+                            color = if (colName.startsWith("Outbound")) SegmentViolet else SteelAccentHover,
                             fontSize = 10.5.sp,
                             fontWeight = FontWeight.ExtraBold,
                             maxLines = 1
@@ -549,7 +549,7 @@ internal fun GateHourlyMovementSchedule(
                         )
                         Text(
                             text = "Suma: $totalAwiz awiz / $totalPal pal",
-                            color = if (totalAwiz > 0) ChromePlatinum else TextMuted,
+                            color = if (totalAwiz > 0) SegmentEmerald else TextMuted,
                             fontSize = 9.5.sp,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -579,7 +579,7 @@ internal fun GateHourlyMovementSchedule(
                                 cellCards.forEach { card ->
                                     val accent = when {
                                         card.isCompleted -> ChromeSilver
-                                        card.isActive -> ChromePlatinum
+                                        card.isActive -> SegmentEmerald
                                         else -> TextSecondary
                                     }
                                     val cardBg = when {
@@ -588,7 +588,7 @@ internal fun GateHourlyMovementSchedule(
                                         else -> SurfaceInput
                                     }
                                     val cardBorder = when {
-                                        card.isActive -> ChromePlatinum
+                                        card.isActive -> SegmentEmerald
                                         card.isCompleted -> BorderLight
                                         else -> BorderDark
                                     }

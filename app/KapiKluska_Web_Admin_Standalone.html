@@ -62,7 +62,9 @@
                 cyan: '#6B9EC8',
                 emerald: '#3BB273',
                 amber: '#D6983A',
-                purple: '#6B9EC8',
+                purple: '#9B86DB',
+                violet: '#9B86DB',
+                coral: '#E06C6C',
                 rose: '#E06C6C'
               }
             }
@@ -79,11 +81,13 @@
       --wms-canvas: #0B0E12;
       --wms-chrome: #0F1318;
       --wms-s1: #141920;
+      --wms-surface-top: #1A212B;
       --wms-s2: #1B222C;
       --wms-s3: #232C38;
       --wms-border: #26303D;
       --wms-border-overlay: #313E50;
       --wms-border-focus: #465870;
+      --wms-top-edge: rgba(227, 232, 239, 0.16);
       --wms-text: #E3E8EF;
       --wms-text-sec: #97A3B4;
       --wms-text-muted: #8896AA;
@@ -91,15 +95,23 @@
       --wms-accent: #6B9EC8;
       --wms-accent-hover: #82B0D6;
       --wms-on-accent: #0B0E12;
-      --wms-accent-soft: #6B9EC81F;
+      --wms-accent-soft: #6B9EC824;
       --wms-accent-border: #6B9EC866;
       --wms-scrim: #000000A6;
       --wms-ok: #3BB273;
-      --wms-ok-soft: #3BB2731F;
+      --wms-ok-soft: #3BB27324;
+      --wms-ok-border: #3BB27359;
       --wms-warn: #D6983A;
-      --wms-warn-soft: #D6983A1F;
+      --wms-warn-soft: #D6983A24;
+      --wms-warn-border: #D6983A59;
+      --wms-violet: #9B86DB;
+      --wms-violet-soft: #9B86DB24;
+      --wms-violet-border: #9B86DB59;
+      --wms-coral: #E06C6C;
+      --wms-coral-soft: #E06C6C24;
+      --wms-coral-border: #E06C6C59;
       --wms-err: #E06C6C;
-      --wms-err-soft: #E06C6C1F;
+      --wms-err-soft: #E06C6C24;
       /* Legacy aliases mapped to Obsidian Steel */
       --wms-bg: #0B0E12;
       --wms-panel: #141920;
@@ -163,27 +175,30 @@
       transition: background-color 5000s ease-in-out 0s;
     }
 
-    /* Obsidian Steel Flat Surfaces (zero shadow, zero blur, zero glow) */
+    /* Obsidian Steel Layered Surfaces (subtle vertical gradient + top specular edge, zero blur/drop-shadow) */
     .glass-panel {
-      background-color: var(--wms-s1);
+      background: linear-gradient(180deg, var(--wms-surface-top) 0%, var(--wms-s1) 100%);
       color: var(--wms-text-sec);
       border: 1px solid var(--wms-border);
+      border-top-color: var(--wms-top-edge);
       box-shadow: none;
       backdrop-filter: none;
     }
     .glass-card {
-      background-color: var(--wms-s1);
+      background: linear-gradient(180deg, var(--wms-surface-top) 0%, var(--wms-s1) 100%);
       color: var(--wms-text-sec);
       border: 1px solid var(--wms-border);
+      border-top-color: var(--wms-top-edge);
       box-shadow: none;
       backdrop-filter: none;
     }
     .glass-card-hover {
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
     .glass-card-hover:hover {
-      background-color: var(--wms-s2);
+      background: linear-gradient(180deg, #212A36 0%, #171E27 100%);
       border-color: var(--wms-border-overlay);
+      border-top-color: rgba(227, 232, 239, 0.24);
       box-shadow: none;
       transform: none;
     }
@@ -289,6 +304,9 @@
     }
     #app > nav::-webkit-scrollbar { display: none; }
     #app > nav .tab-btn {
+      --tab-accent: var(--wms-accent);
+      --tab-soft: var(--wms-accent-soft);
+      --tab-border: var(--wms-accent-border);
       flex: 0 0 auto;
       min-height: 44px;
       border-radius: 10px;
@@ -298,15 +316,35 @@
       font-weight: 600;
       position: relative;
     }
+    #app > nav .tab-btn[data-tab="view-gate"] {
+      --tab-accent: var(--wms-warn);
+      --tab-soft: var(--wms-warn-soft);
+      --tab-border: var(--wms-warn-border);
+    }
+    #app > nav .tab-btn[data-tab="view-analytics"] {
+      --tab-accent: var(--wms-violet);
+      --tab-soft: var(--wms-violet-soft);
+      --tab-border: var(--wms-violet-border);
+    }
+    #app > nav .tab-btn[data-tab="view-audit"] {
+      --tab-accent: var(--wms-ok);
+      --tab-soft: var(--wms-ok-soft);
+      --tab-border: var(--wms-ok-border);
+    }
+    #app > nav .tab-btn[data-tab="view-leaderboard"] {
+      --tab-accent: var(--wms-warn);
+      --tab-soft: var(--wms-warn-soft);
+      --tab-border: var(--wms-warn-border);
+    }
     #app > nav .tab-btn:hover {
       background-color: var(--wms-s2) !important;
       color: var(--wms-text) !important;
     }
     #app > nav .tab-btn.active,
     #app > nav .tab-btn[aria-selected="true"] {
-      background-color: var(--wms-s2) !important;
+      background-color: var(--tab-soft) !important;
       color: var(--wms-text) !important;
-      border-color: var(--wms-accent-border) !important;
+      border-color: var(--tab-border) !important;
     }
     #app > nav .tab-btn.active::after,
     #app > nav .tab-btn[aria-selected="true"]::after {
@@ -315,12 +353,12 @@
       left: 10px;
       right: 10px;
       bottom: 0;
-      height: 2px;
+      height: 2.5px;
       border-radius: 2px 2px 0 0;
-      background-color: var(--wms-accent);
+      background-color: var(--tab-accent);
     }
     #app > nav .tab-btn.active svg {
-      color: var(--wms-accent) !important;
+      color: var(--tab-accent) !important;
     }
 
     /* Filter Chips & Secondary Action Buttons */
@@ -331,12 +369,36 @@
     #app > main #open-protocol-btn,
     #app > main #export-csv-btn,
     #app > main #export-json-btn {
+      --chip-accent: var(--wms-accent);
+      --chip-soft: var(--wms-accent-soft);
       min-height: 44px;
       border-radius: 8px;
       background-color: var(--wms-s1);
       color: var(--wms-text-sec);
       border: 1px solid var(--wms-border);
       font-weight: 600;
+    }
+    #app > main .filter-status-chip[data-filter-status="ZOSTAJE"],
+    #app > main .filter-sector-chip[data-filter-sector="PATON"],
+    #app > main .filter-carrier-chip[data-filter-carrier="MULTI"] {
+      --chip-accent: var(--wms-ok);
+      --chip-soft: var(--wms-ok-soft);
+    }
+    #app > main .filter-status-chip[data-filter-status="OCZEKIWANIE"],
+    #app > main .filter-sector-chip[data-filter-sector="INNE"],
+    #app > main .filter-carrier-chip[data-filter-carrier="DHL"] {
+      --chip-accent: var(--wms-warn);
+      --chip-soft: var(--wms-warn-soft);
+    }
+    #app > main .filter-status-chip[data-filter-status="WYDANE"],
+    #app > main .filter-sector-chip[data-filter-sector="B10"],
+    #app > main .filter-carrier-chip[data-filter-carrier="FEDEX"] {
+      --chip-accent: var(--wms-violet);
+      --chip-soft: var(--wms-violet-soft);
+    }
+    #app > main .filter-sector-chip[data-filter-sector="WC"] {
+      --chip-accent: var(--wms-coral);
+      --chip-soft: var(--wms-coral-soft);
     }
     #app > main .filter-status-chip:hover,
     #app > main .filter-sector-chip:hover,
@@ -352,32 +414,58 @@
     #app > main .filter-status-chip.active,
     #app > main .filter-sector-chip.active,
     #app > main .filter-carrier-chip.active {
-      background-color: var(--wms-s2) !important;
+      background-color: var(--chip-soft) !important;
       color: var(--wms-text) !important;
-      border: 1.5px solid var(--wms-accent) !important;
+      border: 1.5px solid var(--chip-accent) !important;
     }
 
-    /* Gate Sub-navigation */
+    /* Gate Sub-navigation (5 semantic accents synced with Android Gate CFS) */
     #app > main .gate-sub-btn {
+      --sub-accent: var(--wms-accent);
+      --sub-soft: var(--wms-accent-soft);
+      --sub-border: var(--wms-accent-border);
       min-height: 44px;
       border-radius: 10px;
       background-color: var(--wms-s1);
       color: var(--wms-text-sec) !important;
       border: 1px solid var(--wms-border);
     }
+    #app > main .gate-sub-btn[data-gate-sub="deliveries"] {
+      --sub-accent: var(--wms-ok);
+      --sub-soft: var(--wms-ok-soft);
+      --sub-border: var(--wms-ok-border);
+    }
+    #app > main .gate-sub-btn[data-gate-sub="dispatches"] {
+      --sub-accent: var(--wms-violet);
+      --sub-soft: var(--wms-violet-soft);
+      --sub-border: var(--wms-violet-border);
+    }
+    #app > main .gate-sub-btn[data-gate-sub="units"] {
+      --sub-accent: var(--wms-warn);
+      --sub-soft: var(--wms-warn-soft);
+      --sub-border: var(--wms-warn-border);
+    }
+    #app > main .gate-sub-btn[data-gate-sub="photos"] {
+      --sub-accent: var(--wms-coral);
+      --sub-soft: var(--wms-coral-soft);
+      --sub-border: var(--wms-coral-border);
+    }
     #app > main .gate-sub-btn:hover {
       background-color: var(--wms-s3);
       color: var(--wms-text) !important;
     }
     #app > main .gate-sub-btn.active {
-      background-color: var(--wms-s2) !important;
+      background-color: var(--sub-soft) !important;
       color: var(--wms-text) !important;
-      border: 1.5px solid var(--wms-accent) !important;
+      border: 1.5px solid var(--sub-accent) !important;
+    }
+    #app > main .gate-sub-btn.active svg {
+      color: var(--sub-accent) !important;
     }
     #app > main .gate-sub-btn.active span[id^="sub-"] {
-      background-color: var(--wms-accent-soft) !important;
-      color: var(--wms-accent) !important;
-      border: 1px solid var(--wms-accent-border);
+      background-color: var(--sub-soft) !important;
+      color: var(--sub-accent) !important;
+      border: 1px solid var(--sub-border);
     }
 
     /* Primary Button (#6B9EC8 bg / #0B0E12 text, Sentence case) */
@@ -449,15 +537,17 @@
     :is(.glass-panel, .glass-card, #bulk-toolbar) .text-amber-400 { color: var(--wms-warn); }
     :is(.glass-panel, .glass-card, #bulk-toolbar) .text-rose-300,
     :is(.glass-panel, .glass-card, #bulk-toolbar) .text-rose-400,
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-red-400 { color: var(--wms-err); }
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-red-400,
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-pink-300,
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-pink-400 { color: var(--wms-coral); }
     :is(.glass-panel, .glass-card, #bulk-toolbar) .text-blue-300,
     :is(.glass-panel, .glass-card, #bulk-toolbar) .text-blue-400,
     :is(.glass-panel, .glass-card, #bulk-toolbar) .text-cyan-300,
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-cyan-400,
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-cyan-400 { color: var(--wms-accent); }
     :is(.glass-panel, .glass-card, #bulk-toolbar) .text-indigo-300,
     :is(.glass-panel, .glass-card, #bulk-toolbar) .text-indigo-400,
     :is(.glass-panel, .glass-card, #bulk-toolbar) .text-purple-300,
-    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-purple-400 { color: var(--wms-accent); }
+    :is(.glass-panel, .glass-card, #bulk-toolbar) .text-purple-400 { color: var(--wms-violet); }
     :is(.glass-panel, .glass-card) table thead {
       background-color: var(--wms-chrome);
       color: var(--wms-text-muted);
@@ -777,10 +867,10 @@
         <!-- KPI METRICS GRID -->
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2.5 lg:gap-3">
           <!-- Total -->
-          <div class="glass-card glass-card-hover rounded-[14px] p-4">
+          <div class="glass-card glass-card-hover rounded-[14px] p-4 border-t-2 border-t-[#6B9EC8]">
             <div class="flex items-center justify-between text-[#8896AA] text-[11px] font-medium uppercase tracking-[0.08em]">
               <span>Wszystkie</span>
-              <span class="w-8 h-8 rounded-lg bg-[#1B222C] border border-[#26303D] flex items-center justify-center shrink-0">
+              <span class="w-8 h-8 rounded-lg bg-[#6B9EC8]/15 border border-[#6B9EC8]/35 flex items-center justify-center shrink-0">
                 <i data-lucide="layers" class="w-[18px] h-[18px] text-[#6B9EC8]"></i>
               </span>
             </div>
@@ -789,10 +879,10 @@
           </div>
 
           <!-- Zostaje (Magazyn) -->
-          <div class="glass-card glass-card-hover rounded-[14px] p-4">
+          <div class="glass-card glass-card-hover rounded-[14px] p-4 border-t-2 border-t-[#3BB273]">
             <div class="flex items-center justify-between text-[#8896AA] text-[11px] font-medium uppercase tracking-[0.08em]">
               <span>Na magazynie</span>
-              <span class="w-8 h-8 rounded-lg bg-[#1B222C] border border-[#26303D] flex items-center justify-center shrink-0">
+              <span class="w-8 h-8 rounded-lg bg-[#3BB273]/15 border border-[#3BB273]/35 flex items-center justify-center shrink-0">
                 <i data-lucide="warehouse" class="w-[18px] h-[18px] text-[#3BB273]"></i>
               </span>
             </div>
@@ -801,10 +891,10 @@
           </div>
 
           <!-- Oczekiwanie -->
-          <div class="glass-card glass-card-hover rounded-[14px] p-4">
+          <div class="glass-card glass-card-hover rounded-[14px] p-4 border-t-2 border-t-[#D6983A]">
             <div class="flex items-center justify-between text-[#8896AA] text-[11px] font-medium uppercase tracking-[0.08em]">
               <span>Oczekujące</span>
-              <span class="w-8 h-8 rounded-lg bg-[#1B222C] border border-[#26303D] flex items-center justify-center shrink-0">
+              <span class="w-8 h-8 rounded-lg bg-[#D6983A]/15 border border-[#D6983A]/35 flex items-center justify-center shrink-0">
                 <i data-lucide="clock" class="w-[18px] h-[18px] text-[#D6983A]"></i>
               </span>
             </div>
@@ -813,23 +903,23 @@
           </div>
 
           <!-- Wydane -->
-          <div class="glass-card glass-card-hover rounded-[14px] p-4">
+          <div class="glass-card glass-card-hover rounded-[14px] p-4 border-t-2 border-t-[#9B86DB]">
             <div class="flex items-center justify-between text-[#8896AA] text-[11px] font-medium uppercase tracking-[0.08em]">
               <span>Wydane</span>
-              <span class="w-8 h-8 rounded-lg bg-[#1B222C] border border-[#26303D] flex items-center justify-center shrink-0">
-                <i data-lucide="truck" class="w-[18px] h-[18px] text-[#6B9EC8]"></i>
+              <span class="w-8 h-8 rounded-lg bg-[#9B86DB]/15 border border-[#9B86DB]/35 flex items-center justify-center shrink-0">
+                <i data-lucide="truck" class="w-[18px] h-[18px] text-[#9B86DB]"></i>
               </span>
             </div>
             <div id="stat-dispatched" class="text-[28px] leading-tight font-semibold font-mono text-[#E3E8EF] mt-2 tabular-nums">0</div>
-            <div class="text-[12px] text-[#8896AA] mt-1">Wydane kurierom</div>
+            <div class="text-[12px] text-[#8896AA] mt-1 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#9B86DB]"></span>Wydane kurierom</div>
           </div>
 
           <!-- Suma Colli -->
-          <div class="glass-card glass-card-hover rounded-[14px] p-4">
+          <div class="glass-card glass-card-hover rounded-[14px] p-4 border-t-2 border-t-[#6B9EC8]">
             <div class="flex items-center justify-between text-[#8896AA] text-[11px] font-medium uppercase tracking-[0.08em]">
               <span>Suma colli</span>
-              <span class="w-8 h-8 rounded-lg bg-[#1B222C] border border-[#26303D] flex items-center justify-center shrink-0">
-                <i data-lucide="boxes" class="w-[18px] h-[18px] text-[#97A3B4]"></i>
+              <span class="w-8 h-8 rounded-lg bg-[#6B9EC8]/15 border border-[#6B9EC8]/35 flex items-center justify-center shrink-0">
+                <i data-lucide="boxes" class="w-[18px] h-[18px] text-[#6B9EC8]"></i>
               </span>
             </div>
             <div id="sum-colli-val" class="text-[28px] leading-tight font-semibold font-mono text-[#E3E8EF] mt-2 tabular-nums">0</div>
@@ -837,11 +927,11 @@
           </div>
 
           <!-- Suma Wagi -->
-          <div class="glass-card glass-card-hover rounded-[14px] p-4">
+          <div class="glass-card glass-card-hover rounded-[14px] p-4 border-t-2 border-t-[#E06C6C]">
             <div class="flex items-center justify-between text-[#8896AA] text-[11px] font-medium uppercase tracking-[0.08em]">
               <span>Masa towaru</span>
-              <span class="w-8 h-8 rounded-lg bg-[#1B222C] border border-[#26303D] flex items-center justify-center shrink-0">
-                <i data-lucide="scale" class="w-[18px] h-[18px] text-[#97A3B4]"></i>
+              <span class="w-8 h-8 rounded-lg bg-[#E06C6C]/15 border border-[#E06C6C]/35 flex items-center justify-center shrink-0">
+                <i data-lucide="scale" class="w-[18px] h-[18px] text-[#E06C6C]"></i>
               </span>
             </div>
             <div id="sum-weight-val" class="text-[28px] leading-tight font-semibold font-mono text-[#E3E8EF] mt-2 tabular-nums">0 kg</div>
@@ -853,56 +943,58 @@
         <div class="glass-panel rounded-[14px] p-4">
           <div class="flex items-center justify-between mb-3.5">
             <div class="flex items-center gap-2">
-              <i data-lucide="map-pin" class="w-4 h-4 text-[#8896AA]"></i>
+              <span class="w-7 h-7 rounded-lg bg-[#6B9EC8]/15 border border-[#6B9EC8]/30 flex items-center justify-center">
+                <i data-lucide="map-pin" class="w-4 h-4 text-[#6B9EC8]"></i>
+              </span>
               <h2 class="text-[15px] font-semibold text-[#E3E8EF]">Obłożenie sektorów magazynu</h2>
             </div>
             <div class="text-xs text-[#8896AA]">
-              Realizacja: <strong id="progress-percent" class="text-[#E3E8EF] font-mono font-semibold tabular-nums">0%</strong>
+              Realizacja: <strong id="progress-percent" class="text-[#3BB273] font-mono font-semibold tabular-nums">0%</strong>
             </div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <!-- PATON -->
-            <div class="p-3 rounded-[10px] bg-[#1B222C] border border-[#26303D]">
-              <div class="flex justify-between text-xs font-semibold mb-2">
-                <span class="text-[#97A3B4]">PATON</span>
+            <!-- PATON (Szmaragd) -->
+            <div class="p-3 rounded-[10px] bg-[#1B222C] border border-[#26303D] border-t-2 border-t-[#3BB273]">
+              <div class="flex justify-between items-center text-xs font-semibold mb-2">
+                <span class="text-[#3BB273] flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#3BB273]"></span>PATON</span>
                 <span id="count-sec-paton" class="font-mono text-[#E3E8EF] tabular-nums">0</span>
               </div>
-              <div class="w-full h-1 rounded-full bg-[#232C38] overflow-hidden">
-                <div id="bar-sec-paton" class="h-full bg-[#6B9EC8] rounded-full transition-all duration-300" style="width: 0%"></div>
+              <div class="w-full h-1.5 rounded-full bg-[#232C38] overflow-hidden">
+                <div id="bar-sec-paton" class="h-full bg-[#3BB273] rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
             </div>
 
-            <!-- B25 -->
-            <div class="p-3 rounded-[10px] bg-[#1B222C] border border-[#26303D]">
-              <div class="flex justify-between text-xs font-semibold mb-2">
-                <span class="text-[#97A3B4]">B25</span>
+            <!-- B25 (Stalowy błękit) -->
+            <div class="p-3 rounded-[10px] bg-[#1B222C] border border-[#26303D] border-t-2 border-t-[#6B9EC8]">
+              <div class="flex justify-between items-center text-xs font-semibold mb-2">
+                <span class="text-[#6B9EC8] flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#6B9EC8]"></span>B25</span>
                 <span id="count-sec-b25" class="font-mono text-[#E3E8EF] tabular-nums">0</span>
               </div>
-              <div class="w-full h-1 rounded-full bg-[#232C38] overflow-hidden">
+              <div class="w-full h-1.5 rounded-full bg-[#232C38] overflow-hidden">
                 <div id="bar-sec-b25" class="h-full bg-[#6B9EC8] rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
             </div>
 
-            <!-- B10 -->
-            <div class="p-3 rounded-[10px] bg-[#1B222C] border border-[#26303D]">
-              <div class="flex justify-between text-xs font-semibold mb-2">
-                <span class="text-[#97A3B4]">B10</span>
+            <!-- B10 (Fiolet ametystowy) -->
+            <div class="p-3 rounded-[10px] bg-[#1B222C] border border-[#26303D] border-t-2 border-t-[#9B86DB]">
+              <div class="flex justify-between items-center text-xs font-semibold mb-2">
+                <span class="text-[#9B86DB] flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#9B86DB]"></span>B10</span>
                 <span id="count-sec-b10" class="font-mono text-[#E3E8EF] tabular-nums">0</span>
               </div>
-              <div class="w-full h-1 rounded-full bg-[#232C38] overflow-hidden">
-                <div id="bar-sec-b10" class="h-full bg-[#6B9EC8] rounded-full transition-all duration-300" style="width: 0%"></div>
+              <div class="w-full h-1.5 rounded-full bg-[#232C38] overflow-hidden">
+                <div id="bar-sec-b10" class="h-full bg-[#9B86DB] rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
             </div>
 
-            <!-- WC -->
-            <div class="p-3 rounded-[10px] bg-[#1B222C] border border-[#26303D]">
-              <div class="flex justify-between text-xs font-semibold mb-2">
-                <span class="text-[#97A3B4]">WC</span>
+            <!-- WC (Koral) -->
+            <div class="p-3 rounded-[10px] bg-[#1B222C] border border-[#26303D] border-t-2 border-t-[#E06C6C]">
+              <div class="flex justify-between items-center text-xs font-semibold mb-2">
+                <span class="text-[#E06C6C] flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#E06C6C]"></span>WC</span>
                 <span id="count-sec-wc" class="font-mono text-[#E3E8EF] tabular-nums">0</span>
               </div>
-              <div class="w-full h-1 rounded-full bg-[#232C38] overflow-hidden">
-                <div id="bar-sec-wc" class="h-full bg-[#6B9EC8] rounded-full transition-all duration-300" style="width: 0%"></div>
+              <div class="w-full h-1.5 rounded-full bg-[#232C38] overflow-hidden">
+                <div id="bar-sec-wc" class="h-full bg-[#E06C6C] rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
             </div>
           </div>
@@ -924,16 +1016,16 @@
           <div class="flex flex-wrap items-center gap-2 py-1">
             <!-- Status Filters -->
             <div class="flex items-center gap-1.5 overflow-x-auto">
-              <button data-filter-status="ALL" class="filter-status-chip active px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-md">
+              <button data-filter-status="ALL" class="filter-status-chip active px-3 py-1.5 rounded-lg text-xs font-bold transition">
                 Wszystkie (<span id="chip-count-all">0</span>)
               </button>
-              <button data-filter-status="ZOSTAJE" class="filter-status-chip px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-850 hover:bg-slate-800 text-slate-300 border border-white/5">
+              <button data-filter-status="ZOSTAJE" class="filter-status-chip px-3 py-1.5 rounded-lg text-xs font-bold transition">
                 Zostaje (<span id="chip-count-stay">0</span>)
               </button>
-              <button data-filter-status="OCZEKIWANIE" class="filter-status-chip px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-850 hover:bg-slate-800 text-slate-300 border border-white/5">
+              <button data-filter-status="OCZEKIWANIE" class="filter-status-chip px-3 py-1.5 rounded-lg text-xs font-bold transition">
                 Oczekujące (<span id="chip-count-pending">0</span>)
               </button>
-              <button data-filter-status="WYDANE" class="filter-status-chip px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-850 hover:bg-slate-800 text-slate-300 border border-white/5">
+              <button data-filter-status="WYDANE" class="filter-status-chip px-3 py-1.5 rounded-lg text-xs font-bold transition">
                 Wydane (<span id="chip-count-dispatched">0</span>)
               </button>
             </div>
@@ -943,22 +1035,22 @@
 
             <!-- Sector Filters -->
             <div class="flex items-center gap-1.5 overflow-x-auto">
-              <button data-filter-sector="ALL" class="filter-sector-chip active px-2.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-600 text-white shadow-md">
+              <button data-filter-sector="ALL" class="filter-sector-chip active px-2.5 py-1.5 rounded-lg text-xs font-bold transition">
                 Wszystkie Sektory
               </button>
-              <button data-filter-sector="PATON" class="filter-sector-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian-850 hover:bg-slate-800 text-blue-400 border border-white/5">
+              <button data-filter-sector="PATON" class="filter-sector-chip px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#3BB273] transition">
                 PATON
               </button>
-              <button data-filter-sector="B25" class="filter-sector-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian-850 hover:bg-slate-800 text-indigo-400 border border-white/5">
+              <button data-filter-sector="B25" class="filter-sector-chip px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#6B9EC8] transition">
                 B25
               </button>
-              <button data-filter-sector="B10" class="filter-sector-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian-850 hover:bg-slate-800 text-purple-400 border border-white/5">
+              <button data-filter-sector="B10" class="filter-sector-chip px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#9B86DB] transition">
                 B10
               </button>
-              <button data-filter-sector="WC" class="filter-sector-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian-850 hover:bg-slate-800 text-emerald-400 border border-white/5">
+              <button data-filter-sector="WC" class="filter-sector-chip px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#E06C6C] transition">
                 WC
               </button>
-              <button data-filter-sector="INNE" class="filter-sector-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian-850 hover:bg-slate-800 text-amber-400 border border-white/5">
+              <button data-filter-sector="INNE" class="filter-sector-chip px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#D6983A] transition">
                 INNE
               </button>
             </div>
@@ -968,39 +1060,39 @@
 
             <!-- Commercial Carrier & Multi-Colli Filters -->
             <div class="flex items-center gap-1.5 overflow-x-auto">
-              <button data-filter-carrier="ALL" class="filter-carrier-chip active px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-md">
+              <button data-filter-carrier="ALL" class="filter-carrier-chip active px-2.5 py-1.5 rounded-lg text-xs font-bold transition">
                 Wszyscy Kurierzy
               </button>
-              <button data-filter-carrier="DHL" class="filter-carrier-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian-850 hover:bg-slate-800 text-amber-400 border border-white/5">
-                🟡 DHL
+              <button data-filter-carrier="DHL" class="filter-carrier-chip px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#D6983A] transition">
+                DHL
               </button>
-              <button data-filter-carrier="FEDEX" class="filter-carrier-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian-850 hover:bg-slate-800 text-blue-400 border border-white/5">
-                🔵 FEDEX
+              <button data-filter-carrier="FEDEX" class="filter-carrier-chip px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#9B86DB] transition">
+                FEDEX
               </button>
-              <button data-filter-carrier="MULTI" class="filter-carrier-chip px-2.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian-850 hover:bg-slate-800 text-purple-400 border border-white/5">
-                📦 Wielopaczki
+              <button data-filter-carrier="MULTI" class="filter-carrier-chip px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#3BB273] transition">
+                Wielopaczki
               </button>
             </div>
           </div>
 
           <!-- Quick Modals Buttons -->
           <div class="flex items-center gap-2">
-            <button id="open-add-modal-btn" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-[0_0_15px_rgba(37,99,235,0.4)] transition flex items-center gap-1.5">
+            <button id="open-add-modal-btn" class="px-3.5 py-2.5 rounded-[10px] bg-[#6B9EC8] hover:bg-[#82B0D6] text-[#0B0E12] text-xs font-semibold transition flex items-center gap-1.5">
               <i data-lucide="plus-circle" class="w-4 h-4"></i>
               <span>Nowa Paczka</span>
             </button>
-            <button id="open-staging-btn" class="px-3.5 py-2.5 rounded-xl bg-obsidian-850 hover:bg-slate-800 text-cyan-400 border border-cyan-500/30 text-xs font-bold transition flex items-center gap-1.5">
+            <button id="open-staging-btn" class="px-3.5 py-2.5 rounded-[10px] bg-[#1B222C] hover:bg-[#232C38] text-[#6B9EC8] border border-[#6B9EC8]/35 text-xs font-semibold transition flex items-center gap-1.5">
               <i data-lucide="file-up" class="w-4 h-4"></i>
               <span>Import Listy</span>
             </button>
-            <button id="open-protocol-btn" class="px-3.5 py-2.5 rounded-xl bg-obsidian-850 hover:bg-slate-800 text-purple-400 border border-purple-500/30 text-xs font-bold transition flex items-center gap-1.5">
+            <button id="open-protocol-btn" class="px-3.5 py-2.5 rounded-[10px] bg-[#1B222C] hover:bg-[#232C38] text-[#9B86DB] border border-[#9B86DB]/35 text-xs font-semibold transition flex items-center gap-1.5">
               <i data-lucide="printer" class="w-4 h-4"></i>
               <span>Protokół A4</span>
             </button>
-            <button id="export-csv-btn" class="p-2.5 rounded-xl bg-obsidian-850 hover:bg-slate-800 text-emerald-400 border border-emerald-500/30 text-xs font-bold transition" title="Eksportuj do CSV">
+            <button id="export-csv-btn" class="p-2.5 rounded-[10px] bg-[#1B222C] hover:bg-[#232C38] text-[#3BB273] border border-[#3BB273]/35 text-xs font-semibold transition" title="Eksportuj do CSV">
               <i data-lucide="download" class="w-4 h-4"></i>
             </button>
-            <button id="export-json-btn" class="p-2.5 rounded-xl bg-obsidian-850 hover:bg-slate-800 text-cyan-400 border border-cyan-500/30 text-xs font-bold transition" title="Eksportuj do JSON (Kopia WMS)">
+            <button id="export-json-btn" class="p-2.5 rounded-[10px] bg-[#1B222C] hover:bg-[#232C38] text-[#D6983A] border border-[#D6983A]/35 text-xs font-semibold transition" title="Eksportuj do JSON (Kopia WMS)">
               <i data-lucide="file-code" class="w-4 h-4"></i>
             </button>
           </div>
@@ -1180,57 +1272,57 @@
 
         <!-- KPI Strip -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          <div class="glass-card rounded-xl p-3 border border-white/10">
+          <div class="glass-card glass-card-hover rounded-xl p-3 border border-white/10 border-t-2 border-t-[#6B9EC8]">
             <span class="text-[11px] text-slate-400 font-semibold block">Otwarte Dostawy</span>
             <div class="flex items-baseline gap-1 mt-1">
-              <span id="gate-kpi-open-del" class="text-xl font-mono font-extrabold text-blue-400">0</span>
+              <span id="gate-kpi-open-del" class="text-xl font-mono font-extrabold text-[#6B9EC8]">0</span>
               <span id="gate-kpi-closed-del" class="text-xs font-mono text-slate-500">/ 0 zamkn.</span>
             </div>
-            <span id="gate-kpi-sla-badge" class="text-[10px] font-bold text-emerald-400 mt-0.5 block">SLA 100% na czas</span>
+            <span id="gate-kpi-sla-badge" class="text-[10px] font-bold text-[#3BB273] mt-0.5 block">SLA 100% na czas</span>
           </div>
 
-          <div class="glass-card rounded-xl p-3 border border-white/10">
+          <div class="glass-card glass-card-hover rounded-xl p-3 border border-white/10 border-t-2 border-t-[#D6983A]">
             <span class="text-[11px] text-slate-400 font-semibold block">Bufor E-Brama (Staging)</span>
             <div class="flex items-baseline gap-1 mt-1">
-              <span id="gate-kpi-staging-units" class="text-xl font-mono font-extrabold text-amber-400">0</span>
+              <span id="gate-kpi-staging-units" class="text-xl font-mono font-extrabold text-[#D6983A]">0</span>
               <span class="text-xs font-mono text-slate-400">jednostek</span>
             </div>
-            <span id="gate-kpi-blocked-units" class="text-[10px] font-bold text-rose-400 mt-0.5 block">0 kwarantanna</span>
+            <span id="gate-kpi-blocked-units" class="text-[10px] font-bold text-[#E06C6C] mt-0.5 block">0 kwarantanna</span>
           </div>
 
-          <div class="glass-card rounded-xl p-3 border border-white/10">
+          <div class="glass-card glass-card-hover rounded-xl p-3 border border-white/10 border-t-2 border-t-[#9B86DB]">
             <span class="text-[11px] text-slate-400 font-semibold block">Wydania TIR / Kontenery</span>
             <div class="flex items-baseline gap-1 mt-1">
-              <span id="gate-kpi-open-disp" class="text-xl font-mono font-extrabold text-purple-400">0</span>
+              <span id="gate-kpi-open-disp" class="text-xl font-mono font-extrabold text-[#9B86DB]">0</span>
               <span id="gate-kpi-disp-loaded" class="text-xs font-mono text-slate-400">w toku</span>
             </div>
             <span id="gate-kpi-disp-weight" class="text-[10px] font-mono text-slate-400 mt-0.5 block">0 kg załad.</span>
           </div>
 
-          <div class="glass-card rounded-xl p-3 border border-white/10">
+          <div class="glass-card glass-card-hover rounded-xl p-3 border border-white/10 border-t-2 border-t-[#3BB273]">
             <span class="text-[11px] text-slate-400 font-semibold block">Transporty na Bramie</span>
             <div class="flex items-baseline gap-1 mt-1">
-              <span id="gate-kpi-active-transports" class="text-xl font-mono font-extrabold text-emerald-400">0</span>
+              <span id="gate-kpi-active-transports" class="text-xl font-mono font-extrabold text-[#3BB273]">0</span>
               <span class="text-xs font-mono text-slate-400">na terenie</span>
             </div>
             <span id="gate-kpi-avg-dwell" class="text-[10px] font-bold text-slate-400 mt-0.5 block">Śr. dwell: 0 min</span>
           </div>
 
-          <div class="glass-card rounded-xl p-3 border border-white/10">
+          <div class="glass-card glass-card-hover rounded-xl p-3 border border-white/10 border-t-2 border-t-[#6B9EC8]">
             <span class="text-[11px] text-slate-400 font-semibold block">Wskaźnik Devanning</span>
             <div class="flex items-baseline gap-1 mt-1">
-              <span id="gate-kpi-devanning-pct" class="text-xl font-mono font-extrabold text-cyan-400">0%</span>
+              <span id="gate-kpi-devanning-pct" class="text-xl font-mono font-extrabold text-[#6B9EC8]">0%</span>
             </div>
             <span id="gate-kpi-devanning-ratio" class="text-[10px] font-mono text-slate-400 mt-0.5 block">0 / 0 rozładowano</span>
           </div>
 
-          <div class="glass-card rounded-xl p-3 border border-white/10">
+          <div class="glass-card glass-card-hover rounded-xl p-3 border border-white/10 border-t-2 border-t-[#E06C6C]">
             <span class="text-[11px] text-slate-400 font-semibold block">Zdjęcia Dowodowe Gate</span>
             <div class="flex items-baseline gap-1 mt-1">
-              <span id="gate-kpi-photos-count" class="text-xl font-mono font-extrabold text-pink-400">0</span>
+              <span id="gate-kpi-photos-count" class="text-xl font-mono font-extrabold text-[#E06C6C]">0</span>
               <span class="text-xs font-mono text-slate-400">plików</span>
             </div>
-            <span id="gate-kpi-sync-pending" class="text-[10px] font-bold text-amber-400 mt-0.5 block">0 do wysłania</span>
+            <span id="gate-kpi-sync-pending" class="text-[10px] font-bold text-[#D6983A] mt-0.5 block">0 do wysłania</span>
           </div>
         </div>
 
@@ -1398,13 +1490,13 @@
       <div id="tab-view-t1" class="tab-content hidden space-y-6">
         <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-lg bg-[#1B222C] flex items-center justify-center border border-[#26303D]">
-              <i data-lucide="file-check-2" class="w-5 h-5 text-white"></i>
+            <div class="w-9 h-9 rounded-lg bg-[#6B9EC8]/15 flex items-center justify-center border border-[#6B9EC8]/35">
+              <i data-lucide="file-check-2" class="w-5 h-5 text-[#6B9EC8]"></i>
             </div>
             <div>
               <h2 class="text-base font-extrabold text-white flex items-center gap-2">
                 <span>Rejestr Zgłoszeń Celnych T1 / MRN</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-mono">KK-NST</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#6B9EC8]/15 text-[#6B9EC8] border border-[#6B9EC8]/35 font-mono">KK-NST</span>
               </h2>
               <p class="text-xs text-slate-400">Ewidencja dokumentów celnych, statusów paczek (W MAGAZYNIE / WYDANA) i synchronizacji</p>
             </div>
@@ -1413,34 +1505,34 @@
           <div class="flex items-center gap-2">
             <button id="t1-open-add-btn" class="px-3.5 py-2 rounded-[10px] bg-[#6B9EC8] hover:bg-[#82B0D6] text-[#0B0E12] text-xs font-semibold transition flex items-center gap-1.5">
               <i data-lucide="plus-circle" class="w-4 h-4"></i>
-              <span>+ Nowe Zgłoszenie T1/MRN</span>
+              <span>Nowe Zgłoszenie T1/MRN</span>
             </button>
-            <button id="t1-refresh-btn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-xs font-bold transition" title="Odśwież rejestr T1">
-              <i data-lucide="refresh-cw" class="w-4 h-4 text-cyan-400"></i>
+            <button id="t1-refresh-btn" class="p-2.5 rounded-[10px] bg-[#1B222C] hover:bg-[#232C38] text-[#6B9EC8] border border-[#6B9EC8]/35 text-xs font-bold transition" title="Odśwież rejestr T1">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
 
         <!-- T1 Stats Strip -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="glass-card rounded-xl p-3 border border-white/10">
+          <div class="glass-card glass-card-hover rounded-xl p-3 border border-white/10 border-t-2 border-t-[#6B9EC8]">
             <span class="text-[11px] text-slate-400 font-semibold block">Zgłoszenia Dokumentowe</span>
             <span id="t1-stat-doc-count" class="text-xl font-mono font-extrabold text-white mt-1 block">0</span>
             <span class="text-[10px] text-slate-500">dokumentów celnych</span>
           </div>
-          <div class="glass-card rounded-xl p-3 border border-white/10">
+          <div class="glass-card glass-card-hover rounded-xl p-3 border border-white/10 border-t-2 border-t-[#3BB273]">
             <span class="text-[11px] text-slate-400 font-semibold block">Paczki W MAGAZYNIE</span>
-            <span id="t1-stat-in-stock" class="text-xl font-mono font-extrabold text-emerald-400 mt-1 block">0</span>
-            <span class="text-[10px] text-emerald-500 font-semibold">Pod nadzorem celnym</span>
+            <span id="t1-stat-in-stock" class="text-xl font-mono font-extrabold text-[#3BB273] mt-1 block">0</span>
+            <span class="text-[10px] text-[#3BB273] font-semibold">Pod nadzorem celnym</span>
           </div>
-          <div class="glass-card rounded-xl p-3 border border-white/10">
+          <div class="glass-card glass-card-hover rounded-xl p-3 border border-white/10 border-t-2 border-t-[#9B86DB]">
             <span class="text-[11px] text-slate-400 font-semibold block">Paczki WYDANE</span>
-            <span id="t1-stat-released" class="text-xl font-mono font-extrabold text-blue-400 mt-1 block">0</span>
-            <span class="text-[10px] text-blue-400 font-semibold">Wydane do odbiorcy</span>
+            <span id="t1-stat-released" class="text-xl font-mono font-extrabold text-[#9B86DB] mt-1 block">0</span>
+            <span class="text-[10px] text-[#9B86DB] font-semibold">Wydane do odbiorcy</span>
           </div>
-          <div class="glass-card rounded-xl p-3 border border-white/10">
+          <div class="glass-card glass-card-hover rounded-xl p-3 border border-white/10 border-t-2 border-t-[#D6983A]">
             <span class="text-[11px] text-slate-400 font-semibold block">Status Synchronizacji</span>
-            <span id="t1-stat-sync" class="text-xs font-mono font-bold text-amber-400 mt-1 block truncate">LOKALNY</span>
+            <span id="t1-stat-sync" class="text-xs font-mono font-bold text-[#D6983A] mt-1 block truncate">LOKALNY</span>
             <span id="t1-stat-pending" class="text-[10px] text-slate-500">0 oczekujących zmian</span>
           </div>
         </div>
@@ -1597,7 +1689,7 @@
             <button type="button" onclick="closeModal('gate-delivery-modal')" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold">
               Anuluj
             </button>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition shadow-lg shadow-blue-600/30">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#6B9EC8] hover:bg-[#82B0D6] text-[#0B0E12] font-bold transition">
               Zapisz Dostawę
             </button>
           </div>
@@ -2801,17 +2893,17 @@
       document.getElementById('count-sec-wc').innerText = secWc;
 
       const maxSec = Math.max(1, total);
-      const setSectorBar = (id, count) => {
+      const setSectorBar = (id, count, color) => {
         const el = document.getElementById(id);
         if (!el) return;
         const pct = Math.min(100, (count / maxSec) * 100);
         el.style.width = `${pct}%`;
-        el.style.backgroundColor = pct >= 100 ? '#3BB273' : '#6B9EC8';
+        el.style.backgroundColor = color;
       };
-      setSectorBar('bar-sec-paton', secPaton);
-      setSectorBar('bar-sec-b25', secB25);
-      setSectorBar('bar-sec-b10', secB10);
-      setSectorBar('bar-sec-wc', secWc);
+      setSectorBar('bar-sec-paton', secPaton, '#3BB273');
+      setSectorBar('bar-sec-b25', secB25, '#6B9EC8');
+      setSectorBar('bar-sec-b10', secB10, '#9B86DB');
+      setSectorBar('bar-sec-wc', secWc, '#E06C6C');
 
       const progress = total > 0 ? Math.round((stay / total) * 100) : 0;
       document.getElementById('progress-percent').innerText = `${progress}%`;
@@ -2831,11 +2923,25 @@
         tbody.innerHTML = filtered.map(p => {
           const isSelected = selectedAwbIds.has(p.id);
           const statusColors = {
-            'ZOSTAJE': 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
-            'OCZEKIWANIE': 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-            'WYDANE': 'bg-purple-500/20 text-purple-400 border-purple-500/30'
+            'ZOSTAJE': 'bg-[#3BB273]/15 text-[#3BB273] border-[#3BB273]/35',
+            'OCZEKIWANIE': 'bg-[#D6983A]/15 text-[#D6983A] border-[#D6983A]/35',
+            'WYDANE': 'bg-[#9B86DB]/15 text-[#9B86DB] border-[#9B86DB]/35'
           };
-          const badgeClass = statusColors[p.status] || 'bg-slate-700 text-slate-300';
+          const badgeClass = statusColors[p.status] || 'bg-slate-700 text-slate-300 border-slate-600';
+          const sectorColors = {
+            'PATON': 'text-[#3BB273] bg-[#3BB273]/12 border-[#3BB273]/30',
+            'B25': 'text-[#6B9EC8] bg-[#6B9EC8]/12 border-[#6B9EC8]/30',
+            'B10': 'text-[#9B86DB] bg-[#9B86DB]/12 border-[#9B86DB]/30',
+            'WC': 'text-[#E06C6C] bg-[#E06C6C]/12 border-[#E06C6C]/30'
+          };
+          const sectorBadgeClass = sectorColors[(p.dest || '').toUpperCase()] || 'text-[#D6983A] bg-[#D6983A]/12 border-[#D6983A]/30';
+          const carrierUpper = (p.carrier || 'DHL').toUpperCase();
+          const carrierBadgeClass = carrierUpper.includes('DHL')
+            ? 'bg-[#D6983A]/15 text-[#D6983A] border-[#D6983A]/35'
+            : (carrierUpper.includes('FEDEX') || carrierUpper.includes('FDX'))
+              ? 'bg-[#9B86DB]/15 text-[#9B86DB] border-[#9B86DB]/35'
+              : 'bg-[#6B9EC8]/15 text-[#6B9EC8] border-[#6B9EC8]/35';
+
           const safeId = escapeHtml(p.id);
           const safeAwb = escapeHtml(p.awb || p.id);
           const safeCreated = escapeHtml(p.createdAt || '');
@@ -2847,19 +2953,19 @@
           const safeOperator = escapeHtml(p.operator || 'Admin');
 
           return `
-            <tr class="hover:bg-white/[0.03] transition-colors border-b border-white/5 ${isSelected ? 'bg-blue-600/10' : ''}">
+            <tr class="hover:bg-white/[0.03] transition-colors border-b border-white/5 ${isSelected ? 'bg-[#6B9EC8]/10' : ''}">
               <td class="p-3 text-center">
-                <input type="checkbox" data-id="${safeId}" class="row-checkbox rounded bg-obsidian-800 border-white/20 text-blue-500 focus:ring-0" ${isSelected ? 'checked' : ''}>
+                <input type="checkbox" data-id="${safeId}" class="row-checkbox rounded bg-obsidian-800 border-white/20 text-[#6B9EC8] focus:ring-0" ${isSelected ? 'checked' : ''}>
               </td>
               <td class="p-3">
                 <div class="font-mono font-bold text-white tracking-wide">${safeAwb}</div>
                 <div class="text-[10px] text-slate-400">${safeCreated}</div>
               </td>
               <td class="p-3">
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-obsidian-800 text-slate-300 border border-white/10">${safeCarrier}</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${carrierBadgeClass}">${safeCarrier}</span>
               </td>
               <td class="p-3">
-                <span class="font-mono font-bold text-cyan-400">${safeDest}</span>
+                <span class="px-2 py-0.5 rounded font-mono text-[11px] font-bold border ${sectorBadgeClass}">${safeDest}</span>
               </td>
               <td class="p-3 font-mono font-semibold text-slate-200">
                 ${safeColli}
@@ -3001,10 +3107,10 @@
             label: 'Liczba Przesyłek w Sektorze',
             data: sectorCounts,
             backgroundColor: [
-              '#6B9EC8',
-              '#5585AD',
-              '#446E91',
               '#3BB273',
+              '#6B9EC8',
+              '#9B86DB',
+              '#E06C6C',
               '#D6983A'
             ],
             borderColor: '#26303D',
@@ -3197,11 +3303,9 @@
     document.querySelectorAll('.filter-status-chip').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-status-chip').forEach(b => {
-          b.classList.remove('active', 'bg-blue-600', 'text-white');
-          b.classList.add('bg-obsidian-850', 'text-slate-300');
+          b.classList.remove('active');
         });
-        btn.classList.add('active', 'bg-blue-600', 'text-white');
-        btn.classList.remove('bg-obsidian-850', 'text-slate-300');
+        btn.classList.add('active');
         currentFilterStatus = btn.getAttribute('data-filter-status');
         renderDashboard();
       });
@@ -3210,11 +3314,9 @@
     document.querySelectorAll('.filter-sector-chip').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-sector-chip').forEach(b => {
-          b.classList.remove('active', 'bg-cyan-600', 'text-white');
-          b.classList.add('bg-obsidian-850');
+          b.classList.remove('active');
         });
-        btn.classList.add('active', 'bg-cyan-600', 'text-white');
-        btn.classList.remove('bg-obsidian-850');
+        btn.classList.add('active');
         currentFilterSector = btn.getAttribute('data-filter-sector');
         renderDashboard();
       });
@@ -3224,11 +3326,9 @@
     document.querySelectorAll('.filter-carrier-chip').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-carrier-chip').forEach(b => {
-          b.classList.remove('active', 'bg-indigo-600', 'text-white');
-          b.classList.add('bg-obsidian-850');
+          b.classList.remove('active');
         });
-        btn.classList.add('active', 'bg-indigo-600', 'text-white');
-        btn.classList.remove('bg-obsidian-850');
+        btn.classList.add('active');
         currentFilterCarrier = btn.getAttribute('data-filter-carrier');
         renderDashboard();
       });
@@ -3252,11 +3352,11 @@
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => {
-          b.classList.remove('active', 'bg-blue-600/20', 'text-blue-400', 'border', 'border-blue-500/30');
-          b.classList.add('text-slate-400');
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
         });
-        btn.classList.add('active', 'bg-blue-600/20', 'text-blue-400', 'border', 'border-blue-500/30');
-        btn.classList.remove('text-slate-400');
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
 
         const targetTab = btn.getAttribute('data-tab');
         document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
@@ -4288,16 +4388,18 @@
       const isClosed = !!d.closedAt;
       const isDelayed = d.slaStatus === 'DELAYED';
       const isWarning = d.slaStatus === 'WARNING';
-      const slaColor = isDelayed ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' : (isWarning ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40');
+      const slaColor = isDelayed ? 'bg-[#E06C6C]/20 text-[#E06C6C] border-[#E06C6C]/40' : (isWarning ? 'bg-[#D6983A]/20 text-[#D6983A] border-[#D6983A]/40' : 'bg-[#3BB273]/20 text-[#3BB273] border-[#3BB273]/40');
+      const kindAccentBorder = d.kind === 'EXPORT' ? 'border-l-[3px] border-l-[#3BB273]' : 'border-l-[3px] border-l-[#9B86DB]';
+      const kindPillClass = d.kind === 'EXPORT' ? 'bg-[#3BB273]/15 text-[#3BB273] border border-[#3BB273]/35' : 'bg-[#9B86DB]/15 text-[#9B86DB] border border-[#9B86DB]/35';
 
-      html += `<div class="glass-card rounded-2xl p-4 border ${isClosed ? 'border-white/5 opacity-80' : 'border-white/10'} space-y-3 shadow-lg flex flex-col justify-between">
+      html += `<div class="glass-card glass-card-hover rounded-2xl p-4 border ${isClosed ? 'border-white/5 opacity-80' : 'border-white/10'} ${kindAccentBorder} space-y-3 flex flex-col justify-between">
         <div>
           <!-- Header: Ref & Kind -->
           <div class="flex items-start justify-between gap-2">
             <div>
               <div class="flex items-center gap-2">
                 <span class="font-extrabold text-sm text-white font-mono">${esc(d.reference)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${d.kind === 'EXPORT' ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30' : 'bg-purple-500/20 text-purple-300 border border-purple-500/30'}">${esc(d.kind)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${kindPillClass}">${esc(d.kind)}</span>
                 ${d.isTest ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-zinc-700/60 text-zinc-300 border border-zinc-600">DEMO</span>` : ''}
               </div>
               <p class="text-xs text-slate-400 mt-0.5 font-medium">${esc(d.supplier || 'Dostawca nieznany')}</p>
@@ -4438,16 +4540,16 @@
       const isCompleted = !!disp.completedAt;
       const loadedPct = disp.unitCount > 0 ? Math.round((disp.loadedCount / disp.unitCount) * 100) : 0;
 
-      html += `<div class="glass-card rounded-2xl p-4 sm:p-5 border ${isCompleted ? 'border-white/5 opacity-80' : 'border-purple-500/20'} space-y-3 shadow-xl">
+      html += `<div class="glass-card glass-card-hover rounded-2xl p-4 sm:p-5 border ${isCompleted ? 'border-white/5 opacity-80' : 'border-white/10'} border-l-[3px] ${isCompleted ? 'border-l-[#3BB273]' : 'border-l-[#9B86DB]'} space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-purple-600/20 border border-purple-500/30 flex items-center justify-center">
-              <i data-lucide="truck" class="w-5 h-5 text-purple-400"></i>
+            <div class="w-10 h-10 rounded-xl bg-[#9B86DB]/15 border border-[#9B86DB]/35 flex items-center justify-center">
+              <i data-lucide="truck" class="w-5 h-5 text-[#9B86DB]"></i>
             </div>
             <div>
               <div class="flex items-center gap-2">
                 <span class="font-extrabold text-white text-base font-mono">${esc(disp.reference)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isCompleted ? 'bg-emerald-500/20 text-emerald-300' : 'bg-purple-500/20 text-purple-300'}">${isCompleted ? 'ZAKOŃCZONE' : 'W TOKU'}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${isCompleted ? 'bg-[#3BB273]/15 text-[#3BB273] border-[#3BB273]/35' : 'bg-[#9B86DB]/15 text-[#9B86DB] border-[#9B86DB]/35'}">${isCompleted ? 'ZAKOŃCZONE' : 'W TOKU'}</span>
               </div>
               <p class="text-xs text-slate-400 font-mono mt-0.5">Pojazd: <strong class="text-white">${esc(disp.vehicle)}</strong> • Przewoźnik: ${esc(disp.carrier || '—')}</p>
             </div>
@@ -4456,17 +4558,17 @@
           <div class="flex items-center gap-3">
             <div class="text-right font-mono">
               <span class="text-xs text-slate-400 block">Załadunek jednostek:</span>
-              <strong class="text-sm ${loadedPct === 100 ? 'text-emerald-400' : 'text-purple-400'}">${disp.loadedCount} / ${disp.unitCount} (${loadedPct}%)</strong>
+              <strong class="text-sm ${loadedPct === 100 ? 'text-[#3BB273]' : 'text-[#9B86DB]'}">${disp.loadedCount} / ${disp.unitCount} (${loadedPct}%)</strong>
             </div>
-            <button onclick="openDispatchLoadModal('${esc(disp.id)}')" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-md shadow-purple-600/30">
-              <i data-lucide="scan" class="w-4 h-4"></i>
+            <button onclick="openDispatchLoadModal('${esc(disp.id)}')" class="px-3.5 py-2 rounded-xl bg-[#9B86DB]/20 hover:bg-[#9B86DB]/30 text-[#E3E8EF] border border-[#9B86DB]/45 font-bold text-xs transition flex items-center gap-1.5">
+              <i data-lucide="scan" class="w-4 h-4 text-[#9B86DB]"></i>
               <span>Załadunek TIR</span>
             </button>
           </div>
         </div>
 
         <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-          <div class="h-full ${loadedPct >= 100 ? 'bg-[#3BB273]' : 'bg-[#6B9EC8]'} transition-all duration-300" style="width: ${loadedPct}%"></div>
+          <div class="h-full ${loadedPct >= 100 ? 'bg-[#3BB273]' : 'bg-[#9B86DB]'} transition-all duration-300" style="width: ${loadedPct}%"></div>
         </div>
 
         <div class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
@@ -4790,27 +4892,27 @@
       transports.forEach(tr => {
         const isOnSite = tr.onSite;
         const dwell = tr.dwellMinutes || 0;
-        tHtml += `<div class="glass-card rounded-2xl p-4 border ${isOnSite ? 'border-emerald-500/20' : 'border-white/5 opacity-70'} space-y-3">
+        tHtml += `<div class="glass-card glass-card-hover rounded-2xl p-4 border ${isOnSite ? 'border-white/10 border-l-[3px] border-l-[#3BB273]' : 'border-white/5 opacity-70'} space-y-3">
           <div class="flex items-start justify-between">
             <div>
-              <span class="font-extrabold text-cyan-400 font-mono text-base">${esc(tr.licensePlate)}</span>
+              <span class="font-extrabold text-[#6B9EC8] font-mono text-base">${esc(tr.licensePlate)}</span>
               <p class="text-xs text-white font-semibold mt-0.5">${esc(tr.carrier || 'Przewoźnik nieokreślony')}</p>
             </div>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isOnSite ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-500'}">${esc(tr.status)}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${isOnSite ? 'bg-[#3BB273]/15 text-[#3BB273] border-[#3BB273]/35' : 'bg-slate-800 text-slate-500 border-slate-700'}">${esc(tr.status)}</span>
           </div>
 
           <div class="space-y-1 font-mono text-xs text-slate-300">
             <div>Awizacja / CMR / Przepustka: <strong>${esc(tr.referenceNumber || '—')}</strong></div>
-            <div>Czas Dwell: <strong class="${dwell > 90 ? 'text-rose-400' : 'text-emerald-400'}">${dwell} min</strong></div>
-            ${tr.deliveryRef ? `<div>Dostawa: <span class="text-amber-400">${esc(tr.deliveryRef)}</span></div>` : ''}
+            <div>Czas Dwell: <strong class="${dwell > 90 ? 'text-[#E06C6C]' : 'text-[#3BB273]'}">${dwell} min</strong></div>
+            ${tr.deliveryRef ? `<div>Dostawa: <span class="text-[#D6983A]">${esc(tr.deliveryRef)}</span></div>` : ''}
             ${tr.notes ? `<div class="text-slate-400 text-[11px]">${esc(tr.notes)}</div>` : ''}
           </div>
 
           ${isOnSite ? `
             <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-1 text-xs">
-              <button onclick="assignTransportRampDirect('${esc(tr.id)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 font-bold transition">Rampa</button>
-              <button onclick="blockTransportDirect('${esc(tr.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-600/30 hover:bg-rose-600/50 text-rose-300 border border-rose-500/30 font-bold transition">Zablokuj</button>
-              <button onclick="checkoutTransportDirect('${esc(tr.id)}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">Wyjazd</button>
+              <button onclick="assignTransportRampDirect('${esc(tr.id)}')" class="px-2.5 py-1.5 rounded-lg bg-[#1B222C] hover:bg-[#232C38] text-[#E3E8EF] border border-[#313E50] font-bold transition">Rampa</button>
+              <button onclick="blockTransportDirect('${esc(tr.id)}')" class="px-2.5 py-1.5 rounded-lg bg-[#E06C6C]/20 hover:bg-[#E06C6C]/30 text-[#E06C6C] border border-[#E06C6C]/35 font-bold transition">Zablokuj</button>
+              <button onclick="checkoutTransportDirect('${esc(tr.id)}')" class="px-3 py-1.5 rounded-lg bg-[#3BB273] hover:bg-[#49C583] text-[#0B0E12] font-bold transition">Wyjazd</button>
             </div>
           ` : ''}
         </div>`;
@@ -5060,16 +5162,16 @@
       const total = g.items.length;
       const isAllRel = total > 0 && gRel === total;
 
-      html += `<div class="glass-card rounded-2xl p-4 sm:p-5 border ${isAllRel ? 'border-white/5 opacity-70' : 'border-cyan-500/20'} space-y-3 shadow-xl">
+      html += `<div class="glass-card glass-card-hover rounded-2xl p-4 sm:p-5 border ${isAllRel ? 'border-white/5 opacity-70' : 'border-white/10 border-l-[3px] border-l-[#6B9EC8]'} space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-cyan-600/20 border border-cyan-500/30 flex items-center justify-center">
-              <i data-lucide="file-check-2" class="w-5 h-5 text-cyan-400"></i>
+            <div class="w-10 h-10 rounded-xl bg-[#6B9EC8]/15 border border-[#6B9EC8]/35 flex items-center justify-center">
+              <i data-lucide="file-check-2" class="w-5 h-5 text-[#6B9EC8]"></i>
             </div>
             <div>
               <div class="flex items-center gap-2">
                 <span class="font-extrabold text-white text-base font-mono">${esc(g.documentNumber)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">${esc(g.documentType)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#6B9EC8]/15 text-[#6B9EC8] border border-[#6B9EC8]/35">${esc(g.documentType)}</span>
                 <span class="text-xs text-slate-400 font-semibold">• Przewoźnik: <strong class="text-white">${esc(g.carrierSide)}</strong></span>
               </div>
               <p class="text-xs text-slate-400 mt-0.5">${esc(g.notes || 'Brak dodatkowych uwag celnych')}</p>

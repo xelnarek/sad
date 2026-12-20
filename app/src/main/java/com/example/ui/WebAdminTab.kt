@@ -703,14 +703,14 @@ fun WebAdminTab(viewModel: AppViewModel) {
                                             Toast.makeText(context, "Błąd otwierania przeglądarki", Toast.LENGTH_SHORT).show()
                                         }
                                     },
-                                    colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                                    colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
                                 ) {
-                                    Icon(Icons.Outlined.OpenInBrowser, null, tint = OnNeonInk, modifier = Modifier.size(14.dp))
+                                    Icon(Icons.Outlined.OpenInBrowser, null, tint = ButtonPrimaryText, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("OTWÓRZ", color = OnNeonInk, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                                    Text("OTWÓRZ", color = ButtonPrimaryText, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                                 }
                             }
                         }
@@ -739,14 +739,14 @@ fun WebAdminTab(viewModel: AppViewModel) {
                                     onClick = {
                                         viewModel.sendAdminPanelHtmlViaEmail(context)
                                     },
-                                    colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                                    colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                                     modifier = Modifier.weight(1.2f).heightIn(min = 48.dp),
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
                                 ) {
-                                    Icon(Icons.Outlined.Email, null, tint = OnNeonInk, modifier = Modifier.size(14.dp))
+                                    Icon(Icons.Outlined.Email, null, tint = ButtonPrimaryText, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("WYŚLIJ NA E-MAIL", color = OnNeonInk, fontWeight = FontWeight.Bold, fontSize = 10.sp, maxLines = 1)
+                                    Text("WYŚLIJ NA E-MAIL", color = ButtonPrimaryText, fontWeight = FontWeight.Bold, fontSize = 10.sp, maxLines = 1)
                                 }
 
                                 Button(
@@ -802,14 +802,14 @@ fun WebAdminTab(viewModel: AppViewModel) {
                             ) {
                                 Button(
                                     onClick = { viewModel.generateAndOpenAuditPdf(context) },
-                                    colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                                    colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                                     modifier = Modifier.weight(1.1f).heightIn(min = 48.dp),
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp)
                                 ) {
-                                    Icon(Icons.Outlined.Download, null, tint = OnNeonInk, modifier = Modifier.size(14.dp))
+                                    Icon(Icons.Outlined.Download, null, tint = ButtonPrimaryText, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("POBIERZ PDF", color = OnNeonInk, fontWeight = FontWeight.Bold, fontSize = 9.5.sp, maxLines = 1)
+                                    Text("POBIERZ PDF", color = ButtonPrimaryText, fontWeight = FontWeight.Bold, fontSize = 9.5.sp, maxLines = 1)
                                 }
 
                                 val pdfLanUrl = if (serverToken.isNotBlank()) "${lanBaseUrl}audyt.pdf?token=$serverToken" else "${lanBaseUrl}audyt.pdf"
@@ -918,15 +918,15 @@ fun WebAdminTab(viewModel: AppViewModel) {
                                 null
                             )
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                        colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(48.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Outlined.Description, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Outlined.Description, contentDescription = null, tint = ButtonPrimaryText, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("EKSPORTUJ ARKUSZ CSV (EXCEL)", color = OnNeonInk, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                        Text("EKSPORTUJ ARKUSZ CSV (EXCEL)", color = ButtonPrimaryText, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                     }
 
                     Button(

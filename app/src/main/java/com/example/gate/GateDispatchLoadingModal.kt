@@ -155,7 +155,7 @@ internal fun GateDispatchLoadingModal(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .uhdAmbientBackdrop(primaryGlow = ChromePlatinum, secondaryGlow = ChromeSilver)
+                    .uhdAmbientBackdrop(primaryGlow = SteelAccent, secondaryGlow = SegmentViolet)
                     .windowInsetsPadding(WindowInsets.safeDrawing)
                     .imePadding()
                     .padding(horizontal = 12.dp, vertical = 10.dp),
@@ -178,7 +178,7 @@ internal fun GateDispatchLoadingModal(
                         border = BorderStroke(1.dp, BorderLight),
                         colors = ButtonDefaults.outlinedButtonColors(
                             containerColor = SurfaceVariantDark,
-                            contentColor = ChromePlatinum
+                            contentColor = SteelAccent
                         ),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
                         modifier = Modifier
@@ -502,9 +502,9 @@ internal fun GateDispatchLoadingModal(
                                     .height(48.dp)
                                     .testTag("gate_dispatch_manifest_zebra_button")
                             ) {
-                                Icon(Icons.Outlined.Print, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                                Icon(Icons.Outlined.Print, contentDescription = null, tint = SegmentViolet, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("ETYKIETA ZBIORCZA ZEBRA (MANIFEST)", color = ChromePlatinum, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                                Text("ETYKIETA ZBIORCZA ZEBRA (MANIFEST)", color = SegmentViolet, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                             }
 
                             if (isClosed && canManage) {

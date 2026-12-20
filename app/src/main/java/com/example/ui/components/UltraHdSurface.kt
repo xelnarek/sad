@@ -54,23 +54,44 @@ fun Modifier.uhdAmbientBackdrop(
     tertiaryGlow: Color = Color.Transparent
 ): Modifier = this.background(SteelCanvas)
 
-// Flat Obsidian Steel card surface — 14dp radius, 1dp border, zero shadows, zero glow.
+// Dimensional Obsidian Steel card surface — subtle vertical graphite depth + crisp top specular rim + optional accent border.
 fun Modifier.uhdGlassSurface(
     shape: Shape = RoundedCornerShape(14.dp),
     accentColor: Color? = null,
     highlighted: Boolean = false,
     borderWidth: Dp = 1.dp
 ): Modifier {
-    val bgColor = if (highlighted) SteelSurface2 else SteelSurface1
-    val borderColor = when {
-        highlighted -> SteelAccent
-        else -> SteelBorder
+    val surfaceBrush = if (highlighted) {
+        androidx.compose.ui.graphics.Brush.verticalGradient(
+            listOf(com.example.ui.theme.SteelSurface3, com.example.ui.theme.SteelSurface2)
+        )
+    } else {
+        androidx.compose.ui.graphics.Brush.verticalGradient(
+            listOf(com.example.ui.theme.SteelSurfaceTop, com.example.ui.theme.SteelSurface1)
+        )
+    }
+    val hasSemanticAccent = accentColor != null &&
+        accentColor != SteelBorder &&
+        accentColor != SteelBorderOverlay &&
+        accentColor != com.example.ui.theme.SteelTextSecondary &&
+        accentColor != com.example.ui.theme.SteelTextMuted &&
+        accentColor != com.example.ui.theme.SteelTextPrimary
+    val borderBrush = when {
+        highlighted -> androidx.compose.ui.graphics.Brush.verticalGradient(
+            listOf(SteelAccent.copy(alpha = 0.85f), SteelAccent.copy(alpha = 0.35f))
+        )
+        hasSemanticAccent -> androidx.compose.ui.graphics.Brush.verticalGradient(
+            listOf(accentColor!!.copy(alpha = 0.58f), SteelBorder)
+        )
+        else -> androidx.compose.ui.graphics.Brush.verticalGradient(
+            listOf(com.example.ui.theme.SteelTopEdgeSpecular, SteelBorder)
+        )
     }
     val resolvedBorderWidth = if (highlighted && borderWidth < 1.5.dp) 1.5.dp else borderWidth
     return this
         .clip(shape)
-        .background(bgColor)
-        .border(resolvedBorderWidth, borderColor, shape)
+        .background(surfaceBrush)
+        .border(resolvedBorderWidth, borderBrush, shape)
 }
 
 fun Modifier.tactilePressScale(

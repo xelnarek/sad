@@ -196,7 +196,7 @@ internal fun GateTransportTab(
                 },
                 secondaryActionLabel = if (showForecast) "UKRYJ FORECAST" else "FORECAST RAMP",
                 secondaryActionSelected = showForecast,
-                secondaryActionAccent = ChromePlatinum,
+                secondaryActionAccent = SegmentAmber,
                 secondaryActionTestTag = "gate_toggle_forecast_btn",
                 onSecondaryAction = { showForecast = !showForecast }
             ) {
@@ -233,7 +233,7 @@ internal fun GateTransportTab(
                                 Icon(Icons.Outlined.Schedule, contentDescription = null, tint = MicroStatusLive, modifier = Modifier.size(16.dp))
                                 Text(
                                     text = "Najbliższy wolny slot: ${nearestFreeSlot.ramp} • ${formatSlotRange(nearestFreeSlot.startTime, nearestFreeSlot.endTime)}",
-                                    color = ChromePlatinum,
+                                    color = SegmentEmerald,
                                     fontSize = 10.5.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -241,10 +241,10 @@ internal fun GateTransportTab(
                         }
 
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            GateChoiceButton("DZIŚ", forecastDayOffset == 0, Modifier.weight(1f), ChromePlatinum) {
+                            GateChoiceButton("DZIŚ", forecastDayOffset == 0, Modifier.weight(1f), ButtonPrimaryBg) {
                                 forecastDayOffset = 0
                             }
-                            GateChoiceButton("JUTRO", forecastDayOffset == 1, Modifier.weight(1f), ChromeSilver) {
+                            GateChoiceButton("JUTRO", forecastDayOffset == 1, Modifier.weight(1f), SegmentViolet) {
                                 forecastDayOffset = 1
                             }
                         }
@@ -285,7 +285,7 @@ internal fun GateTransportTab(
                                             if (isPeak) GateStatusBadge("GODZINA SZCZYTU", MicroStatusWarning)
                                             Text(
                                                 text = "Zajęte: $busyCount/${GATE_STANDARD_RAMPS.size}",
-                                                color = if (busyCount > 0) ChromePlatinum else TextMuted,
+                                                color = if (busyCount > 0) SegmentAmber else TextMuted,
                                                 fontSize = 10.sp,
                                                 fontWeight = FontWeight.SemiBold
                                             )
@@ -370,7 +370,7 @@ internal fun GateTransportTab(
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.weight(1f)
                         )
-                        Text("FORECAST", color = ChromePlatinum, fontSize = 10.sp, fontWeight = FontWeight.Black)
+                        Text("FORECAST", color = SegmentAmber, fontSize = 10.sp, fontWeight = FontWeight.Black)
                     }
                 }
             }
@@ -416,7 +416,7 @@ internal fun GateTransportTab(
                             textAlign = TextAlign.Center
                         )
                         if (searchQuery.isNotBlank()) {
-                            GateQuickActionButton(label = "WYCZYŚĆ WYSZUKIWANIE", accent = ChromePlatinum, onClick = { searchQuery = "" })
+                            GateQuickActionButton(label = "WYCZYŚĆ WYSZUKIWANIE", accent = SteelAccent, onClick = { searchQuery = "" })
                         } else if (workSegment == GateWorkSegment.PENDING && canReceive) {
                             GateQuickActionButton(
                                 label = "+ POJAZD NA BRAMĘ",
@@ -647,7 +647,7 @@ private fun GateTransportSegmentCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = visit.licensePlate,
-                        color = ChromePlatinum,
+                        color = TextPrimary,
                         fontFamily = JetBrainsMonoFontFamily,
                         fontWeight = FontWeight.Black,
                         fontSize = 14.5.sp,
@@ -706,7 +706,7 @@ private fun GateTransportSegmentCard(
             if (visit.referenceNumber.isNotBlank()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Outlined.ConfirmationNumber, contentDescription = null, tint = ChromeSilver, modifier = Modifier.size(13.dp))
-                    Text(visit.referenceNumber, color = ChromePlatinum, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+                    Text(visit.referenceNumber, color = SteelAccent, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -1189,7 +1189,7 @@ private fun GateLinkTransportDialog(
         confirmButton = {
             Button(
                 onClick = { onConfirm(selectedDeliveryId, selectedDispatchId) },
-                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                 modifier = Modifier.height(48.dp)
             ) { Text("ZAPISZ POWIĄZANIA", fontWeight = FontWeight.Black) }
         },

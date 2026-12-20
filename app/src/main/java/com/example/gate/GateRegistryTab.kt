@@ -94,18 +94,23 @@ internal fun GateRegistryTab(
                 ) {
                     GateRegistryViewMode.entries.forEach { mode ->
                         val selected = viewMode == mode
+                        val modeAccent = when (mode) {
+                            GateRegistryViewMode.STOCK_TABLE -> SegmentViolet
+                            GateRegistryViewMode.MOVEMENT_SCHEDULE -> SegmentAmber
+                            GateRegistryViewMode.UNIT_CARDS -> SteelAccent
+                        }
                         val modeBg by animateColorAsState(
-                            targetValue = if (selected) ChromePlatinum.copy(alpha = 0.16f) else Color.Transparent,
+                            targetValue = if (selected) modeAccent.copy(alpha = 0.16f) else Color.Transparent,
                             animationSpec = tween(200, easing = FastOutSlowInEasing),
                             label = "regModeBg_${mode.name}"
                         )
                         val modeBorder by animateColorAsState(
-                            targetValue = if (selected) ChromePlatinum else Color.Transparent,
+                            targetValue = if (selected) modeAccent else Color.Transparent,
                             animationSpec = tween(200, easing = FastOutSlowInEasing),
                             label = "regModeBorder_${mode.name}"
                         )
                         val modeText by animateColorAsState(
-                            targetValue = if (selected) ChromePlatinum else TextSecondary,
+                            targetValue = if (selected) modeAccent else TextSecondary,
                             animationSpec = tween(200),
                             label = "regModeText_${mode.name}"
                         )
@@ -143,45 +148,45 @@ internal fun GateRegistryTab(
                     OutlinedButton(
                         enabled = !busy,
                         onClick = onExportCsv,
-                        border = BorderStroke(1.dp, BorderLight),
+                        border = BorderStroke(1.dp, SegmentEmerald.copy(alpha = 0.55f)),
                         contentPadding = PaddingValues(horizontal = 8.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
                             .testTag("gate_export_csv_button")
                     ) {
-                        Icon(Icons.Outlined.Download, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
+                        Icon(Icons.Outlined.Download, contentDescription = null, tint = SegmentEmerald, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text("CSV", color = ChromePlatinum, fontWeight = FontWeight.Bold, fontSize = 10.5.sp)
+                        Text("CSV", color = SegmentEmerald, fontWeight = FontWeight.Bold, fontSize = 10.5.sp)
                     }
                     OutlinedButton(
                         enabled = !busy,
                         onClick = onExportPdf,
-                        border = BorderStroke(1.dp, BorderLight),
+                        border = BorderStroke(1.dp, SteelAccent.copy(alpha = 0.55f)),
                         contentPadding = PaddingValues(horizontal = 8.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
                             .testTag("gate_export_pdf_button")
                     ) {
-                        Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
+                        Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, tint = SteelAccent, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text("PDF", color = ChromePlatinum, fontWeight = FontWeight.Bold, fontSize = 10.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text("PDF", color = SteelAccent, fontWeight = FontWeight.Bold, fontSize = 10.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     OutlinedButton(
                         onClick = onOpenPrinterConfig,
-                        border = BorderStroke(1.dp, BorderLight),
+                        border = BorderStroke(1.dp, SegmentViolet.copy(alpha = 0.55f)),
                         contentPadding = PaddingValues(horizontal = 8.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
                             .testTag("gate_zebra_config_button")
                     ) {
-                        Icon(Icons.Outlined.Print, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(15.dp))
+                        Icon(Icons.Outlined.Print, contentDescription = null, tint = SegmentViolet, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(4.dp))
                         Text(
                             text = if (zebraIp.isNotBlank()) "ZEBRA" else "IP ZEBRA",
-                            color = ChromePlatinum,
+                            color = SegmentViolet,
                             fontWeight = FontWeight.Bold,
                             fontSize = 10.5.sp,
                             maxLines = 1,
@@ -241,7 +246,7 @@ internal fun GateRegistryTab(
                         GateSectionCard(
                             title = "KARTOTEKA I WYSZUKIWARKA E-BRAMY (${units.size})",
                             subtitle = "Miniatury zdjęć dostaw, plomby, lokacje (ML-10), alerty składowania i kwarantanna.",
-                            accent = ChromeSilver
+                            accent = SegmentViolet
                         ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -261,11 +266,11 @@ internal fun GateRegistryTab(
                                 modifier = Modifier
                                     .size(50.dp)
                                     .clip(RoundedCornerShape(12.dp))
-                                    .background(ChromePlatinum)
-                                    .border(1.dp, ChromePlatinum, RoundedCornerShape(12.dp))
+                                    .background(ButtonPrimaryBg)
+                                    .border(1.dp, SteelAccent, RoundedCornerShape(12.dp))
                                     .testTag("gate_registry_scan_search_button")
                             ) {
-                                Icon(Icons.Outlined.QrCodeScanner, contentDescription = "Skanuj kod do wyszukania", tint = OnNeonInk)
+                                Icon(Icons.Outlined.QrCodeScanner, contentDescription = "Skanuj kod do wyszukania", tint = ButtonPrimaryText)
                             }
                         }
 
@@ -312,7 +317,7 @@ internal fun GateRegistryTab(
                                         border = BorderStroke(1.dp, BorderLight),
                                         modifier = Modifier.heightIn(min = 48.dp)
                                     ) {
-                                        Text("WYCZYŚĆ FILTRY", color = ChromePlatinum, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                        Text("WYCZYŚĆ FILTRY", color = SteelAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                     }
                                 }
                             }
@@ -359,7 +364,7 @@ internal fun GateRegistryTab(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text(unit.externalCode, color = ChromePlatinum, style = AwbMonoStyle, fontSize = 13.sp)
+                                    Text(unit.externalCode, color = TextPrimary, style = AwbMonoStyle, fontSize = 13.sp)
                                     Text(
                                         text = locLabel,
                                         color = ChromeSilver,
@@ -450,7 +455,7 @@ internal fun GateRegistryTab(
                                         onClick = { onPrintUnitLabel(unit, delivery) },
                                         modifier = Modifier.size(48.dp)
                                     ) {
-                                        Icon(Icons.Outlined.Print, contentDescription = "Drukuj etykietę Zebra", tint = ChromePlatinum, modifier = Modifier.size(18.dp))
+                                        Icon(Icons.Outlined.Print, contentDescription = "Drukuj etykietę Zebra", tint = SteelAccent, modifier = Modifier.size(18.dp))
                                     }
                                     if (canDeleteUnits) {
                                         IconButton(

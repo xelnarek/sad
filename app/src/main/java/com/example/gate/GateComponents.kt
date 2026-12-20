@@ -83,6 +83,15 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+internal fun gateTabAccent(tab: GateTab): Color = when (tab) {
+    GateTab.DASHBOARD -> SteelAccent
+    GateTab.DELIVERIES -> SegmentEmerald
+    GateTab.DISPATCHES -> SteelAccentHover
+    GateTab.REGISTRY -> SegmentViolet
+    GateTab.TRANSPORT -> SegmentAmber
+    GateTab.TEAM_AND_LOG -> SegmentCoral
+}
+
 @Composable
 internal fun GateSectionCard(
     title: String,
@@ -111,11 +120,13 @@ internal fun GateSectionCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Box(
                             modifier = Modifier
-                                .size(6.dp)
-                                .background(accent, CircleShape)
+                                .width(3.dp)
+                                .height(15.dp)
+                                .clip(RoundedCornerShape(2.dp))
+                                .background(accent)
                         )
                         Text(
                             text = title,
@@ -186,13 +197,13 @@ internal fun GateTextField(
         colors = OutlinedTextFieldDefaults.colors(
             focusedContainerColor = SurfaceInput,
             unfocusedContainerColor = SurfaceInput,
-            focusedBorderColor = ChromePlatinum,
+            focusedBorderColor = SteelAccent,
             unfocusedBorderColor = BorderLight.copy(alpha = 0.65f),
             focusedTextColor = TextPrimary,
             unfocusedTextColor = TextPrimary,
-            focusedLabelColor = ChromePlatinum,
+            focusedLabelColor = SteelAccent,
             unfocusedLabelColor = TextSecondary.copy(alpha = 0.85f),
-            cursorColor = ChromePlatinum
+            cursorColor = SteelAccent
         )
     )
 }
@@ -202,10 +213,10 @@ internal fun gateMonochromeChipColors() = FilterChipDefaults.filterChipColors(
     containerColor = SurfaceInput,
     labelColor = TextSecondary,
     iconColor = ChromeSilver,
-    selectedContainerColor = ChromePlatinum,
-    selectedLabelColor = OnNeonInk,
-    selectedLeadingIconColor = OnNeonInk,
-    selectedTrailingIconColor = OnNeonInk,
+    selectedContainerColor = ButtonPrimaryBg,
+    selectedLabelColor = ButtonPrimaryText,
+    selectedLeadingIconColor = ButtonPrimaryText,
+    selectedTrailingIconColor = ButtonPrimaryText,
     disabledContainerColor = SurfaceDark,
     disabledLabelColor = TextMuted
 )
@@ -215,7 +226,7 @@ internal fun gateMonochromeChipBorder(selected: Boolean) = FilterChipDefaults.fi
     enabled = true,
     selected = selected,
     borderColor = BorderLight.copy(alpha = 0.65f),
-    selectedBorderColor = ChromePlatinum,
+    selectedBorderColor = SteelAccent,
     borderWidth = 1.dp,
     selectedBorderWidth = 1.5.dp
 )
@@ -225,7 +236,7 @@ internal fun GateChoiceButton(
     label: String,
     selected: Boolean,
     modifier: Modifier = Modifier,
-    accent: Color = ChromePlatinum,
+    accent: Color = ButtonPrimaryBg,
     testTagName: String? = null,
     onClick: () -> Unit
 ) {
@@ -236,7 +247,7 @@ internal fun GateChoiceButton(
         label = "gateChoiceBgColor"
     )
     val labelColor by animateColorAsState(
-        targetValue = if (selected) OnNeonInk else TextSecondary,
+        targetValue = if (selected) ButtonPrimaryText else TextSecondary,
         animationSpec = tween(160),
         label = "gateChoiceLabelColor"
     )
@@ -537,7 +548,7 @@ internal fun GateScannerDialog(
                 .padding(horizontal = 14.dp)
                 .uhdGlassSurface(
                     shape = RoundedCornerShape(20.dp),
-                    accentColor = ChromePlatinum,
+                    accentColor = SteelAccent,
                     borderWidth = 1.dp
                 )
         ) {
@@ -555,14 +566,14 @@ internal fun GateScannerDialog(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.weight(1f)
                     ) {
-                        Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = SteelAccent, modifier = Modifier.size(20.dp))
                         Column {
                             Text(title, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                             Text(subtitle, color = TextMuted, fontSize = 11.sp)
                         }
                     }
                     if (!progressBadge.isNullOrBlank()) {
-                        GateStatusBadge(progressBadge, ChromePlatinum)
+                        GateStatusBadge(progressBadge, SteelAccent)
                         Spacer(Modifier.width(4.dp))
                     }
                     IconButton(
@@ -585,14 +596,14 @@ internal fun GateScannerDialog(
                             label = "POJEDYNCZY",
                             selected = !isContinuous,
                             modifier = Modifier.weight(1f),
-                            accent = ChromePlatinum,
+                            accent = SteelAccent,
                             testTagName = "gate_scanner_mode_single"
                         ) { isContinuous = false }
                         GateChoiceButton(
                             label = "CIĄGŁY",
                             selected = isContinuous,
                             modifier = Modifier.weight(1f),
-                            accent = ChromePlatinum,
+                            accent = SegmentEmerald,
                             testTagName = "gate_scanner_mode_continuous"
                         ) { isContinuous = true }
                     }
@@ -607,14 +618,14 @@ internal fun GateScannerDialog(
                         label = "720p",
                         selected = !useHighRes1080p,
                         modifier = Modifier.weight(1f),
-                        accent = ChromePlatinum,
+                        accent = SteelAccent,
                         testTagName = "gate_scanner_res_720p"
                     ) { useHighRes1080p = false }
                     GateChoiceButton(
                         label = "1080p HD",
                         selected = useHighRes1080p,
                         modifier = Modifier.weight(1f),
-                        accent = ChromePlatinum,
+                        accent = SegmentViolet,
                         testTagName = "gate_scanner_res_1080p"
                     ) { useHighRes1080p = true }
                 }
@@ -624,7 +635,7 @@ internal fun GateScannerDialog(
                         GateScannerStatus.OK -> MicroStatusLive
                         GateScannerStatus.DUPLICATE -> MicroStatusWarning
                         GateScannerStatus.ERROR -> MicroStatusError
-                        GateScannerStatus.INFO, null -> ChromePlatinum
+                        GateScannerStatus.INFO, null -> SteelAccent
                     },
                     label = "gateScannerFeedbackColor"
                 )
@@ -658,7 +669,7 @@ internal fun GateScannerDialog(
                             GateScannerStatus.OK -> MicroStatusLive
                             GateScannerStatus.DUPLICATE -> MicroStatusWarning
                             GateScannerStatus.ERROR -> MicroStatusError
-                            GateScannerStatus.INFO -> ChromePlatinum
+                            GateScannerStatus.INFO -> SteelAccent
                         }
                         val fbLabel = when (fb.status) {
                             GateScannerStatus.OK -> "OK"
@@ -843,7 +854,7 @@ internal fun GatePhotoPreviewDialog(
                     ) {
                         if (downloading) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                CircularProgressIndicator(color = ChromePlatinum, modifier = Modifier.size(26.dp), strokeWidth = 2.5.dp)
+                                CircularProgressIndicator(color = SteelAccent, modifier = Modifier.size(26.dp), strokeWidth = 2.5.dp)
                                 Text("Pobieranie zdjęcia z chmury Firebase...", color = TextSecondary, fontSize = 11.sp)
                             }
                         } else {
@@ -871,7 +882,7 @@ internal fun GatePhotoPreviewDialog(
                     }
                     Button(
                         onClick = onDismiss,
-                        colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                        colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
@@ -1023,7 +1034,7 @@ internal fun GateUnitTraceDialog(
                 ) {
                     Text("Typ: ${trace.unit.unitType} • Wymiary: ${formatUnitDimensions(trace.unit)}", color = TextPrimary, fontSize = 11.5.sp)
                     Text("Dostawa: ${trace.deliveryKind.name} • ${trace.deliveryReference} (${trace.supplier.ifBlank { "brak dostawcy" }})", color = TextSecondary, fontSize = 11.sp)
-                    Text("Strefa / alejka: ${trace.alley} • Rampa: ${trace.ramp ?: "—"}", color = ChromePlatinum, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Strefa / alejka: ${trace.alley} • Rampa: ${trace.ramp ?: "—"}", color = SteelAccent, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                     Text("Przyjęcie: ${trace.arrivedAt?.let(::formatGateDateTime) ?: "niepotwierdzony"}", color = TextMuted, fontSize = 10.5.sp)
                     trace.plannedAt?.let { planned ->
                         Text("Planowane SLA dostawy: ${formatGateDateTime(planned)}", color = TextMuted, fontSize = 10.5.sp)
@@ -1068,7 +1079,7 @@ internal fun GateUnitTraceDialog(
                     }
                     Button(
                         onClick = onPrintLabel,
-                        colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                        colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
@@ -1083,7 +1094,7 @@ internal fun GateUnitTraceDialog(
                     val isBlocked = trace.unit.state == GateUnitState.BLOCKED
                     OutlinedButton(
                         onClick = onToggleBlockUnit,
-                        border = BorderStroke(1.dp, if (isBlocked) BorderLight else MicroStatusError.copy(alpha = 0.7f)),
+                        border = BorderStroke(1.dp, if (isBlocked) SegmentEmerald.copy(alpha = 0.65f) else MicroStatusError.copy(alpha = 0.7f)),
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(48.dp)
@@ -1092,13 +1103,13 @@ internal fun GateUnitTraceDialog(
                         Icon(
                             imageVector = if (isBlocked) Icons.Outlined.CheckCircle else Icons.Outlined.Block,
                             contentDescription = null,
-                            tint = if (isBlocked) ChromePlatinum else MicroStatusError,
+                            tint = if (isBlocked) SegmentEmerald else MicroStatusError,
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
                             text = if (isBlocked) "ODBLOKUJ JEDNOSTKĘ DO STREFY" else "ZABLOKUJ USZKODZONĄ JEDNOSTKĘ",
-                            color = if (isBlocked) ChromePlatinum else MicroStatusError,
+                            color = if (isBlocked) SegmentEmerald else MicroStatusError,
                             fontSize = 10.5.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -1127,7 +1138,7 @@ internal fun GateUnitTraceDialog(
                         .align(Alignment.End)
                         .minimumInteractiveComponentSize()
                 ) {
-                    Text("ZAMKNIJ", color = ChromePlatinum, fontWeight = FontWeight.Bold)
+                    Text("ZAMKNIJ", color = SteelAccent, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -1142,9 +1153,9 @@ internal fun gateUnitStateLabel(state: GateUnitState): String = when (state) {
 }
 
 internal fun gateUnitStateColor(state: GateUnitState): Color = when (state) {
-    GateUnitState.IN_STAGING -> ChromePlatinum
-    GateUnitState.ASSIGNED_TO_LOAD -> ChromeSilver
-    GateUnitState.LOADED -> MonochromeTier4
+    GateUnitState.IN_STAGING -> SegmentEmerald
+    GateUnitState.ASSIGNED_TO_LOAD -> SteelAccent
+    GateUnitState.LOADED -> TextMuted
     GateUnitState.BLOCKED -> MicroStatusError
 }
 
@@ -1184,7 +1195,7 @@ internal fun GateSegmentedStatusSubMenu(
     onSelectSegment: (GateWorkSegment) -> Unit,
     archiveLabel: String = "ARCHIWUM",
     primaryActionLabel: String? = null,
-    primaryActionAccent: Color = ChromePlatinum,
+    primaryActionAccent: Color = ButtonPrimaryBg,
     primaryActionEnabled: Boolean = true,
     primaryActionTestTag: String? = null,
     onPrimaryAction: (() -> Unit)? = null,
@@ -1445,11 +1456,10 @@ internal fun GateStatusAccentCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val shape = RoundedCornerShape(14.dp)
-    val cardBg = if (isSelected) SurfaceVariantDark else SurfaceDark
     val borderColor = when {
-        isSelected -> BorderActive
+        isSelected -> SteelAccent
         isUrgentGlow -> MicroStatusError
-        else -> BorderDark
+        else -> accent
     }
     val interactionSource = remember { MutableInteractionSource() }
 
@@ -1457,9 +1467,17 @@ internal fun GateStatusAccentCard(
         modifier = modifier
             .fillMaxWidth()
             .then(if (onClick != null) Modifier.tactilePressScale(interactionSource, pressedScale = 0.985f) else Modifier)
-            .clip(shape)
-            .background(cardBg)
-            .border(1.dp, borderColor, shape)
+            .uhdGlassSurface(
+                shape = shape,
+                accentColor = borderColor,
+                highlighted = isSelected || isUrgentGlow
+            )
+            .drawBehind {
+                drawRect(
+                    color = accent.copy(alpha = if (isArchiveMuted) 0.4f else 0.85f),
+                    size = Size(3.5.dp.toPx(), size.height)
+                )
+            }
             .then(
                 if (onClick != null) {
                     Modifier.clickable(
@@ -1474,7 +1492,7 @@ internal fun GateStatusAccentCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 10.dp),
+                .padding(start = 15.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
             verticalArrangement = Arrangement.spacedBy(7.dp),
             content = content
         )
@@ -1570,7 +1588,7 @@ internal fun GateLogisticsPackageCard(
     onConfirmSuggestedLinks: ((GateTransportVisit, GateDelivery?, GateDispatch?) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    val cardAccent = if (pkg.isFullyConnected) TextPrimary else ChromePlatinum
+    val cardAccent = if (pkg.isFullyConnected) SegmentEmerald else SegmentAmber
     val del = pkg.primaryDelivery
     val tr = pkg.transport
     val disp = pkg.dispatch

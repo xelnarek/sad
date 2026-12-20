@@ -101,9 +101,9 @@ internal fun GateEditDossierDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Outlined.Edit, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Outlined.Edit, contentDescription = null, tint = SteelAccent, modifier = Modifier.size(20.dp))
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("KARTOTEKA PRZESYŁKI CFS", color = ChromePlatinum, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                        Text("KARTOTEKA PRZESYŁKI CFS", color = SteelAccent, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
                         Text("Przesyłka ${delivery.reference} • ${delivery.kind.name}", color = TextMuted, fontSize = 10.5.sp)
                     }
                 }
@@ -127,8 +127,8 @@ internal fun GateEditDossierDialog(
 
                 Text("Pochodzenie przesyłki:", color = TextSecondary, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    GateChoiceButton("PIERWOTNE", originKind == "PIERWOTNE", Modifier.weight(1f), ChromePlatinum) { originKind = "PIERWOTNE" }
-                    GateChoiceButton("OBCE", originKind == "OBCE", Modifier.weight(1f), ChromePlatinum) { originKind = "OBCE" }
+                    GateChoiceButton("PIERWOTNE", originKind == "PIERWOTNE", Modifier.weight(1f), ButtonPrimaryBg) { originKind = "PIERWOTNE" }
+                    GateChoiceButton("OBCE", originKind == "OBCE", Modifier.weight(1f), SegmentViolet) { originKind = "OBCE" }
                 }
 
                 GateTextField(supplier, { supplier = it }, "Przewoźnik / Transport", Modifier.fillMaxWidth())
@@ -176,7 +176,7 @@ internal fun GateEditDossierDialog(
                                 notes.trim()
                             )
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                        colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
@@ -333,9 +333,9 @@ internal fun GateCirReportDialog(
         shape = RoundedCornerShape(18.dp),
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Outlined.Checklist, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(22.dp))
+                Icon(Icons.Outlined.Checklist, contentDescription = null, tint = SteelAccent, modifier = Modifier.size(22.dp))
                 Column {
-                    Text("RAPORT C.I.R.", color = ChromePlatinum, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+                    Text("RAPORT C.I.R.", color = SteelAccent, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
                     Text("Kontrola stanu przesyłki ${delivery.reference}", color = TextMuted, fontSize = 10.5.sp)
                 }
             }
@@ -343,7 +343,7 @@ internal fun GateCirReportDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    GateChoiceButton("OK • BEZ UWAG", cirStatus == "OK", Modifier.weight(1f), ChromePlatinum) {
+                    GateChoiceButton("OK • BEZ UWAG", cirStatus == "OK", Modifier.weight(1f), SegmentEmerald) {
                         cirStatus = "OK"
                     }
                     GateChoiceButton("NIEZGODNOŚĆ", cirStatus == "IRREGULARITY", Modifier.weight(1f), MicroStatusError) {
@@ -368,8 +368,8 @@ internal fun GateCirReportDialog(
                 enabled = valid,
                 onClick = { onSaveCir(cirStatus, cirNotes.trim()) },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (cirStatus == "OK") ChromePlatinum else MicroStatusError,
-                    contentColor = OnNeonInk
+                    containerColor = if (cirStatus == "OK") ButtonPrimaryBg else MicroStatusError,
+                    contentColor = ButtonPrimaryText
                 ),
                 modifier = Modifier.height(48.dp).testTag("gate_save_cir_btn")
             ) {
@@ -402,9 +402,9 @@ internal fun GateAdminReportDialog(
         shape = RoundedCornerShape(18.dp),
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Outlined.Assessment, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(22.dp))
+                Icon(Icons.Outlined.Assessment, contentDescription = null, tint = SteelAccent, modifier = Modifier.size(22.dp))
                 Column {
-                    Text("DANE RAPORTU ADMINISTRACJI", color = ChromePlatinum, fontWeight = FontWeight.ExtraBold, fontSize = 13.5.sp)
+                    Text("DANE RAPORTU ADMINISTRACJI", color = SteelAccent, fontWeight = FontWeight.ExtraBold, fontSize = 13.5.sp)
                     Text("Weryfikacja 100% i przekazanie do spedycji", color = TextMuted, fontSize = 10.5.sp)
                 }
             }
@@ -422,7 +422,7 @@ internal fun GateAdminReportDialog(
                 )
                 Text(
                     "Ilość na paletach: ${units.size} / deklarowano ${delivery.plannedUnits} szt.",
-                    color = if (unitDiscrepancy == 0) ChromePlatinum else MicroStatusWarning,
+                    color = if (unitDiscrepancy == 0) SegmentEmerald else MicroStatusWarning,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 11.sp
                 )
@@ -475,7 +475,7 @@ internal fun GateAdminReportDialog(
         confirmButton = {
             Button(
                 onClick = { onConfirmSendReport(reportNote.trim()) },
-                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                 modifier = Modifier.height(48.dp).testTag("gate_confirm_send_report_btn")
             ) {
                 Text("PRZEKAŻ RAPORT 100%", fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
@@ -506,9 +506,9 @@ internal fun GateRelocateDeliveryDialog(
         shape = RoundedCornerShape(18.dp),
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Outlined.SwapHoriz, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(22.dp))
+                Icon(Icons.Outlined.SwapHoriz, contentDescription = null, tint = SegmentViolet, modifier = Modifier.size(22.dp))
                 Column {
-                    Text("ZMIEŃ LOKACJĘ MAGAZYNOWĄ", color = ChromePlatinum, fontWeight = FontWeight.ExtraBold, fontSize = 13.5.sp)
+                    Text("ZMIEŃ LOKACJĘ MAGAZYNOWĄ", color = SegmentViolet, fontWeight = FontWeight.ExtraBold, fontSize = 13.5.sp)
                     Text("Przesyłka ${delivery.reference} • Obecnie: ${delivery.alley}", color = TextMuted, fontSize = 10.5.sp)
                 }
             }
@@ -548,8 +548,8 @@ internal fun GateRelocateDeliveryDialog(
                             checked = applyToUnits,
                             onCheckedChange = { applyToUnits = it },
                             colors = CheckboxDefaults.colors(
-                                checkedColor = ChromePlatinum,
-                                checkmarkColor = OnNeonInk,
+                                checkedColor = ButtonPrimaryBg,
+                                checkmarkColor = ButtonPrimaryText,
                                 uncheckedColor = TextMuted
                             )
                         )
@@ -566,7 +566,7 @@ internal fun GateRelocateDeliveryDialog(
             Button(
                 enabled = newLocation.isNotBlank(),
                 onClick = { onConfirmRelocate(newLocation.trim(), applyToUnits) },
-                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                 modifier = Modifier.height(48.dp).testTag("gate_confirm_relocate_btn")
             ) {
                 Text("ZMIEŃ LOKACJĘ", fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
@@ -606,9 +606,9 @@ internal fun GateUnitSealDialog(
         shape = RoundedCornerShape(18.dp),
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Outlined.Lock, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(20.dp))
+                Icon(Icons.Outlined.Lock, contentDescription = null, tint = SegmentAmber, modifier = Modifier.size(20.dp))
                 Column {
-                    Text("PLOMBA I PARAMETRY PALETY", color = ChromePlatinum, fontWeight = FontWeight.ExtraBold, fontSize = 13.5.sp)
+                    Text("PLOMBA I PARAMETRY PALETY", color = SegmentAmber, fontWeight = FontWeight.ExtraBold, fontSize = 13.5.sp)
                     Text(
                         text = "${unit.externalCode} • ${unit.formatDimensionsStar() ?: "brak wymiarów"}",
                         color = TextMuted,
@@ -669,8 +669,8 @@ internal fun GateUnitSealDialog(
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    GateChoiceButton("OBCE", origin == "OBCE", Modifier.weight(1f), ChromePlatinum) { origin = "OBCE" }
-                    GateChoiceButton("PIERWOTNE", origin == "PIERWOTNE", Modifier.weight(1f), ChromePlatinum) { origin = "PIERWOTNE" }
+                    GateChoiceButton("OBCE", origin == "OBCE", Modifier.weight(1f), SegmentViolet) { origin = "OBCE" }
+                    GateChoiceButton("PIERWOTNE", origin == "PIERWOTNE", Modifier.weight(1f), ButtonPrimaryBg) { origin = "PIERWOTNE" }
                 }
             }
         },
@@ -685,7 +685,7 @@ internal fun GateUnitSealDialog(
                         origin
                     )
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                 modifier = Modifier.height(48.dp).testTag("gate_save_unit_seal_btn")
             ) {
                 Text("ZAPISZ PLOMBĘ", fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)

@@ -128,14 +128,17 @@ fun AuditLogDialog(
         confirmButton = {
             Button(
                 onClick = onDismissRequest,
-                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = com.example.ui.theme.ButtonPrimaryBg,
+                    contentColor = com.example.ui.theme.ButtonPrimaryText
+                ),
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .testTag("audit_log_ok_button")
             ) {
                 Text(
                     text = "ZAMKNIJ",
-                    color = OnNeonInk,
+                    color = com.example.ui.theme.ButtonPrimaryText,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 12.sp
                 )
@@ -149,9 +152,9 @@ fun AuditLogRowItem(log: WarehouseLogEntry) {
     val isError = log.type.contains("ERR", ignoreCase = true) || log.type.contains("FAIL", ignoreCase = true)
     val accent = when {
         isError -> MicroStatusError
-        log.type.contains("PRINT", ignoreCase = true) || log.type.contains("ZEBRA", ignoreCase = true) -> ChromePlatinum
-        log.type.contains("SCAN", ignoreCase = true) || log.type.contains("SYNC", ignoreCase = true) -> ChromeSilver
-        else -> ChromePlatinum
+        log.type.contains("PRINT", ignoreCase = true) || log.type.contains("ZEBRA", ignoreCase = true) -> com.example.ui.theme.SteelAccent
+        log.type.contains("SCAN", ignoreCase = true) || log.type.contains("SYNC", ignoreCase = true) -> com.example.ui.theme.SteelSuccess
+        else -> com.example.ui.theme.SteelViolet
     }
     Column(
         modifier = Modifier

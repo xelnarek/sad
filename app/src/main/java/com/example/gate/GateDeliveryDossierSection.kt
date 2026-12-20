@@ -209,12 +209,12 @@ internal fun GateImportDevanningHeroCard(
                         Icon(
                             imageVector = Icons.Outlined.CloudDone,
                             contentDescription = null,
-                            tint = ChromePlatinum,
+                            tint = SegmentEmerald,
                             modifier = Modifier.size(14.dp)
                         )
                         Text(
                             text = "Zdjęcia (${syncedCount}/${deliveryPhotos.size})",
-                            color = ChromePlatinum,
+                            color = SegmentEmerald,
                             fontSize = 10.5.sp,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -325,7 +325,7 @@ internal fun GateImportDevanningHeroCard(
             if (segment != GateWorkSegment.RECEIVED || !canReceive) {
                 GateQuickActionButton(
                     label = "OTWÓRZ DOSSIER",
-                    accent = ChromePlatinum,
+                    accent = SteelAccent,
                     enabled = !busy,
                     modifier = Modifier.weight(1f),
                     onClick = onClick
@@ -409,11 +409,11 @@ internal fun GateShipmentDossierAndNavSection(
                         Icon(
                             imageVector = Icons.Outlined.Edit,
                             contentDescription = null,
-                            tint = ChromePlatinum,
+                            tint = SteelAccent,
                             modifier = Modifier.size(14.dp)
                         )
                         Spacer(Modifier.width(4.dp))
-                        Text("EDYTUJ", color = ChromePlatinum, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text("EDYTUJ", color = SteelAccent, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -437,10 +437,10 @@ internal fun GateShipmentDossierAndNavSection(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Icon(Icons.Outlined.Verified, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
-                            Text("Raport wysłany", color = ChromePlatinum, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+                            Icon(Icons.Outlined.Verified, contentDescription = null, tint = SegmentEmerald, modifier = Modifier.size(16.dp))
+                            Text("Raport wysłany", color = SegmentEmerald, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
                         }
-                        Text("100.00 %", color = ChromePlatinum, fontFamily = JetBrainsMonoFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Black)
+                        Text("100.00 %", color = SegmentEmerald, fontFamily = JetBrainsMonoFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Black)
                     }
                     Text(
                         text = "Raport przekazany do administracji.${delivery.reportSentBy?.let { " ($it)" }.orEmpty()}",
@@ -449,7 +449,7 @@ internal fun GateShipmentDossierAndNavSection(
                     )
                     LinearProgressIndicator(
                         progress = { dossierReportProgress },
-                        color = ChromePlatinum,
+                        color = SegmentEmerald,
                         trackColor = BorderDark,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -480,7 +480,11 @@ internal fun GateShipmentDossierAndNavSection(
             DossierKeyValueRow(
                 label = "Status:",
                 value = statusLabel,
-                valueColor = if (delivery.reportSentAt != null || delivery.arrivedAt != null) ChromePlatinum else ChromeSilver
+                valueColor = when {
+                    delivery.reportSentAt != null -> SegmentEmerald
+                    delivery.arrivedAt != null -> SteelAccent
+                    else -> ChromeSilver
+                }
             )
 
             DossierKeyValueRow(
@@ -497,7 +501,7 @@ internal fun GateShipmentDossierAndNavSection(
                 DossierKeyValueRow(
                     label = "Waga sumaryczna jednostek (${weightSummary.weighedUnitsCount}/${weightSummary.totalUnitsCount}):",
                     value = "${formatWeight(weightSummary.unitsGrossWeightSumKg)} kg$diffText",
-                    valueColor = if ((weightSummary.weightDifferenceKg ?: 0.0) != 0.0) MicroStatusWarning else ChromePlatinum,
+                    valueColor = if ((weightSummary.weightDifferenceKg ?: 0.0) != 0.0) MicroStatusWarning else SegmentEmerald,
                     isMono = true
                 )
             }
@@ -522,7 +526,7 @@ internal fun GateShipmentDossierAndNavSection(
             DossierKeyValueRow(
                 label = "Strefa kontenerowa (bez regałów):",
                 value = "${delivery.alley} • załadunek w tym samym tygodniu",
-                valueColor = ChromePlatinum
+                valueColor = SegmentViolet
             )
 
             val dispatchesValue = when {
@@ -554,7 +558,7 @@ internal fun GateShipmentDossierAndNavSection(
                 label = "Raport C.I.R.:",
                 value = cirValue,
                 valueColor = when (delivery.cirStatus) {
-                    "OK" -> ChromePlatinum
+                    "OK" -> SegmentEmerald
                     "IRREGULARITY" -> MicroStatusError
                     else -> TextMuted
                 }
@@ -639,7 +643,7 @@ internal fun GateShipmentDossierAndNavSection(
                 DossierActionNavTile(
                     title = "Dane raportu",
                     subtitle = if (delivery.reportSentAt != null) "Wysłano 100%" else "Wyślij do adm.",
-                    accent = ChromePlatinum,
+                    accent = SteelAccent,
                     enabled = !busy && canEditDossier,
                     modifier = Modifier.weight(1f),
                     testTag = "gate_tile_admin_report",
@@ -647,7 +651,7 @@ internal fun GateShipmentDossierAndNavSection(
                         Icon(
                             imageVector = Icons.Outlined.Assessment,
                             contentDescription = null,
-                            tint = ChromePlatinum,
+                            tint = SteelAccent,
                             modifier = Modifier.size(20.dp)
                         )
                     },
@@ -661,9 +665,9 @@ internal fun GateShipmentDossierAndNavSection(
                         else -> "Uzupełnij C.I.R."
                     },
                     accent = when (delivery.cirStatus) {
-                        "OK" -> ChromePlatinum
+                        "OK" -> SegmentEmerald
                         "IRREGULARITY" -> MicroStatusError
-                        else -> ChromeSilver
+                        else -> SegmentAmber
                     },
                     enabled = !busy && canEdit,
                     modifier = Modifier.weight(1f),
@@ -673,9 +677,9 @@ internal fun GateShipmentDossierAndNavSection(
                             imageVector = Icons.Outlined.Checklist,
                             contentDescription = null,
                             tint = when (delivery.cirStatus) {
-                                "OK" -> ChromePlatinum
+                                "OK" -> SegmentEmerald
                                 "IRREGULARITY" -> MicroStatusError
-                                else -> ChromeSilver
+                                else -> SegmentAmber
                             },
                             modifier = Modifier.size(20.dp)
                         )
@@ -690,7 +694,7 @@ internal fun GateShipmentDossierAndNavSection(
                 DossierActionNavTile(
                     title = "Dodaj paletę",
                     subtitle = "Na stanie: $stagingCount szt.",
-                    accent = ChromePlatinum,
+                    accent = SegmentEmerald,
                     enabled = !busy && canEdit && delivery.closedAt == null && delivery.arrivedAt != null,
                     modifier = Modifier.weight(1f),
                     testTag = "gate_tile_add_pallet",
@@ -698,7 +702,7 @@ internal fun GateShipmentDossierAndNavSection(
                         Icon(
                             imageVector = Icons.Outlined.AddBox,
                             contentDescription = null,
-                            tint = ChromePlatinum,
+                            tint = SegmentEmerald,
                             modifier = Modifier.size(20.dp)
                         )
                     },
@@ -728,7 +732,7 @@ internal fun GateShipmentDossierAndNavSection(
                 DossierActionNavTile(
                     title = "Zmień lokację",
                     subtitle = "Obecnie: ${delivery.alley}",
-                    accent = ChromePlatinum,
+                    accent = SegmentViolet,
                     enabled = !busy && canEdit && delivery.closedAt == null,
                     modifier = Modifier.weight(1f),
                     testTag = "gate_tile_relocate",
@@ -736,7 +740,7 @@ internal fun GateShipmentDossierAndNavSection(
                         Icon(
                             imageVector = Icons.Outlined.SwapHoriz,
                             contentDescription = null,
-                            tint = ChromePlatinum,
+                            tint = SegmentViolet,
                             modifier = Modifier.size(20.dp)
                         )
                     },
@@ -818,7 +822,7 @@ internal fun GateCfsPalletUnitCard(
         if (unit.grossWeightKg != null) {
             Text(
                 text = "Rzeczywista waga brutto: ${formatWeight(unit.grossWeightKg)} kg",
-                color = ChromePlatinum,
+                color = SteelAccent,
                 fontFamily = JetBrainsMonoFontFamily,
                 fontSize = 10.5.sp,
                 fontWeight = FontWeight.Bold
@@ -865,7 +869,7 @@ internal fun GateCfsPalletUnitCard(
                 ) {
                     Text(
                         text = if (unit.sealNumber.isBlank()) "Przypisz plombę i lokację" else "PLOMBA",
-                        color = ChromePlatinum,
+                        color = SteelAccent,
                         fontSize = 9.5.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
@@ -882,7 +886,7 @@ internal fun GateCfsPalletUnitCard(
                     .background(SurfaceCardHighlight)
                     .border(1.dp, BorderDark, RoundedCornerShape(10.dp))
             ) {
-                Icon(Icons.Outlined.Print, contentDescription = "Drukuj etykietę Zebra", tint = ChromePlatinum, modifier = Modifier.size(18.dp))
+                Icon(Icons.Outlined.Print, contentDescription = "Drukuj etykietę Zebra", tint = SegmentViolet, modifier = Modifier.size(18.dp))
             }
 
             if (canModifyBlock && unit.state != GateUnitState.LOADED) {

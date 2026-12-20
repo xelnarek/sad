@@ -206,13 +206,14 @@ fun ScanTab(viewModel: AppViewModel) {
                     ) {
                         SCAN_STATUS_OPTIONS.forEach { st ->
                             val isSel = quickPasteStatus == st
+                            val stAccent = if (st == "OCZEKIWANIE") SegmentAmber else SegmentEmerald
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
                                     .heightIn(min = 48.dp)
                                     .clip(RoundedCornerShape(8.dp))
-                                    .background(if (isSel) SurfaceCardHighlight else SurfaceInput)
-                                    .border(1.dp, if (isSel) ChromePlatinum else BorderDark, RoundedCornerShape(8.dp))
+                                    .background(if (isSel) stAccent.copy(alpha = 0.14f) else SurfaceInput)
+                                    .border(1.dp, if (isSel) stAccent else BorderDark, RoundedCornerShape(8.dp))
                                     .clickable { quickPasteStatus = st },
                                 contentAlignment = Alignment.Center
                             ) {
@@ -220,12 +221,12 @@ fun ScanTab(viewModel: AppViewModel) {
                                     Icon(
                                         imageVector = if (st == "OCZEKIWANIE") Icons.Outlined.Schedule else Icons.Outlined.Inventory2,
                                         contentDescription = null,
-                                        tint = if (isSel) ChromePlatinum else TextSecondary,
+                                        tint = if (isSel) stAccent else TextSecondary,
                                         modifier = Modifier.size(13.dp)
                                     )
                                     Text(
                                         st,
-                                        color = if (isSel) ChromePlatinum else TextSecondary,
+                                        color = if (isSel) stAccent else TextSecondary,
                                         fontSize = 10.5.sp,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -253,7 +254,7 @@ fun ScanTab(viewModel: AppViewModel) {
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = TextPrimary,
                             unfocusedTextColor = TextPrimary,
-                            focusedBorderColor = ChromePlatinum,
+                            focusedBorderColor = SteelAccent,
                             unfocusedBorderColor = BorderDark,
                             focusedContainerColor = SurfaceInput,
                             unfocusedContainerColor = SurfaceInput
@@ -273,9 +274,9 @@ fun ScanTab(viewModel: AppViewModel) {
                                 }
                             }
                         ) {
-                            Icon(Icons.Outlined.ContentPaste, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.ContentPaste, contentDescription = null, tint = SteelAccent, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(5.dp))
-                            Text("WKLEJ ZE SCHOWKA", color = ChromePlatinum, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+                            Text("WKLEJ ZE SCHOWKA", color = SteelAccent, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -289,12 +290,12 @@ fun ScanTab(viewModel: AppViewModel) {
                             showQuickPasteDialog = false
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                    colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(
                         if (quickPasteStatus == "OCZEKIWANIE") "ZAPISZ (OCZEKIWANIE)" else "ZAPISZ (ZOSTAJE)",
-                        color = OnNeonInk,
+                        color = ButtonPrimaryText,
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp
                     )
@@ -344,7 +345,7 @@ fun ScanTab(viewModel: AppViewModel) {
                     WorkflowStatCard(
                         label = "WYDANE",
                         count = issuedCount,
-                        accent = TextSecondary,
+                        accent = SteelAccent,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -429,12 +430,12 @@ fun ScanTab(viewModel: AppViewModel) {
                                     ).forEach { (modeKey, modeLabel) ->
                                         val isSelected = cameraScanBehavior == modeKey
                                         val modeBg by animateColorAsState(
-                                            targetValue = if (isSelected) SurfaceCardHighlight else Color.Transparent,
+                                            targetValue = if (isSelected) SteelAccentSoft else Color.Transparent,
                                             animationSpec = tween(180),
                                             label = "cameraModeBg"
                                         )
                                         val modeBorder by animateColorAsState(
-                                            targetValue = if (isSelected) ChromePlatinum else Color.Transparent,
+                                            targetValue = if (isSelected) SteelAccent else Color.Transparent,
                                             animationSpec = tween(180),
                                             label = "cameraModeBorder"
                                         )
@@ -452,7 +453,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                         ) {
                                             Text(
                                                 text = modeLabel,
-                                                color = if (isSelected) ChromePlatinum else TextSecondary,
+                                                color = if (isSelected) SteelAccent else TextSecondary,
                                                 fontSize = 10.sp,
                                                 fontWeight = FontWeight.Bold,
                                                 maxLines = 1,
@@ -476,12 +477,12 @@ fun ScanTab(viewModel: AppViewModel) {
                                     ).forEach { (highRes, resLabel) ->
                                         val isSelected = useHighRes1080p == highRes
                                         val resBg by animateColorAsState(
-                                            targetValue = if (isSelected) SurfaceCardHighlight else Color.Transparent,
+                                            targetValue = if (isSelected) SteelAccentSoft else Color.Transparent,
                                             animationSpec = tween(180),
                                             label = "cameraResBg"
                                         )
                                         val resBorder by animateColorAsState(
-                                            targetValue = if (isSelected) ChromePlatinum else Color.Transparent,
+                                            targetValue = if (isSelected) SteelAccent else Color.Transparent,
                                             animationSpec = tween(180),
                                             label = "cameraResBorder"
                                         )
@@ -499,7 +500,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                         ) {
                                             Text(
                                                 text = resLabel,
-                                                color = if (isSelected) ChromePlatinum else TextSecondary,
+                                                color = if (isSelected) SteelAccent else TextSecondary,
                                                 fontFamily = JetBrainsMonoFontFamily,
                                                 fontSize = 10.sp,
                                                 fontWeight = FontWeight.Bold,
@@ -574,7 +575,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                 else -> null
                             }
                             val chipAccent = chipDotColor ?: SegmentEmerald
-                            val chipBg = if (isSelected) SurfaceDarkElevated else SurfaceDark
+                            val chipBg = if (isSelected) chipAccent.copy(alpha = 0.14f) else SurfaceDark
                             val chipBorder = if (isSelected) chipAccent.copy(alpha = 0.85f) else BorderDark
                             Box(
                                 modifier = Modifier
@@ -612,8 +613,8 @@ fun ScanTab(viewModel: AppViewModel) {
                         }
                     }
 
-                    val multiBg = if (multiColliStepByStep) SurfaceDarkElevated else SurfaceDark
-                    val multiBorder = if (multiColliStepByStep) SegmentEmerald.copy(alpha = 0.72f) else BorderDark
+                    val multiBg = if (multiColliStepByStep) SegmentEmerald.copy(alpha = 0.14f) else SurfaceDark
+                    val multiBorder = if (multiColliStepByStep) SegmentEmerald.copy(alpha = 0.78f) else BorderDark
 
                     if (stackMultiColli) {
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -637,7 +638,7 @@ fun ScanTab(viewModel: AppViewModel) {
                             ) {
                                 Text(
                                     text = if (multiColliStepByStep) "TRYB WIELOPACZEK: 1/N (KROKOWO)" else "TRYB WIELOPACZEK: 1 SKAN = CAŁOŚĆ",
-                                    color = if (multiColliStepByStep) ChromePlatinum else TextSecondary,
+                                    color = if (multiColliStepByStep) SegmentEmerald else TextSecondary,
                                     fontSize = 9.5.sp,
                                     fontWeight = FontWeight.Bold,
                                     maxLines = 1,
@@ -666,7 +667,7 @@ fun ScanTab(viewModel: AppViewModel) {
                             ) {
                                 Text(
                                     text = if (multiColliStepByStep) "WIELOPACZKI: 1/N" else "1 SKAN = CAŁOŚĆ",
-                                    color = if (multiColliStepByStep) ChromePlatinum else TextSecondary,
+                                    color = if (multiColliStepByStep) SegmentEmerald else TextSecondary,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
                                     maxLines = 1,
@@ -726,7 +727,7 @@ fun ScanTab(viewModel: AppViewModel) {
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = TextPrimary,
                             unfocusedTextColor = TextPrimary,
-                            focusedBorderColor = ChromePlatinum,
+                            focusedBorderColor = SteelAccent,
                             unfocusedBorderColor = BorderDark,
                             focusedContainerColor = SurfaceInput,
                             unfocusedContainerColor = SurfaceDark
@@ -773,6 +774,7 @@ fun ScanTab(viewModel: AppViewModel) {
                             Icon(
                                 Icons.Outlined.CameraAlt,
                                 contentDescription = "Aparat",
+                                tint = if (isLiveCameraActive) MicroStatusError else SegmentEmerald,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(5.dp))
@@ -801,6 +803,7 @@ fun ScanTab(viewModel: AppViewModel) {
                             Icon(
                                 Icons.Outlined.ContentPaste,
                                 contentDescription = "Wklej masowo",
+                                tint = SegmentViolet,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(5.dp))
@@ -827,8 +830,8 @@ fun ScanTab(viewModel: AppViewModel) {
                                 .height(48.dp)
                                 .testTag("scan_submit_button"),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = ChromePlatinum,
-                                contentColor = OnNeonInk,
+                                containerColor = ButtonPrimaryBg,
+                                contentColor = ButtonPrimaryText,
                                 disabledContainerColor = SurfaceCardHighlight,
                                 disabledContentColor = TextMuted
                             ),
@@ -851,16 +854,19 @@ fun ScanTab(viewModel: AppViewModel) {
 
             item(key = "scan_status") {
                 // Flat Industrial Dark Graphite Status Panel
-                val panelBorderColor = when {
+                val panelAccentColor = when {
                     scanStatus.isError || scanStatus.dest == "ERROR" -> MicroStatusError
-                    scanStatus.awb.isNotBlank() -> BorderLight
+                    scanStatus.dest.isNotBlank() -> statusColor
+                    scanStatus.awb.isNotBlank() -> SteelAccent
                     else -> BorderDark
                 }
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(SurfaceDark, RoundedCornerShape(14.dp))
-                        .border(1.dp, panelBorderColor, RoundedCornerShape(14.dp)),
+                        .uhdGlassSurface(
+                            shape = RoundedCornerShape(14.dp),
+                            accentColor = panelAccentColor
+                        ),
                     contentAlignment = Alignment.Center
                 ) {
                     Column(
@@ -874,7 +880,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                 ProcessingHUDIndicator(
                                     text = "PRZETWARZANIE SKANU AWB...",
                                     detail = "Weryfikacja przewoźnika i sektorów",
-                                    accentColor = ChromePlatinum
+                                    accentColor = SteelAccent
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                             }
@@ -970,25 +976,25 @@ fun ScanTab(viewModel: AppViewModel) {
                                                     .heightIn(min = 48.dp),
                                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                                             ) {
-                                                Icon(Icons.Outlined.ContentCopy, "Kopiuj AWB", tint = ChromePlatinum, modifier = Modifier.size(14.dp))
+                                                Icon(Icons.Outlined.ContentCopy, "Kopiuj AWB", tint = SteelAccent, modifier = Modifier.size(14.dp))
                                                 Spacer(modifier = Modifier.width(5.dp))
-                                                Text("KOPIUJ AWB", color = ChromePlatinum, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                                                Text("KOPIUJ AWB", color = TextPrimary, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                                             }
                                         }
 
                                         Button(
                                             onClick = { viewModel.openPrintEditorFromScan() },
                                             colors = ButtonDefaults.buttonColors(containerColor = SurfaceInput),
-                                            border = BorderStroke(1.dp, BorderLight),
+                                            border = BorderStroke(1.dp, SteelAccent.copy(alpha = 0.65f)),
                                             shape = RoundedCornerShape(8.dp),
                                             modifier = Modifier
                                                 .heightIn(min = 48.dp)
                                                 .testTag("scan_print_label_button"),
                                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                                         ) {
-                                            Icon(Icons.Outlined.Print, "Drukuj etykietę", tint = ChromePlatinum, modifier = Modifier.size(15.dp))
+                                            Icon(Icons.Outlined.Print, "Drukuj etykietę", tint = SteelAccent, modifier = Modifier.size(15.dp))
                                             Spacer(modifier = Modifier.width(5.dp))
-                                            Text("DRUKUJ ETYKIETĘ", color = ChromePlatinum, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                                            Text("DRUKUJ ETYKIETĘ", color = TextPrimary, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                                         }
                                     }
                                 }
@@ -1133,7 +1139,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                                 .fillMaxWidth()
                                                 .height(6.dp)
                                                 .clip(RoundedCornerShape(3.dp)),
-                                            color = ChromePlatinum,
+                                            color = SteelAccent,
                                             trackColor = SurfaceInput
                                         )
                                         Spacer(modifier = Modifier.height(6.dp))
@@ -1155,7 +1161,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                         ) {
                                             Button(
                                                 onClick = { viewModel.acceptFullPackage(scanStatus.awb) },
-                                                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                                                colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                                                 shape = RoundedCornerShape(8.dp),
                                                 modifier = Modifier
                                                     .weight(1.3f)
@@ -1165,7 +1171,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                             ) {
                                                 Text(
                                                     "CAŁOŚĆ OK ($safeTotal/$safeTotal)",
-                                                    color = OnNeonInk,
+                                                    color = ButtonPrimaryText,
                                                     fontSize = 10.sp,
                                                     fontWeight = FontWeight.Bold
                                                 )
@@ -1184,7 +1190,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                             ) {
                                                 Text(
                                                     "+1 SZTUKA (${safeScanned + 1}/$safeTotal)",
-                                                    color = ChromePlatinum,
+                                                    color = TextPrimary,
                                                     fontSize = 9.5.sp,
                                                     fontWeight = FontWeight.Bold
                                                 )
@@ -1199,7 +1205,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                 ) {
                                     Text(
                                         text = "COLLI: $safeScanned/$safeTotal szt.",
-                                        color = ChromePlatinum,
+                                        color = SteelAccent,
                                         fontFamily = JetBrainsMonoFontFamily,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 11.5.sp
@@ -1208,7 +1214,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                     if (scanStatus.awb.isNotBlank() && safeScanned < safeTotal) {
                                         Button(
                                             onClick = { viewModel.acceptFullPackage(scanStatus.awb) },
-                                            colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                                            colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                                             shape = RoundedCornerShape(8.dp),
                                             modifier = Modifier
@@ -1218,7 +1224,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                                 "WPROWADŹ CAŁOŚĆ ($safeTotal/$safeTotal)",
                                                 fontSize = 9.5.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = OnNeonInk
+                                                color = ButtonPrimaryText
                                             )
                                         }
                                     }
@@ -1271,16 +1277,9 @@ fun ScanTab(viewModel: AppViewModel) {
                                 Row(
                                     modifier = Modifier
                                         .weight(1f)
-                                        .clip(RoundedCornerShape(14.dp))
-                                        .background(
-                                            Brush.verticalGradient(
-                                                listOf(SurfaceVariantDark, SurfaceDark)
-                                            )
-                                        )
-                                        .border(
-                                            1.dp,
-                                            if (complete) SegmentEmerald.copy(alpha = 0.72f) else sColor.copy(alpha = 0.35f),
-                                            RoundedCornerShape(14.dp)
+                                        .uhdGlassSurface(
+                                            shape = RoundedCornerShape(14.dp),
+                                            accentColor = if (complete) SegmentEmerald else sColor
                                         )
                                         .padding(horizontal = 10.dp, vertical = 10.dp),
                                     verticalAlignment = Alignment.CenterVertically,
@@ -1357,8 +1356,17 @@ fun ScanTab(viewModel: AppViewModel) {
                     SCAN_HISTORY_FILTERS.forEach { chip ->
                         val isSelected = historyFilter == chip
                         val chipCount = historyCounts[chip] ?: 0
-                        val histChipBg = if (isSelected) SurfaceCardHighlight else SurfaceDark
-                        val histChipBorder = if (isSelected) ChromePlatinum else BorderDark
+                        val chipAccent = when (chip) {
+                            "PATON" -> NeonPaton
+                            "B25" -> NeonB25
+                            "B10" -> NeonB10
+                            "WC" -> NeonWc
+                            "ZOSTAJE" -> NeonZostaje
+                            "BŁĄD" -> MicroStatusError
+                            else -> SteelAccent
+                        }
+                        val histChipBg = if (isSelected) chipAccent.copy(alpha = 0.16f) else SurfaceDark
+                        val histChipBorder = if (isSelected) chipAccent.copy(alpha = 0.85f) else BorderDark
                         Box(
                             modifier = Modifier
                                 .minimumInteractiveComponentSize()
@@ -1373,7 +1381,7 @@ fun ScanTab(viewModel: AppViewModel) {
                         ) {
                             Text(
                                 text = "$chip ($chipCount)",
-                                color = if (isSelected) ChromePlatinum else TextSecondary,
+                                color = if (isSelected) chipAccent else TextSecondary,
                                 fontSize = 9.5.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -1546,13 +1554,13 @@ fun ScanTab(viewModel: AppViewModel) {
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Button(
                                     onClick = { viewModel.acceptFullPackage(entry.awb) },
-                                    colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                                    colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
                                     shape = RoundedCornerShape(8.dp),
                                     modifier = Modifier
                                         .heightIn(min = 48.dp)
                                 ) {
-                                    Text("$multiTotal/$multiTotal OK", color = OnNeonInk, fontSize = 9.5.sp, fontWeight = FontWeight.Bold)
+                                    Text("$multiTotal/$multiTotal OK", color = ButtonPrimaryText, fontSize = 9.5.sp, fontWeight = FontWeight.Bold)
                                 }
                                 Spacer(modifier = Modifier.width(6.dp))
                             }
@@ -1588,35 +1596,47 @@ private fun WorkflowStatCard(
 ) {
     Column(
         modifier = modifier
-            .background(SurfaceDark, RoundedCornerShape(12.dp))
-            .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
-            .padding(horizontal = 10.dp, vertical = 10.dp),
+            .uhdGlassSurface(
+                shape = RoundedCornerShape(12.dp),
+                accentColor = accent
+            ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp)
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(2.5.dp)
+                .background(accent.copy(alpha = 0.85f))
+        )
+        Column(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
-                modifier = Modifier
-                    .size(6.dp)
-                    .background(accent, CircleShape)
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(6.dp)
+                        .background(accent, CircleShape)
+                )
+                Text(
+                    text = label,
+                    fontSize = 10.sp,
+                    color = accent,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.4.sp,
+                    maxLines = 1
+                )
+            }
+            Spacer(modifier = Modifier.height(3.dp))
             Text(
-                text = label,
-                fontSize = 10.sp,
-                color = TextSecondary,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.4.sp,
-                maxLines = 1
+                text = "$count",
+                fontSize = 22.sp,
+                style = MetricMonoStyle,
+                color = TextPrimary
             )
         }
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = "$count",
-            fontSize = 22.sp,
-            style = MetricMonoStyle,
-            color = TextPrimary
-        )
     }
 }

@@ -48,12 +48,15 @@ import com.example.ui.components.DetailedNetworkAndSnapshotCard
 import com.example.ui.components.GateCollectionsSnapshotBreakdown
 import com.example.ui.components.MultiUserPresenceListCard
 import com.example.ui.theme.BorderLight
+import com.example.ui.theme.ButtonPrimaryBg
+import com.example.ui.theme.ButtonPrimaryText
 import com.example.ui.theme.ChromePlatinum
 import com.example.ui.theme.ChromeSilver
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.MicroStatusError
 import com.example.ui.theme.MicroStatusLive
 import com.example.ui.theme.OnNeonInk
+import com.example.ui.theme.SteelAccent
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceDarkElevated
 import com.example.ui.theme.SurfaceVariantDark
@@ -86,7 +89,7 @@ internal fun GatePhotoSourceChooserDialog(
                 )
                 Button(
                     onClick = { onTakeCameraPhoto(category) },
-                    colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                    colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp)
@@ -104,9 +107,9 @@ internal fun GatePhotoSourceChooserDialog(
                         .height(48.dp)
                         .testTag("gate_pick_photo_button")
                 ) {
-                    Icon(Icons.Outlined.PhotoLibrary, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Outlined.PhotoLibrary, contentDescription = null, tint = SteelAccent, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("WYBIERZ Z GALERII", color = ChromePlatinum, fontWeight = FontWeight.Bold)
+                    Text("WYBIERZ Z GALERII", color = SteelAccent, fontWeight = FontWeight.Bold)
                 }
                 if (existingInCategory != null) {
                     TextButton(
@@ -212,7 +215,7 @@ internal fun GateOnlineUsersDialog(
                         .size(8.dp)
                         .background(if (isLiveDialog) MicroStatusLive else MicroStatusError, CircleShape)
                 )
-                Icon(Icons.Outlined.Group, contentDescription = null, tint = ChromePlatinum)
+                Icon(Icons.Outlined.Group, contentDescription = null, tint = SteelAccent)
                 Text("SIEĆ, GATE 8/8 ON-SNAPSHOT", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
             }
         },
@@ -271,7 +274,7 @@ internal fun GateOnlineUsersDialog(
                     ) {
                         Text(
                             text = "ZALOGUJ PRZEZ PRZEGLĄDARKĘ (KLON DUAL APP)",
-                            color = ChromePlatinum,
+                            color = SteelAccent,
                             fontWeight = FontWeight.Bold,
                             fontSize = 10.5.sp
                         )
@@ -305,7 +308,7 @@ internal fun GateOnlineUsersDialog(
         confirmButton = {
             Button(
                 onClick = onDismiss,
-                colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {
                 Text("ZAMKNIJ", fontWeight = FontWeight.Bold)

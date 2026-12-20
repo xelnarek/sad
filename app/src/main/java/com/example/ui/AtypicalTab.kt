@@ -307,7 +307,7 @@ fun AtypicalTab(
                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                                     modifier = Modifier.heightIn(min = 48.dp)
                                 ) {
-                                    Text("ZALOGUJ GOOGLE", color = ChromePlatinum, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                    Text("ZALOGUJ GOOGLE", color = SteelAccent, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                                 }
                                 OutlinedButton(
                                     onClick = {
@@ -587,9 +587,9 @@ fun AtypicalTab(
                                 border = BorderStroke(1.dp, BorderLight),
                                 modifier = Modifier.heightIn(min = 48.dp)
                             ) {
-                                Icon(Icons.Outlined.Close, contentDescription = null, tint = ChromePlatinum, modifier = Modifier.size(16.dp))
+                                Icon(Icons.Outlined.Close, contentDescription = null, tint = SteelAccent, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("WYCZYŚĆ FILTRY", color = ChromePlatinum, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                Text("WYCZYŚĆ FILTRY", color = SteelAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                             }
                         }
                     }

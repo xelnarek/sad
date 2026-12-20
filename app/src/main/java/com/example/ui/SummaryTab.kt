@@ -467,18 +467,19 @@ fun SummaryTab(
                                 onClick = { viewModel.runSystemTests() },
                                 enabled = !isDiagRunning,
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = ChromePlatinum,
-                                    disabledContainerColor = ChromePlatinum.copy(alpha = 0.6f)
+                                    containerColor = ButtonPrimaryBg,
+                                    contentColor = ButtonPrimaryText,
+                                    disabledContainerColor = ButtonPrimaryBg.copy(alpha = 0.45f)
                                 ),
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
                                 shape = RoundedCornerShape(10.dp),
                                 modifier = Modifier.weight(1f).height(48.dp)
                             ) {
-                                Icon(Icons.Outlined.PlayArrow, null, tint = OnNeonInk, modifier = Modifier.size(15.dp))
+                                Icon(Icons.Outlined.PlayArrow, null, tint = ButtonPrimaryText, modifier = Modifier.size(15.dp))
                                 Spacer(modifier = Modifier.width(5.dp))
                                 Text(
                                     if (isDiagRunning) "TESTOWANIE..." else "TESTY",
-                                    color = OnNeonInk,
+                                    color = ButtonPrimaryText,
                                     fontSize = 10.5.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -728,7 +729,7 @@ fun SummaryTab(
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(10.dp),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = ChromePlatinum,
+                            focusedBorderColor = SteelAccent,
                             unfocusedBorderColor = BorderDark,
                             focusedTextColor = TextPrimary,
                             unfocusedTextColor = TextPrimary
@@ -741,11 +742,11 @@ fun SummaryTab(
                                 newAllowedUserName = ""
                             }
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                        colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.height(48.dp)
                     ) {
-                        Text("+ DODAJ", color = OnNeonInk, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                        Text("+ DODAJ", color = ButtonPrimaryText, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                     }
                 }
             }
@@ -807,13 +808,13 @@ fun SummaryTab(
                     Button(
                         onClick = { viewModel.copyFullAppCodeAndDataToClipboard(context) },
                         enabled = canManageWorkspace,
-                        colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                        colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                         modifier = Modifier.weight(1.3f).height(48.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Outlined.ContentCopy, null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Outlined.ContentCopy, null, tint = ButtonPrimaryText, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("KOPIUJ KOD I BAZĘ", fontSize = 10.5.sp, color = OnNeonInk, fontWeight = FontWeight.Bold)
+                        Text("KOPIUJ KOD I BAZĘ", fontSize = 10.5.sp, color = ButtonPrimaryText, fontWeight = FontWeight.Bold)
                     }
 
                     Button(
@@ -898,19 +899,20 @@ fun SummaryTab(
                             },
                             enabled = !isReportBusy,
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = ChromePlatinum,
-                                disabledContainerColor = ChromePlatinum.copy(alpha = 0.6f)
+                                containerColor = ButtonPrimaryBg,
+                                contentColor = ButtonPrimaryText,
+                                disabledContainerColor = ButtonPrimaryBg.copy(alpha = 0.45f)
                             ),
                             modifier = Modifier.weight(1f).height(48.dp),
                             shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
                         ) {
-                            Icon(Icons.Outlined.Email, null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.Email, null, tint = ButtonPrimaryText, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 if (isSendingReportEmail) "PRZYGOTOWANIE..." else "WYŚLIJ RAPORT E-MAIL",
                                 fontSize = 10.sp,
-                                color = OnNeonInk,
+                                color = ButtonPrimaryText,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -1068,7 +1070,7 @@ fun SummaryTab(
                         Button(
                             onClick = { viewModel.generateAndOpenAuditPdf(context) },
                             enabled = !isGeneratingAuditPdf,
-                            colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum),
+                            colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                             modifier = Modifier
                                 .weight(1.1f)
                                 .heightIn(min = 48.dp)
@@ -1076,9 +1078,9 @@ fun SummaryTab(
                             shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
                         ) {
-                            Icon(Icons.Outlined.Download, null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Outlined.Download, null, tint = ButtonPrimaryText, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(5.dp))
-                            Text(if (isGeneratingAuditPdf) "TWORZENIE..." else "POBIERZ MASTER PDF", fontSize = 10.5.sp, color = OnNeonInk, fontWeight = FontWeight.Bold, maxLines = 1)
+                            Text(if (isGeneratingAuditPdf) "TWORZENIE..." else "POBIERZ MASTER PDF", fontSize = 10.5.sp, color = ButtonPrimaryText, fontWeight = FontWeight.Bold, maxLines = 1)
                         }
 
                         Button(
@@ -1141,24 +1143,22 @@ fun SummaryTab(
                 contentType = { _, _ -> "history_row" }
             ) { _, h ->
                 val sColor = when (h.dest) {
-                    "PATON" -> MonochromeTier1
-                    "B25" -> MonochromeTier2
-                    "B10" -> MonochromeTier3
-                    "WC" -> MonochromeTier4
-                    else -> MonochromeTier3
+                    "PATON" -> NeonPaton
+                    "B25" -> NeonB25
+                    "B10" -> NeonB10
+                    "WC" -> NeonWc
+                    else -> SteelTextSecondary
                 }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 3.5.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(SurfaceDark)
-                        .border(1.dp, BorderDark, RoundedCornerShape(12.dp)),
+                        .uhdGlassSurface(shape = RoundedCornerShape(12.dp), accentColor = sColor),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(
                         modifier = Modifier
-                            .width(5.dp)
+                            .width(4.dp)
                             .height(52.dp)
                             .background(sColor)
                     )
@@ -1181,11 +1181,11 @@ fun SummaryTab(
 
                         Box(
                             modifier = Modifier
-                                .background(SurfaceInput, RoundedCornerShape(8.dp))
-                                .border(1.dp, BorderLight, RoundedCornerShape(8.dp))
+                                .background(sColor.copy(alpha = 0.14f), RoundedCornerShape(8.dp))
+                                .border(1.dp, sColor.copy(alpha = 0.45f), RoundedCornerShape(8.dp))
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
                         ) {
-                            Text(h.dest, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 10.5.sp, letterSpacing = 0.4.sp)
+                            Text(h.dest, color = sColor, fontWeight = FontWeight.Bold, fontSize = 10.5.sp, letterSpacing = 0.4.sp)
                         }
                     }
                 }
@@ -1239,9 +1239,9 @@ fun SummaryTab(
                             showImportModal = false
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum)
+                    colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText)
                 ) {
-                    Text("PRZYWRÓĆ", color = OnNeonInk, fontWeight = FontWeight.Bold)
+                    Text("PRZYWRÓĆ", color = ButtonPrimaryText, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
@@ -1269,7 +1269,7 @@ fun SummaryTab(
             onDismissRequest = { showDecryptedCodeModal = false },
             title = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(Icons.Outlined.Code, null, tint = ChromePlatinum)
+                    Icon(Icons.Outlined.Code, null, tint = SteelAccent)
                     Text("ODSZYFROWANY KOD I MANIFEST APKI", fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 }
             },
@@ -1288,7 +1288,7 @@ fun SummaryTab(
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = TextPrimary,
                             unfocusedTextColor = TextPrimary,
-                            focusedBorderColor = ChromePlatinum,
+                            focusedBorderColor = SteelAccent,
                             unfocusedBorderColor = BorderDark
                         )
                     )
@@ -1300,9 +1300,9 @@ fun SummaryTab(
                         viewModel.copyFullAppCodeAndDataToClipboard(context)
                         showDecryptedCodeModal = false
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum)
+                    colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText)
                 ) {
-                    Text("KOPIUJ DO SCHOWKA", fontWeight = FontWeight.Bold, color = OnNeonInk)
+                    Text("KOPIUJ DO SCHOWKA", fontWeight = FontWeight.Bold, color = ButtonPrimaryText)
                 }
             },
             dismissButton = {

@@ -382,7 +382,10 @@ fun DetailedNetworkAndSnapshotCard(
                         onClick = onGoogleSignIn,
                         shape = RoundedCornerShape(9.dp),
                         border = null,
-                        colors = ButtonDefaults.outlinedButtonColors(containerColor = ChromePlatinum),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = com.example.ui.theme.ButtonPrimaryBg,
+                            contentColor = com.example.ui.theme.ButtonPrimaryText
+                        ),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                         modifier = Modifier
                             .weight(1f)
@@ -391,7 +394,7 @@ fun DetailedNetworkAndSnapshotCard(
                     ) {
                         Text(
                             text = "ZALOGUJ GOOGLE",
-                            color = OnNeonInk,
+                            color = com.example.ui.theme.ButtonPrimaryText,
                             fontSize = 9.5.sp,
                             fontWeight = FontWeight.ExtraBold,
                             maxLines = 1

@@ -1028,7 +1028,7 @@ fun GateScreen(
             .then(
                 if (showStandaloneHeader) {
                     Modifier
-                        .uhdAmbientBackdrop(primaryGlow = ChromePlatinum, secondaryGlow = ChromeSilver)
+                        .uhdAmbientBackdrop(primaryGlow = SteelAccent, secondaryGlow = SegmentViolet)
                         .windowInsetsPadding(WindowInsets.safeDrawing)
                 } else {
                     Modifier
@@ -1059,7 +1059,7 @@ fun GateScreen(
         )
         val cloudTextColor = when {
             !isNetworkOnline || hasPermissionError || signedInCloudAccount == null -> MicroStatusError
-            effectivelyLive -> ChromePlatinum
+            effectivelyLive -> SegmentEmerald
             else -> ChromeSilver
         }
         val isTrulyOnline = isNetworkOnline && !signedInCloudAccount.isNullOrBlank() && isRealtimeConnected && !hasPermissionError
@@ -1206,7 +1206,7 @@ fun GateScreen(
                     if (showStandaloneHeader) {
                         Button(
                             onClick = onLogout,
-                            colors = ButtonDefaults.buttonColors(containerColor = ChromePlatinum, contentColor = OnNeonInk),
+                            colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(48.dp)
@@ -1384,6 +1384,7 @@ fun GateScreen(
                         gateAllNavTabs.forEach { tab ->
                             val isSelected = selectedTab == tab
                             val badgeCount = gateTabBadge(tab)
+                            val tabAccent = gateTabAccent(tab)
                             NavigationRailItem(
                                 selected = isSelected,
                                 onClick = { navigateGateTab(tab) },
@@ -1395,19 +1396,19 @@ fun GateScreen(
                                     ) {
                                         Box(
                                             modifier = Modifier
-                                                .width(2.dp)
+                                                .width(2.5.dp)
                                                 .height(22.dp)
                                                 .background(
-                                                    if (isSelected) SteelAccent else Color.Transparent,
-                                                    RoundedCornerShape(1.dp)
+                                                    if (isSelected) tabAccent else Color.Transparent,
+                                                    RoundedCornerShape(1.5.dp)
                                                 )
                                         )
                                         BadgedBox(
                                             badge = {
                                                 if (badgeCount > 0) {
                                                     Badge(
-                                                        containerColor = if (isSelected) SteelAccent else if (tab == GateTab.REGISTRY) SteelDangerSoft else SteelSurface2,
-                                                        contentColor = if (isSelected) SteelOnAccent else if (tab == GateTab.REGISTRY) SteelDanger else SteelTextPrimary
+                                                        containerColor = if (isSelected) tabAccent else if (tab == GateTab.REGISTRY) SteelDangerSoft else tabAccent.copy(alpha = 0.16f),
+                                                        contentColor = if (isSelected) ButtonPrimaryText else if (tab == GateTab.REGISTRY) SteelDanger else tabAccent
                                                     ) {
                                                         Text(
                                                             text = if (badgeCount > 99) "99+" else badgeCount.toString(),
@@ -1419,11 +1420,19 @@ fun GateScreen(
                                                 }
                                             }
                                         ) {
-                                            Icon(
-                                                imageVector = gateTabIcon(tab),
-                                                contentDescription = tab.title,
-                                                modifier = Modifier.size(22.dp)
-                                            )
+                                            Box(
+                                                modifier = Modifier
+                                                    .clip(RoundedCornerShape(8.dp))
+                                                    .background(if (isSelected) tabAccent.copy(alpha = 0.14f) else Color.Transparent)
+                                                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Icon(
+                                                    imageVector = gateTabIcon(tab),
+                                                    contentDescription = tab.title,
+                                                    modifier = Modifier.size(20.dp)
+                                                )
+                                            }
                                         }
                                     }
                                 },
@@ -1438,8 +1447,8 @@ fun GateScreen(
                                     )
                                 },
                                 colors = NavigationRailItemDefaults.colors(
-                                    selectedIconColor = SteelAccent,
-                                    selectedTextColor = SteelTextPrimary,
+                                    selectedIconColor = tabAccent,
+                                    selectedTextColor = tabAccent,
                                     indicatorColor = Color.Transparent,
                                     unselectedIconColor = SteelTextMuted,
                                     unselectedTextColor = SteelTextMuted
@@ -2352,6 +2361,7 @@ fun GateScreen(
                                 gatePrimaryNavTabs.forEach { tab ->
                                     val isSelected = selectedTab == tab
                                     val badgeCount = gateTabBadge(tab)
+                                    val tabAccent = gateTabAccent(tab)
                                     NavigationBarItem(
                                         selected = isSelected,
                                         onClick = { navigateGateTab(tab) },
@@ -2364,18 +2374,18 @@ fun GateScreen(
                                                 Box(
                                                     modifier = Modifier
                                                         .width(24.dp)
-                                                        .height(2.dp)
+                                                        .height(2.5.dp)
                                                         .background(
-                                                            if (isSelected) SteelAccent else Color.Transparent,
-                                                            RoundedCornerShape(1.dp)
+                                                            if (isSelected) tabAccent else Color.Transparent,
+                                                            RoundedCornerShape(1.5.dp)
                                                         )
                                                 )
                                                 BadgedBox(
                                                     badge = {
                                                         if (badgeCount > 0) {
                                                             Badge(
-                                                                containerColor = if (isSelected) SteelAccent else if (tab == GateTab.REGISTRY) SteelDangerSoft else SteelSurface2,
-                                                                contentColor = if (isSelected) SteelOnAccent else if (tab == GateTab.REGISTRY) SteelDanger else SteelTextPrimary
+                                                                containerColor = if (isSelected) tabAccent else if (tab == GateTab.REGISTRY) SteelDangerSoft else tabAccent.copy(alpha = 0.16f),
+                                                                contentColor = if (isSelected) ButtonPrimaryText else if (tab == GateTab.REGISTRY) SteelDanger else tabAccent
                                                             ) {
                                                                 Text(
                                                                     text = if (badgeCount > 99) "99+" else badgeCount.toString(),
@@ -2387,11 +2397,19 @@ fun GateScreen(
                                                         }
                                                     }
                                                 ) {
-                                                    Icon(
-                                                        imageVector = gateTabIcon(tab),
-                                                        contentDescription = tab.title,
-                                                        modifier = Modifier.size(22.dp)
-                                                    )
+                                                    Box(
+                                                        modifier = Modifier
+                                                            .clip(RoundedCornerShape(8.dp))
+                                                            .background(if (isSelected) tabAccent.copy(alpha = 0.14f) else Color.Transparent)
+                                                            .padding(horizontal = 8.dp, vertical = 3.dp),
+                                                        contentAlignment = Alignment.Center
+                                                    ) {
+                                                        Icon(
+                                                            imageVector = gateTabIcon(tab),
+                                                            contentDescription = tab.title,
+                                                            modifier = Modifier.size(20.dp)
+                                                        )
+                                                    }
                                                 }
                                             }
                                         },
@@ -2406,8 +2424,8 @@ fun GateScreen(
                                             )
                                         },
                                         colors = NavigationBarItemDefaults.colors(
-                                            selectedIconColor = SteelAccent,
-                                            selectedTextColor = SteelTextPrimary,
+                                            selectedIconColor = tabAccent,
+                                            selectedTextColor = tabAccent,
                                             indicatorColor = Color.Transparent,
                                             unselectedIconColor = SteelTextMuted,
                                             unselectedTextColor = SteelTextMuted

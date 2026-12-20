@@ -56,6 +56,7 @@ import com.example.ui.theme.BorderDark
 import com.example.ui.theme.BorderLight
 import com.example.ui.theme.ChromePlatinum
 import com.example.ui.theme.ChromeSilver
+import com.example.ui.theme.SteelAccent
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.MicroStatusError
 import com.example.ui.theme.MicroStatusLive
@@ -90,11 +91,11 @@ val barcodeContentPresets: List<Pair<String, String>> = listOf(
 fun darkFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
     focusedTextColor = TextPrimary,
     unfocusedTextColor = TextPrimary,
-    focusedBorderColor = ChromePlatinum,
+    focusedBorderColor = SteelAccent,
     unfocusedBorderColor = BorderLight,
-    focusedLabelColor = ChromePlatinum,
+    focusedLabelColor = SteelAccent,
     unfocusedLabelColor = TextSecondary,
-    cursorColor = ChromePlatinum
+    cursorColor = SteelAccent
 )
 
 @Composable
