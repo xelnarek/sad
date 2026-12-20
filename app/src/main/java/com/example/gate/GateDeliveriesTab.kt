@@ -689,7 +689,7 @@ internal fun GateDeliveriesTab(
         val diff = del.actualUnits - del.plannedUnits
         AlertDialog(
             onDismissRequest = { quickCloseDelivery = null },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp),
             title = { Text("ZAMKNĄĆ PRZESYŁKĘ?", color = TextPrimary, fontWeight = FontWeight.Bold) },
             text = {
@@ -731,7 +731,7 @@ internal fun GateDeliveriesTab(
     pendingDeleteDelivery?.let { del ->
         AlertDialog(
             onDismissRequest = { pendingDeleteDelivery = null },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp),
             title = {
                 Text(
@@ -1023,7 +1023,7 @@ private fun GateQuickRampArrivalDialog(
     var ramp by remember(delivery.id) { mutableStateOf(delivery.ramp?.takeIf { it.isNotBlank() } ?: GATE_STANDARD_RAMPS.first()) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = SurfaceVariantDark,
+        containerColor = SurfaceDark,
         shape = RoundedCornerShape(18.dp),
         title = {
             Text("PODSTAWIENIE NA RAMPĘ • ${delivery.reference}", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
@@ -1400,7 +1400,7 @@ internal fun GateAssignDeliverySlotDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = SurfaceVariantDark,
+        containerColor = SurfaceDark,
         shape = RoundedCornerShape(18.dp),
         title = { Text("SLOT RAMPY • ${delivery.reference}", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.sp) },
         text = {

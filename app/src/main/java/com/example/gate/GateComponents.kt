@@ -52,6 +52,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -484,13 +485,13 @@ internal fun GatePhotoThumbnail(
                     .align(Alignment.BottomEnd)
                     .padding(3.dp)
                     .clip(RoundedCornerShape(5.dp))
-                    .background(DarkBackground.copy(alpha = 0.85f))
-                    .border(1.dp, BorderLight, RoundedCornerShape(5.dp))
+                    .background(com.example.ui.theme.ScannerViewfinderHudBg)
+                    .border(1.dp, com.example.ui.theme.ScannerViewfinderBorder, RoundedCornerShape(5.dp))
                     .padding(horizontal = 4.dp, vertical = 1.dp)
             ) {
                 Text(
                     text = "+$extraCount",
-                    color = ChromePlatinum,
+                    color = com.example.ui.theme.ScannerViewfinderText,
                     fontFamily = JetBrainsMonoFontFamily,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold
@@ -829,7 +830,7 @@ internal fun GatePhotoPreviewDialog(
                             .fillMaxWidth()
                             .heightIn(min = 200.dp, max = 420.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(DarkBackground)
+                            .background(ChromeBarSurface)
                     )
                 } else {
                     Box(
@@ -892,7 +893,7 @@ internal fun GateBlockUnitDialog(
     var reason by remember(unit.id) { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = SurfaceVariantDark,
+        containerColor = SurfaceDark,
         shape = RoundedCornerShape(18.dp),
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1198,6 +1199,12 @@ internal fun GateSegmentedStatusSubMenu(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .shadow(
+                elevation = 3.dp,
+                shape = RoundedCornerShape(14.dp),
+                ambientColor = Color.Black.copy(alpha = 0.28f),
+                spotColor = Color.Black.copy(alpha = 0.34f)
+            )
             .background(SurfaceDark, RoundedCornerShape(14.dp))
             .border(1.dp, BorderDark, RoundedCornerShape(14.dp))
             .padding(8.dp),
@@ -1219,7 +1226,7 @@ internal fun GateSegmentedStatusSubMenu(
                 Row(
                     modifier = modifier
                         .clip(RoundedCornerShape(12.dp))
-                        .background(DarkBackground)
+                        .background(SurfaceInput)
                         .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
                         .padding(3.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -1455,6 +1462,12 @@ internal fun GateStatusAccentCard(
     Box(
         modifier = modifier
             .fillMaxWidth()
+            .shadow(
+                elevation = 3.dp,
+                shape = shape,
+                ambientColor = Color.Black.copy(alpha = 0.25f),
+                spotColor = Color.Black.copy(alpha = 0.30f)
+            )
             .then(if (onClick != null) Modifier.tactilePressScale(interactionSource, pressedScale = 0.985f) else Modifier)
             .clip(shape)
             .background(cardBg)

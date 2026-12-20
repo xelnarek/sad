@@ -1077,7 +1077,7 @@ private fun DossierActionNavTile(
         modifier = modifier
             .testTag(testTag)
             .clip(RoundedCornerShape(10.dp))
-            .background(if (enabled) DarkBackgroundElevated else DarkBackgroundElevated.copy(alpha = 0.5f))
+            .background(if (enabled) SurfaceDark else SurfaceVariantDark)
             .border(1.dp, BorderDark, RoundedCornerShape(10.dp))
             .clickable(enabled = enabled, onClick = onClick)
             .padding(8.dp),

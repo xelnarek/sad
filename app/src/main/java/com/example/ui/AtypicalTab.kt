@@ -51,6 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -66,6 +67,7 @@ import com.example.data.SnapshotHealthState
 import com.example.data.formatRelativeAgeShort
 import androidx.compose.foundation.border
 import com.example.ui.components.colorForSnapshotState
+import com.example.ui.components.uhdGlassSurface
 import com.example.ui.theme.BorderActive
 import com.example.ui.theme.BorderDark
 import com.example.ui.theme.BorderLight
@@ -76,8 +78,10 @@ import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.MicroStatusError
 import com.example.ui.theme.MicroStatusLive
 import com.example.ui.theme.MicroStatusWarning
+import com.example.ui.theme.OnNeonInk
 import com.example.ui.theme.SpaceGroteskFontFamily
 import com.example.ui.theme.SurfaceDark
+import com.example.ui.theme.SurfaceInput
 import com.example.ui.theme.SurfaceVariantDark
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextPrimary
@@ -197,9 +201,10 @@ fun AtypicalTab(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(T1Panel)
-                    .border(1.dp, T1Border, RoundedCornerShape(14.dp))
+                    .uhdGlassSurface(
+                        shape = RoundedCornerShape(14.dp),
+                        accentColor = T1Border
+                    )
             ) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -361,9 +366,10 @@ fun AtypicalTab(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(T1Panel)
-                    .border(1.dp, T1Border, RoundedCornerShape(14.dp))
+                    .uhdGlassSurface(
+                        shape = RoundedCornerShape(14.dp),
+                        accentColor = T1Border
+                    )
             ) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
                     Text(
@@ -477,7 +483,16 @@ fun AtypicalTab(
         }
 
         item(key = "t1_search") {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .uhdGlassSurface(
+                        shape = RoundedCornerShape(14.dp),
+                        accentColor = T1Border
+                    )
+                    .padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 OutlinedTextField(
                     value = searchText,
                     onValueChange = { searchText = it },
@@ -547,9 +562,10 @@ fun AtypicalTab(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(T1Panel)
-                        .border(1.dp, T1Border, RoundedCornerShape(14.dp))
+                        .uhdGlassSurface(
+                            shape = RoundedCornerShape(14.dp),
+                            accentColor = T1Border
+                        )
                 ) {
                     Column(
                         Modifier.fillMaxWidth().padding(24.dp),
@@ -682,7 +698,7 @@ fun AtypicalTab(
                     Text("ANULUJ", color = TextSecondary, fontWeight = FontWeight.Bold)
                 }
             },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp)
         )
     }
@@ -702,7 +718,7 @@ fun AtypicalTab(
                         deleteTargetId = null
                     },
                     enabled = isAdmin || activeUser.isNotBlank(),
-                    colors = ButtonDefaults.buttonColors(containerColor = T1Red, contentColor = TextPrimary),
+                    colors = ButtonDefaults.buttonColors(containerColor = T1Red, contentColor = OnNeonInk),
                     modifier = Modifier.heightIn(min = 48.dp)
                 ) { Text("USUŃ", fontWeight = FontWeight.ExtraBold) }
             },
@@ -715,7 +731,7 @@ fun AtypicalTab(
                     Text("ANULUJ", color = TextSecondary, fontWeight = FontWeight.Bold)
                 }
             },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp)
         )
     }
@@ -739,6 +755,12 @@ private fun T1DocumentCard(
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .shadow(
+                elevation = 3.dp,
+                shape = RoundedCornerShape(14.dp),
+                ambientColor = Color.Black.copy(alpha = 0.28f),
+                spotColor = Color.Black.copy(alpha = 0.34f)
+            )
             .clip(RoundedCornerShape(14.dp))
             .background(T1Panel)
             .border(1.dp, if (expanded) BorderActive else T1Border, RoundedCornerShape(14.dp))
@@ -908,9 +930,11 @@ private fun T1ChoiceField(
 private fun t1TextFieldColors() = OutlinedTextFieldDefaults.colors(
     focusedTextColor = T1Text,
     unfocusedTextColor = T1Text,
+    focusedContainerColor = SurfaceInput,
+    unfocusedContainerColor = SurfaceInput,
     focusedBorderColor = T1Accent,
-    unfocusedBorderColor = BorderLight.copy(alpha = 0.65f),
+    unfocusedBorderColor = BorderLight.copy(alpha = 0.75f),
     focusedLabelColor = T1Accent,
-    unfocusedLabelColor = TextSecondary.copy(alpha = 0.85f),
+    unfocusedLabelColor = TextSecondary.copy(alpha = 0.9f),
     cursorColor = T1Accent
 )

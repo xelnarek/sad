@@ -60,6 +60,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -70,6 +72,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.example.ui.components.HudReticleCornerOverlay
 import com.example.ui.components.SectorRingGauge
 import com.example.ui.components.pulseGlowBorder
+import com.example.ui.components.uhdAmbientBackdrop
 import com.example.ui.theme.*
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -152,6 +155,7 @@ internal fun GateDispatchLoadingModal(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .uhdAmbientBackdrop(primaryGlow = ChromePlatinum, secondaryGlow = ChromeSilver)
                     .windowInsetsPadding(WindowInsets.safeDrawing)
                     .imePadding()
                     .padding(horizontal = 12.dp, vertical = 10.dp),
@@ -161,6 +165,12 @@ internal fun GateDispatchLoadingModal(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .shadow(
+                            elevation = 4.dp,
+                            shape = RoundedCornerShape(14.dp),
+                            ambientColor = Color.Black.copy(alpha = 0.28f),
+                            spotColor = Color.Black.copy(alpha = 0.34f)
+                        )
                         .clip(RoundedCornerShape(14.dp))
                         .background(SurfaceDark)
                         .border(1.dp, BorderDark, RoundedCornerShape(14.dp))
@@ -298,7 +308,7 @@ internal fun GateDispatchLoadingModal(
                                             .height(7.dp)
                                             .clip(RoundedCornerShape(4.dp)),
                                         color = modalAccent,
-                                        trackColor = DarkBackground
+                                        trackColor = SurfaceInput
                                     )
                                     if (totalKg > 0.0) {
                                         Text(

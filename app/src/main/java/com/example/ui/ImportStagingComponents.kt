@@ -81,7 +81,6 @@ import com.example.ui.theme.BorderDark
 import com.example.ui.theme.BorderLight
 import com.example.ui.theme.ChromePlatinum
 import com.example.ui.theme.ChromeSilver
-import com.example.ui.theme.DarkBackground
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.MicroStatusError
 import com.example.ui.theme.MicroStatusWarning
@@ -189,7 +188,12 @@ internal fun StagingSectionSeparator(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 6.dp, bottom = 2.dp),
+            .padding(top = 6.dp, bottom = 2.dp)
+            .uhdGlassSurface(
+                shape = RoundedCornerShape(10.dp),
+                accentColor = accent
+            )
+            .padding(horizontal = 10.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -438,9 +442,9 @@ internal fun StagingItemCard(
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.height(48.dp)
                 ) {
-                    Icon(Icons.Filled.Check, contentDescription = null, tint = DarkBackground, modifier = Modifier.size(15.dp))
+                    Icon(Icons.Filled.Check, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(15.dp))
                     Spacer(modifier = Modifier.width(3.dp))
-                    Text("ZATWIERDŹ", color = DarkBackground, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false)
+                    Text("ZATWIERDŹ", color = OnNeonInk, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false)
                 }
                 Button(
                     onClick = onReject,
@@ -666,7 +670,7 @@ internal fun StagingItemEditDialog(
                         .heightIn(min = 48.dp)
                         .testTag("bufor_edit_save_accept_btn")
                 ) {
-                    Text("DO BAZY", color = DarkBackground, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+                    Text("DO BAZY", color = OnNeonInk, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
                 }
             }
         }
@@ -960,7 +964,7 @@ fun ImapConfigDialog(
                 Text("ZAPISZ", color = TextSecondary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
             }
         },
-        containerColor = SurfaceVariantDark,
+        containerColor = SurfaceDark,
         shape = RoundedCornerShape(18.dp)
     )
 }

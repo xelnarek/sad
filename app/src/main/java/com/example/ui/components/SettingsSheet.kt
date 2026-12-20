@@ -101,7 +101,7 @@ fun SettingsSheet(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(DarkBackground.copy(alpha = 0.72f))
+                .background(ModalScrimColor.copy(alpha = 0.52f))
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .imePadding()
@@ -521,7 +521,7 @@ fun SettingsSheet(
                     Text("ANULUJ", color = TextSecondary, fontWeight = FontWeight.Bold)
                 }
             },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp)
         )
     }

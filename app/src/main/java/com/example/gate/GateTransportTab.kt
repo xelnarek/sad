@@ -537,7 +537,7 @@ internal fun GateTransportTab(
     deleteTarget?.let { target ->
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp),
             title = {
                 Text(
@@ -998,7 +998,7 @@ private fun GateCheckInTransportDialog(
                 Text("Anuluj", color = TextSecondary, fontWeight = FontWeight.Bold)
             }
         },
-        containerColor = SurfaceVariantDark,
+        containerColor = SurfaceDark,
         shape = RoundedCornerShape(18.dp)
     )
 }
@@ -1031,7 +1031,7 @@ private fun GateAssignTransportRampDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = SurfaceVariantDark,
+        containerColor = SurfaceDark,
         shape = RoundedCornerShape(18.dp),
         title = { Text("SKIERUJ POJAZD NA RAMPĘ", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.sp) },
         text = {
@@ -1123,7 +1123,7 @@ private fun GateLinkTransportDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = SurfaceVariantDark,
+        containerColor = SurfaceDark,
         shape = RoundedCornerShape(18.dp),
         title = { Text("POWIĄŻ TRANSPORT: ${visit.licensePlate}", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.sp) },
         text = {
@@ -1212,7 +1212,7 @@ private fun GateBlockTransportDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = SurfaceVariantDark,
+        containerColor = SurfaceDark,
         shape = RoundedCornerShape(18.dp),
         title = { Text("ZABLOKUJ WJAZD POJAZDU", color = MicroStatusError, fontWeight = FontWeight.Bold, fontSize = 14.sp) },
         text = {

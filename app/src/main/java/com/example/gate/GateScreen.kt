@@ -1018,6 +1018,10 @@ fun GateScreen(
 
     val hasAnyAccess = isAdmin || canCreateDeliveryEffective || canOperateWarehouseEffective || canManage
 
+    if (showStandaloneHeader) {
+        ApplySystemBarIconStyle(lightStatusBars = false, lightNavigationBars = false)
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -1108,7 +1112,7 @@ fun GateScreen(
             showDivider = true,
             modifier = Modifier
                 .clip(RoundedCornerShape(12.dp))
-                .border(1.dp, BorderDark, RoundedCornerShape(12.dp)),
+                .border(1.dp, ChromeBarBorder, RoundedCornerShape(12.dp)),
             overflowMenuContent = {
                 if (onOpenSettings != null) {
                     DropdownMenuItem(

@@ -57,7 +57,7 @@ fun AuditLogDialog(
 
     AlertDialog(
         onDismissRequest = onDismissRequest,
-        containerColor = SurfaceVariantDark,
+        containerColor = SurfaceDark,
         shape = RoundedCornerShape(18.dp),
         title = {
             Row(

@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.Measurable
@@ -36,8 +37,9 @@ import androidx.compose.ui.unit.sp
 import com.example.ui.theme.BorderActive
 import com.example.ui.theme.BorderDark
 import com.example.ui.theme.BorderLight
+import com.example.ui.theme.CanvasBackdropBrush
+import com.example.ui.theme.ChromePlatinum
 import com.example.ui.theme.ChromeSilver
-import com.example.ui.theme.DarkBackground
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceVariantDark
@@ -46,16 +48,15 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-// Flat matte black backdrop — removes radial neon glow gradients for crisp legibility and 120 Hz performance.
+// Subtle anthracite tonal gradient backdrop — rich architectural depth at 120 Hz without neon blur.
 @Suppress("UNUSED_PARAMETER")
 fun Modifier.uhdAmbientBackdrop(
     primaryGlow: Color = Color.Transparent,
     secondaryGlow: Color = Color.Transparent,
     tertiaryGlow: Color = Color.Transparent
-): Modifier = this.background(DarkBackground)
+): Modifier = this.background(CanvasBackdropBrush)
 
-// Flat industrial graphite card with crisp 1dp border — no gradients, no specular sheen, no glow.
-@Suppress("UNUSED_PARAMETER")
+// Crisp HD porcelain-white card with directional shadow depth and razor-sharp 1dp border.
 fun Modifier.uhdGlassSurface(
     shape: Shape = RoundedCornerShape(12.dp),
     accentColor: Color? = null,
@@ -63,11 +64,26 @@ fun Modifier.uhdGlassSurface(
     borderWidth: Dp = 1.dp
 ): Modifier {
     val bgColor = if (highlighted) SurfaceVariantDark else SurfaceDark
-    val borderColor = if (highlighted) BorderActive else BorderDark
+    val borderColor = when {
+        highlighted -> BorderActive
+        accentColor != null &&
+            accentColor != ChromeSilver &&
+            accentColor != ChromePlatinum &&
+            accentColor != BorderDark &&
+            accentColor != BorderLight -> accentColor.copy(alpha = 0.55f)
+        else -> BorderDark
+    }
+    val resolvedBorderWidth = if (highlighted && borderWidth < 1.5.dp) 1.5.dp else borderWidth
     return this
+        .shadow(
+            elevation = if (highlighted) 6.dp else 3.dp,
+            shape = shape,
+            ambientColor = Color.Black.copy(alpha = 0.32f),
+            spotColor = Color.Black.copy(alpha = 0.42f)
+        )
         .clip(shape)
         .background(bgColor)
-        .border(borderWidth, borderColor, shape)
+        .border(resolvedBorderWidth, borderColor, shape)
 }
 
 fun Modifier.tactilePressScale(

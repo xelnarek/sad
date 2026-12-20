@@ -41,15 +41,19 @@ import androidx.compose.foundation.BorderStroke
 import com.example.data.PrinterConnectionState
 import com.example.data.PrinterStatusKind
 import com.example.ui.theme.BorderDark
+import com.example.ui.theme.ChromeBarBorder
+import com.example.ui.theme.ChromeBarBorderLight
+import com.example.ui.theme.ChromeBarElevated
+import com.example.ui.theme.ChromeBarMuted
+import com.example.ui.theme.ChromeBarSurface
+import com.example.ui.theme.ChromeBarText
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.MicroStatusError
 import com.example.ui.theme.MicroStatusLive
 import com.example.ui.theme.MicroStatusWarning
 import com.example.ui.theme.SpaceGroteskFontFamily
 import com.example.ui.theme.SurfaceDark
-import com.example.ui.theme.SurfaceDarkElevated
 import com.example.ui.theme.TextMuted
-import com.example.ui.theme.TextPrimary
 
 enum class TopBarCloudState {
     LIVE,
@@ -118,7 +122,7 @@ fun SharedWarehouseTopBar(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(SurfaceDark)
+            .background(ChromeBarSurface)
     ) {
         Row(
             modifier = Modifier
@@ -138,7 +142,7 @@ fun SharedWarehouseTopBar(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "Powrót",
-                        tint = TextPrimary,
+                        tint = ChromeBarText,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -146,7 +150,7 @@ fun SharedWarehouseTopBar(
 
             Text(
                 text = title,
-                color = TextPrimary,
+                color = ChromeBarText,
                 fontFamily = SpaceGroteskFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
@@ -173,8 +177,8 @@ fun SharedWarehouseTopBar(
                 Row(
                     modifier = Modifier
                         .clip(RoundedCornerShape(999.dp))
-                        .background(SurfaceDarkElevated)
-                        .border(1.dp, BorderDark, RoundedCornerShape(999.dp))
+                        .background(ChromeBarElevated)
+                        .border(1.dp, ChromeBarBorderLight, RoundedCornerShape(999.dp))
                         .padding(horizontal = 6.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -186,7 +190,7 @@ fun SharedWarehouseTopBar(
                     )
                     Text(
                         text = statusLabel,
-                        color = TextPrimary,
+                        color = ChromeBarText,
                         fontFamily = JetBrainsMonoFontFamily,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
@@ -209,7 +213,7 @@ fun SharedWarehouseTopBar(
                             Icon(
                                 imageVector = Icons.Filled.Print,
                                 contentDescription = "Drukarka Zebra i etykiety",
-                                tint = TextPrimary,
+                                tint = ChromeBarText,
                                 modifier = Modifier.size(20.dp)
                             )
                             Box(
@@ -218,7 +222,7 @@ fun SharedWarehouseTopBar(
                                     .offset(x = 2.dp, y = (-2).dp)
                                     .size(7.dp)
                                     .background(zebraDotColor, CircleShape)
-                                    .border(1.dp, SurfaceDark, CircleShape)
+                                    .border(1.dp, ChromeBarSurface, CircleShape)
                             )
                         }
                     }
@@ -226,7 +230,7 @@ fun SharedWarehouseTopBar(
                         DropdownMenu(
                             expanded = zebraMenuExpanded,
                             onDismissRequest = onZebraMenuDismiss,
-                            containerColor = SurfaceDarkElevated,
+                            containerColor = SurfaceDark,
                             border = BorderStroke(1.dp, BorderDark),
                             content = zebraMenuContent
                         )
@@ -244,7 +248,7 @@ fun SharedWarehouseTopBar(
                         Icon(
                             imageVector = if (audioEnabled) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
                             contentDescription = if (audioEnabled) "Wycisz głos TTS" else "Włącz głos TTS",
-                            tint = if (audioEnabled) TextPrimary else TextMuted,
+                            tint = if (audioEnabled) ChromeBarText else ChromeBarMuted,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -261,14 +265,14 @@ fun SharedWarehouseTopBar(
                         Icon(
                             imageVector = Icons.Filled.MoreVert,
                             contentDescription = "Więcej opcji",
-                            tint = TextPrimary,
+                            tint = ChromeBarText,
                             modifier = Modifier.size(20.dp)
                         )
                     }
                     DropdownMenu(
                         expanded = overflowExpanded,
                         onDismissRequest = { onOverflowExpandedChange(false) },
-                        containerColor = SurfaceDarkElevated,
+                        containerColor = SurfaceDark,
                         border = BorderStroke(1.dp, BorderDark),
                         content = overflowMenuContent
                     )
@@ -276,7 +280,7 @@ fun SharedWarehouseTopBar(
             }
         }
         if (showDivider) {
-            HorizontalDivider(thickness = 1.dp, color = BorderDark)
+            HorizontalDivider(thickness = 1.dp, color = ChromeBarBorder)
         }
     }
 }

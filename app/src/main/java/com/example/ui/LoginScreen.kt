@@ -35,6 +35,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -209,538 +211,595 @@ fun LoginScreen(
         }
     }
 
-    Box(
+    ApplySystemBarIconStyle(lightStatusBars = false, lightNavigationBars = false)
+
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(DarkBackground)
+            .background(CanvasBackdropBrush)
             .statusBarsPadding()
             .navigationBarsPadding()
-            .imePadding(),
-        contentAlignment = Alignment.Center
+            .imePadding()
     ) {
+        val minViewportHeight = maxHeight
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .widthIn(max = 500.dp)
+                .fillMaxWidth()
+                .heightIn(min = minViewportHeight)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 16.dp),
+                .padding(horizontal = 20.dp, vertical = 18.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.weight(0.65f, fill = true))
 
-            // Flat industrial emblem — no neon halo, no pulse animation
-            Box(
+            Column(
                 modifier = Modifier
-                    .size(72.dp)
-                    .clip(CircleShape)
-                    .background(SurfaceDark)
-                    .border(1.dp, BorderDark, CircleShape),
-                contentAlignment = Alignment.Center
+                    .fillMaxWidth()
+                    .widthIn(max = 500.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Image(
-                    painter = painterResource(id = R.drawable.kapi_logo_1786182765079),
-                    contentDescription = "Logo KapiKluska",
-                    contentScale = ContentScale.Crop,
+                // Cohesive Architectural Graphite & White Emblem
+                Box(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(3.dp)
-                        .clip(CircleShape)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            Text(
-                text = "KapiKluska",
-                color = TextPrimary,
-                fontFamily = SpaceGroteskFontFamily,
-                fontSize = 26.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = (-0.5).sp
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "System operacyjny magazynu",
-                color = TextMuted,
-                fontSize = 12.5.sp,
-                fontWeight = FontWeight.Medium
-            )
-
-            Spacer(modifier = Modifier.height(26.dp))
-
-            // Workspace selector: two equal flat graphite cards
-            Text(
-                text = "OBSZAR PRACY",
-                color = TextMuted,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.8.sp,
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                WorkspaceAreaCard(
-                    title = "Global",
-                    subtitle = "Gate, rampa, dyspozytornia",
-                    selected = selectedModule == "GATE",
-                    testTag = "login_module_gate",
-                    modifier = Modifier.weight(1f),
-                    onClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        viewModel.playUiTap()
-                        onModuleSelected("GATE")
-                    }
-                )
-                WorkspaceAreaCard(
-                    title = "Paczki",
-                    subtitle = "Skaner AWB, baza",
-                    selected = selectedModule == "PACZKI",
-                    testTag = "login_module_paczki",
-                    modifier = Modifier.weight(1f),
-                    onClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        viewModel.playUiTap()
-                        onModuleSelected("PACZKI")
-                    }
-                )
-            }
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            if (isCloudSessionActive) {
-                val activeGoogleMail = verifiedGoogleEmail ?: savedWorkspaceEmail ?: AppViewModel.DEFAULT_WORKSPACE_EMAIL
-
-                // Clean Google session row
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(SurfaceDark)
-                        .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
-                        .padding(horizontal = 14.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(7.dp)
-                            .background(MicroStatusLive, CircleShape)
-                    )
-                    Text(
-                        text = activeGoogleMail,
-                        color = TextPrimary,
-                        fontFamily = JetBrainsMonoFontFamily,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(SurfaceVariantDark)
-                            .border(1.dp, BorderSecondary, RoundedCornerShape(6.dp))
-                            .padding(horizontal = 8.dp, vertical = 3.dp)
-                    ) {
-                        Text(
-                            text = "Pełny dostęp",
-                            color = TextPrimary,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1
+                        .size(84.dp)
+                        .shadow(
+                            elevation = 10.dp,
+                            shape = CircleShape,
+                            ambientColor = Color.Black.copy(alpha = 0.45f),
+                            spotColor = Color.Black.copy(alpha = 0.55f)
                         )
-                    }
+                        .clip(CircleShape)
+                        .background(ChromeBarSurface)
+                        .border(1.5.dp, ChromeBarBorderLight, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.img_kapi_emblem),
+                        contentDescription = "Logo KapiKluska",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(3.dp)
+                            .clip(CircleShape)
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // Primary action button: matte white fill, matte black ink, min 52dp, radius 12dp
-                Button(
-                    onClick = { requestEnterAs(selectedProfile) },
-                    enabled = !isLoading,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = ButtonPrimaryBg,
-                        contentColor = ButtonPrimaryText,
-                        disabledContainerColor = SurfaceVariantDark,
-                        disabledContentColor = TextMuted
-                    ),
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 52.dp)
-                        .testTag("login_enter_verified_button")
-                ) {
-                    Text(
-                        text = "WEJDŹ DO SYSTEMU",
-                        color = ButtonPrimaryText,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 13.5.sp,
-                        letterSpacing = 0.6.sp
-                    )
-                }
+                Text(
+                    text = "KapiKluska",
+                    color = CanvasTextPrimary,
+                    fontFamily = SpaceGroteskFontFamily,
+                    fontSize = 27.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.5).sp
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = "System operacyjny magazynu",
+                    color = CanvasTextSecondary,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium
+                )
 
-                Spacer(modifier = Modifier.height(22.dp))
+                Spacer(modifier = Modifier.height(24.dp))
 
-                // Balanced station profiles grid (zero orphans)
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        text = "PROFIL STANOWISKA",
-                        color = TextMuted,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.8.sp
-                    )
-                    Text(
-                        text = "Aktywny: $selectedProfile",
-                        color = TextSecondary,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Medium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+                // Workspace selector: two equal crisp white HD cards on anthracite canvas
+                Text(
+                    text = "OBSZAR PRACY",
+                    color = CanvasTextMuted,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.9.sp,
+                    modifier = Modifier.fillMaxWidth()
+                )
                 Spacer(modifier = Modifier.height(8.dp))
 
-                val hasOddProfiles = stationProfiles.size % 2 == 1
-                Column(
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    stationProfiles.chunked(2).forEach { pair ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            pair.forEach { opName ->
-                                val isLastSelected = opName.equals(selectedProfile, ignoreCase = true)
-                                val hasPin = pinProtectedNames.contains(opName.lowercase(Locale.ROOT))
-                                StationProfileTile(
-                                    name = opName,
-                                    isSelected = isLastSelected,
-                                    hasPin = hasPin,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = { requestEnterAs(opName) },
-                                    onEditClick = {
-                                        editingProfileTarget = opName
-                                        showProfileEditorDialog = true
-                                    }
-                                )
-                            }
-                            if (pair.size == 1) {
-                                // Fill the remaining grid slot with the operator name/PIN action — zero orphan
-                                StationActionTile(
-                                    label = "Nazwa / PIN",
-                                    modifier = Modifier.weight(1f),
-                                    onClick = {
-                                        editingProfileTarget = null
-                                        showProfileEditorDialog = true
-                                    }
-                                )
-                            }
+                    WorkspaceAreaCard(
+                        title = "Global",
+                        subtitle = "Gate, rampa, dyspozytornia",
+                        selected = selectedModule == "GATE",
+                        testTag = "login_module_gate",
+                        modifier = Modifier.weight(1f),
+                        onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            viewModel.playUiTap()
+                            onModuleSelected("GATE")
                         }
-                    }
-
-                    if (!hasOddProfiles) {
-                        StationActionTile(
-                            label = "Dodaj lub edytuj nazwę operatora / PIN",
-                            modifier = Modifier.fillMaxWidth(),
-                            onClick = {
-                                editingProfileTarget = null
-                                showProfileEditorDialog = true
-                            }
-                        )
-                    }
+                    )
+                    WorkspaceAreaCard(
+                        title = "Paczki",
+                        subtitle = "Skaner AWB, baza",
+                        selected = selectedModule == "PACZKI",
+                        testTag = "login_module_paczki",
+                        modifier = Modifier.weight(1f),
+                        onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            viewModel.playUiTap()
+                            onModuleSelected("PACZKI")
+                        }
+                    )
                 }
-            } else {
-                // Unauthenticated Google Sign-In state (flat dark graphite)
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(SurfaceDark)
-                        .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
-                        .padding(horizontal = 14.dp, vertical = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
+
+                Spacer(modifier = Modifier.height(18.dp))
+
+                if (isCloudSessionActive) {
+                    val activeGoogleMail = verifiedGoogleEmail ?: savedWorkspaceEmail ?: AppViewModel.DEFAULT_WORKSPACE_EMAIL
+
+                    // Clean Google session row (crisp white HD card)
                     Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .shadow(
+                                elevation = 4.dp,
+                                shape = RoundedCornerShape(12.dp),
+                                ambientColor = Color.Black.copy(alpha = 0.28f),
+                                spotColor = Color.Black.copy(alpha = 0.36f)
+                            )
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(SurfaceDark)
+                            .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.VerifiedUser,
-                            contentDescription = null,
-                            tint = TextPrimary,
-                            modifier = Modifier.size(16.dp)
+                        Box(
+                            modifier = Modifier
+                                .size(8.dp)
+                                .background(MicroStatusLive, CircleShape)
                         )
                         Text(
-                            text = "Logowanie zespołu Google",
+                            text = activeGoogleMail,
                             color = TextPrimary,
+                            fontFamily = JetBrainsMonoFontFamily,
+                            fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
-                            fontSize = 13.sp
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(SurfaceVariantDark)
+                                .border(1.dp, BorderSecondary, RoundedCornerShape(6.dp))
+                                .padding(horizontal = 8.dp, vertical = 3.dp)
+                        ) {
+                            Text(
+                                text = "Pełny dostęp",
+                                color = TextPrimary,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // Primary action button: deep obsidian fill, hairline chrome border, crisp white ink
+                    Button(
+                        onClick = { requestEnterAs(selectedProfile) },
+                        enabled = !isLoading,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = ButtonPrimaryBg,
+                            contentColor = ButtonPrimaryText,
+                            disabledContainerColor = DarkBackgroundElevated,
+                            disabledContentColor = CanvasTextMuted
+                        ),
+                        border = BorderStroke(1.dp, ChromeBarBorderLight),
+                        shape = RoundedCornerShape(12.dp),
+                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp, pressedElevation = 1.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 52.dp)
+                            .testTag("login_enter_verified_button")
+                    ) {
+                        Text(
+                            text = "WEJDŹ DO SYSTEMU",
+                            color = ButtonPrimaryText,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 13.5.sp,
+                            letterSpacing = 0.6.sp
                         )
                     }
-                    Text(
-                        text = "Zweryfikowane konto Google daje pełny dostęp do bazy online. W klonie Dual App użyj przycisku przeglądarki poniżej, jeśli systemowe okno Google nie odpowiada.",
-                        color = TextSecondary,
-                        fontSize = 12.sp,
-                        lineHeight = 17.sp
-                    )
-                }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                    Spacer(modifier = Modifier.height(20.dp))
 
-                Button(
-                    onClick = {
-                        isLoading = true
-                        errorMsg = ""
-                        viewModel.reportAuthDiagnostic(null)
-                        coroutineScope.launch {
-                            performGoogleSignIn(
-                                context = context,
-                                onSuccess = { _, email ->
-                                    highlightBrowserFallback = false
-                                    if (!email.isNullOrBlank()) {
-                                        viewModel.setUserEmail(email)
-                                    }
-                                    coroutineScope.launch {
-                                        val ok = viewModel.restoreVerifiedGoogleSession(
-                                            forceTokenRefresh = true,
-                                            autoEnterIfLoggedOut = false
-                                        )
-                                        isLoading = false
-                                        if (ok) {
-                                            Toast.makeText(context, "Zalogowano przez Google LIVE", Toast.LENGTH_SHORT).show()
-                                        } else {
-                                            errorMsg = viewModel.enterWorkspaceWithVerifiedGoogle() ?: ""
+                    // Balanced station profiles grid (zero orphans)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = "PROFIL STANOWISKA",
+                            color = CanvasTextMuted,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.9.sp
+                        )
+                        Text(
+                            text = "Aktywny: $selectedProfile",
+                            color = CanvasTextSecondary,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    val hasOddProfiles = stationProfiles.size % 2 == 1
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        stationProfiles.chunked(2).forEach { pair ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                pair.forEach { opName ->
+                                    val isLastSelected = opName.equals(selectedProfile, ignoreCase = true)
+                                    val hasPin = pinProtectedNames.contains(opName.lowercase(Locale.ROOT))
+                                    StationProfileTile(
+                                        name = opName,
+                                        isSelected = isLastSelected,
+                                        hasPin = hasPin,
+                                        modifier = Modifier.weight(1f),
+                                        onClick = { requestEnterAs(opName) },
+                                        onEditClick = {
+                                            editingProfileTarget = opName
+                                            showProfileEditorDialog = true
                                         }
-                                    }
-                                },
-                                onError = { err ->
-                                    highlightBrowserFallback = true
-                                    highlightAddAccountFallback = true
-                                    errorMsg = err
-                                    isLoading = false
+                                    )
+                                }
+                                if (pair.size == 1) {
+                                    // Fill the remaining grid slot with the operator name/PIN action — zero orphan
+                                    StationActionTile(
+                                        label = "Nazwa / PIN",
+                                        modifier = Modifier.weight(1f),
+                                        onClick = {
+                                            editingProfileTarget = null
+                                            showProfileEditorDialog = true
+                                        }
+                                    )
+                                }
+                            }
+                        }
+
+                        if (!hasOddProfiles) {
+                            StationActionTile(
+                                label = "Dodaj lub edytuj nazwę operatora / PIN",
+                                modifier = Modifier.fillMaxWidth(),
+                                onClick = {
+                                    editingProfileTarget = null
+                                    showProfileEditorDialog = true
                                 }
                             )
                         }
-                    },
-                    enabled = !isLoading,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = ButtonPrimaryBg,
-                        contentColor = ButtonPrimaryText
-                    ),
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 52.dp)
-                        .testTag("login_google_cloud_button")
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.CloudQueue,
-                        contentDescription = null,
-                        tint = ButtonPrimaryText,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = "ZALOGUJ PRZEZ GOOGLE",
-                        color = ButtonPrimaryText,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.5.sp
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                OutlinedButton(
-                    onClick = {
-                        isLoading = true
-                        errorMsg = ""
-                        viewModel.reportAuthDiagnostic(null)
-                        coroutineScope.launch {
-                            performBrowserGoogleSignIn(
-                                context = context,
-                                onSuccess = { _, email ->
-                                    highlightBrowserFallback = false
-                                    if (!email.isNullOrBlank()) {
-                                        viewModel.setUserEmail(email)
-                                    }
-                                    coroutineScope.launch {
-                                        val ok = viewModel.restoreVerifiedGoogleSession(
-                                            forceTokenRefresh = true,
-                                            autoEnterIfLoggedOut = false
-                                        )
-                                        isLoading = false
-                                        if (ok) {
-                                            Toast.makeText(context, "Zalogowano przez przeglądarkę Google LIVE", Toast.LENGTH_SHORT).show()
-                                        } else {
-                                            errorMsg = viewModel.enterWorkspaceWithVerifiedGoogle() ?: ""
-                                        }
-                                    }
-                                },
-                                onError = { err ->
-                                    highlightAddAccountFallback = true
-                                    errorMsg = err
-                                    isLoading = false
-                                }
+                    }
+                } else {
+                    // Unauthenticated Google Sign-In state (crisp HD white card on anthracite)
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .shadow(
+                                elevation = 4.dp,
+                                shape = RoundedCornerShape(14.dp),
+                                ambientColor = Color.Black.copy(alpha = 0.28f),
+                                spotColor = Color.Black.copy(alpha = 0.36f)
+                            )
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(SurfaceDark)
+                            .border(1.dp, BorderDark, RoundedCornerShape(14.dp))
+                            .padding(horizontal = 15.dp, vertical = 14.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.VerifiedUser,
+                                contentDescription = null,
+                                tint = TextPrimary,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = "Logowanie zespołu Google",
+                                color = TextPrimary,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 13.5.sp
                             )
                         }
-                    },
-                    enabled = !isLoading,
-                    border = BorderStroke(
-                        width = if (highlightBrowserFallback) 1.5.dp else 1.dp,
-                        color = if (highlightBrowserFallback) BorderActive else ButtonSecondaryBorder
-                    ),
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        containerColor = ButtonSecondaryBg,
-                        contentColor = ButtonSecondaryText
-                    ),
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("login_google_browser_button")
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Language,
-                        contentDescription = null,
-                        tint = ButtonSecondaryText,
-                        modifier = Modifier.size(17.dp)
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = "Zaloguj przez przeglądarkę (Dual App)",
-                        color = ButtonSecondaryText,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+                        Text(
+                            text = "Zweryfikowane konto Google daje pełny dostęp do bazy online. W klonie Dual App użyj przycisku przeglądarki poniżej, jeśli systemowe okno Google nie odpowiada.",
+                            color = TextSecondary,
+                            fontSize = 12.sp,
+                            lineHeight = 17.5.sp
+                        )
+                    }
 
-                if (isDualApp || highlightAddAccountFallback) {
-                    Spacer(modifier = Modifier.height(10.dp))
-                    OutlinedButton(
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    Button(
                         onClick = {
-                            val opened = openAddGoogleAccountSettings(context)
-                            if (!opened) {
-                                errorMsg = "Ten system Dual App blokuje dodawanie konta Google w ustawieniach. Napraw Web client secret w Firebase Console -> Authentication -> Google -> Web SDK configuration."
-                            } else {
-                                Toast.makeText(
-                                    context,
-                                    "Po dodaniu konta Google w tym profilu wróć tutaj i kliknij ZALOGUJ PRZEZ GOOGLE.",
-                                    Toast.LENGTH_LONG
-                                ).show()
+                            isLoading = true
+                            errorMsg = ""
+                            viewModel.reportAuthDiagnostic(null)
+                            coroutineScope.launch {
+                                performGoogleSignIn(
+                                    context = context,
+                                    onSuccess = { _, email ->
+                                        highlightBrowserFallback = false
+                                        if (!email.isNullOrBlank()) {
+                                            viewModel.setUserEmail(email)
+                                        }
+                                        coroutineScope.launch {
+                                            val ok = viewModel.restoreVerifiedGoogleSession(
+                                                forceTokenRefresh = true,
+                                                autoEnterIfLoggedOut = false
+                                            )
+                                            isLoading = false
+                                            if (ok) {
+                                                Toast.makeText(context, "Zalogowano przez Google LIVE", Toast.LENGTH_SHORT).show()
+                                            } else {
+                                                errorMsg = viewModel.enterWorkspaceWithVerifiedGoogle() ?: ""
+                                            }
+                                        }
+                                    },
+                                    onError = { err ->
+                                        highlightBrowserFallback = true
+                                        highlightAddAccountFallback = true
+                                        errorMsg = err
+                                        isLoading = false
+                                    }
+                                )
                             }
                         },
                         enabled = !isLoading,
-                        border = BorderStroke(1.dp, ButtonSecondaryBorder),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = ButtonPrimaryBg,
+                            contentColor = ButtonPrimaryText
+                        ),
+                        border = BorderStroke(1.dp, ChromeBarBorderLight),
+                        shape = RoundedCornerShape(12.dp),
+                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp, pressedElevation = 1.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 52.dp)
+                            .testTag("login_google_cloud_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.CloudQueue,
+                            contentDescription = null,
+                            tint = ButtonPrimaryText,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = "ZALOGUJ PRZEZ GOOGLE",
+                            color = ButtonPrimaryText,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.5.sp
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    OutlinedButton(
+                        onClick = {
+                            isLoading = true
+                            errorMsg = ""
+                            viewModel.reportAuthDiagnostic(null)
+                            coroutineScope.launch {
+                                performBrowserGoogleSignIn(
+                                    context = context,
+                                    onSuccess = { _, email ->
+                                        highlightBrowserFallback = false
+                                        if (!email.isNullOrBlank()) {
+                                            viewModel.setUserEmail(email)
+                                        }
+                                        coroutineScope.launch {
+                                            val ok = viewModel.restoreVerifiedGoogleSession(
+                                                forceTokenRefresh = true,
+                                                autoEnterIfLoggedOut = false
+                                            )
+                                            isLoading = false
+                                            if (ok) {
+                                                Toast.makeText(context, "Zalogowano przez przeglądarkę Google LIVE", Toast.LENGTH_SHORT).show()
+                                            } else {
+                                                errorMsg = viewModel.enterWorkspaceWithVerifiedGoogle() ?: ""
+                                            }
+                                        }
+                                    },
+                                    onError = { err ->
+                                        highlightAddAccountFallback = true
+                                        errorMsg = err
+                                        isLoading = false
+                                    }
+                                )
+                            }
+                        },
+                        enabled = !isLoading,
+                        border = BorderStroke(
+                            width = if (highlightBrowserFallback) 1.5.dp else 1.dp,
+                            color = if (highlightBrowserFallback) BorderActive else ButtonSecondaryBorder
+                        ),
                         colors = ButtonDefaults.outlinedButtonColors(
-                            containerColor = SurfaceDark,
-                            contentColor = TextSecondary
+                            containerColor = ButtonSecondaryBg,
+                            contentColor = ButtonSecondaryText
                         ),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)
-                            .testTag("login_add_google_account_button")
+                            .testTag("login_google_browser_button")
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.ManageAccounts,
-                            contentDescription = "Dodaj konto Google w profilu Dual App",
-                            tint = TextSecondary,
+                            imageVector = Icons.Filled.Language,
+                            contentDescription = null,
+                            tint = ButtonSecondaryText,
                             modifier = Modifier.size(17.dp)
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            text = "Dodaj konto Google w profilu (Dual App)",
-                            color = TextSecondary,
+                            text = "Zaloguj przez przeglądarkę (Dual App)",
+                            color = ButtonSecondaryText,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
-                }
-            }
 
-            AnimatedVisibility(
-                visible = errorMsg.isNotEmpty(),
-                enter = expandVertically(tween(160)) + fadeIn(tween(150)),
-                exit = shrinkVertically(tween(140)) + fadeOut(tween(120))
-            ) {
-                Column {
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Row(
+                    if (isDualApp || highlightAddAccountFallback) {
+                        Spacer(modifier = Modifier.height(10.dp))
+                        OutlinedButton(
+                            onClick = {
+                                val opened = openAddGoogleAccountSettings(context)
+                                if (!opened) {
+                                    errorMsg = "Ten system Dual App blokuje dodawanie konta Google w ustawieniach. Napraw Web client secret w Firebase Console -> Authentication -> Google -> Web SDK configuration."
+                                } else {
+                                    Toast.makeText(
+                                        context,
+                                        "Po dodaniu konta Google w tym profilu wróć tutaj i kliknij ZALOGUJ PRZEZ GOOGLE.",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                }
+                            },
+                            enabled = !isLoading,
+                            border = BorderStroke(1.dp, ButtonSecondaryBorder),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = SurfaceDark,
+                                contentColor = TextPrimary
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .testTag("login_add_google_account_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.ManageAccounts,
+                                contentDescription = "Dodaj konto Google w profilu Dual App",
+                                tint = TextPrimary,
+                                modifier = Modifier.size(17.dp)
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = "Dodaj konto Google w profilu (Dual App)",
+                                color = TextPrimary,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+
+                AnimatedVisibility(
+                    visible = errorMsg.isNotEmpty(),
+                    enter = expandVertically(tween(160)) + fadeIn(tween(150)),
+                    exit = shrinkVertically(tween(140)) + fadeOut(tween(120))
+                ) {
+                    Column {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .shadow(
+                                    elevation = 3.dp,
+                                    shape = RoundedCornerShape(10.dp),
+                                    ambientColor = Color.Black.copy(alpha = 0.25f)
+                                )
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(SurfaceDark)
+                                .border(1.dp, MicroStatusError.copy(alpha = 0.55f), RoundedCornerShape(10.dp))
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .padding(top = 4.dp)
+                                    .size(7.dp)
+                                    .background(MicroStatusError, CircleShape)
+                            )
+                            Text(
+                                text = errorMsg,
+                                color = TextPrimary,
+                                fontSize = 12.sp,
+                                lineHeight = 17.sp,
+                                fontWeight = FontWeight.Normal,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                }
+
+                AnimatedVisibility(
+                    visible = isLoading,
+                    enter = expandVertically(tween(150)) + fadeIn(tween(140)),
+                    exit = shrinkVertically(tween(120)) + fadeOut(tween(100))
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Spacer(modifier = Modifier.height(14.dp))
+                        CircularProgressIndicator(
+                            color = CanvasTextPrimary,
+                            modifier = Modifier.size(22.dp),
+                            strokeWidth = 2.dp
+                        )
+                    }
+                }
+
+                if (isCloudSessionActive) {
+                    Spacer(modifier = Modifier.height(14.dp))
+                    TextButton(
+                        onClick = { viewModel.disconnectGoogleCloud() },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(SurfaceDark)
-                            .border(1.dp, BorderLight, RoundedCornerShape(10.dp))
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.Top
+                            .heightIn(min = 48.dp)
+                            .testTag("login_switch_google_account_button")
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .padding(top = 4.dp)
-                                .size(7.dp)
-                                .background(MicroStatusError, CircleShape)
-                        )
                         Text(
-                            text = errorMsg,
-                            color = TextPrimary,
+                            text = "Zmień lub wyloguj konto Google",
+                            color = CanvasTextSecondary,
                             fontSize = 12.sp,
-                            lineHeight = 17.sp,
-                            fontWeight = FontWeight.Normal,
-                            modifier = Modifier.weight(1f)
+                            fontWeight = FontWeight.Medium
                         )
                     }
                 }
             }
 
-            AnimatedVisibility(
-                visible = isLoading,
-                enter = expandVertically(tween(150)) + fadeIn(tween(140)),
-                exit = shrinkVertically(tween(120)) + fadeOut(tween(100))
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Spacer(modifier = Modifier.height(14.dp))
-                    CircularProgressIndicator(
-                        color = TextPrimary,
-                        modifier = Modifier.size(22.dp),
-                        strokeWidth = 2.dp
-                    )
-                }
-            }
+            Spacer(modifier = Modifier.weight(1f, fill = true))
+            Spacer(modifier = Modifier.height(14.dp))
 
-            if (isCloudSessionActive) {
-                Spacer(modifier = Modifier.weight(1f, fill = true))
-                Spacer(modifier = Modifier.height(16.dp))
-                TextButton(
-                    onClick = { viewModel.disconnectGoogleCloud() },
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Box(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("login_switch_google_account_button")
-                ) {
-                    Text(
-                        text = "Zmień lub wyloguj konto Google",
-                        color = TextMuted,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium
-                    )
-                }
+                        .size(5.dp)
+                        .background(BorderOnCanvas, CircleShape)
+                )
+                Text(
+                    text = "KAPIKLUSKA WMS • ANTHRACITE HD",
+                    color = CanvasTextMuted,
+                    fontFamily = JetBrainsMonoFontFamily,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 0.8.sp
+                )
             }
         }
     }
@@ -865,20 +924,27 @@ private fun WorkspaceAreaCard(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    val bgColor = if (selected) SurfaceVariantDark else SurfaceDark
-    val borderColor = if (selected) BorderActive else BorderDark
-    val borderWidth = if (selected) 1.5.dp else 1.dp
+    val bgColor = SurfaceDark
+    val borderColor = if (selected) BorderActive else BorderSecondary
+    val borderWidth = if (selected) 2.dp else 1.dp
+    val cardShape = RoundedCornerShape(14.dp)
 
     Column(
         modifier = modifier
-            .heightIn(min = 76.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .heightIn(min = 86.dp)
+            .shadow(
+                elevation = if (selected) 8.dp else 3.dp,
+                shape = cardShape,
+                ambientColor = Color.Black.copy(alpha = 0.34f),
+                spotColor = Color.Black.copy(alpha = 0.44f)
+            )
+            .clip(cardShape)
             .background(bgColor)
-            .border(borderWidth, borderColor, RoundedCornerShape(12.dp))
+            .border(borderWidth, borderColor, cardShape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 14.dp)
+            .padding(horizontal = 14.dp, vertical = 15.dp)
             .testTag(testTag),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -889,7 +955,7 @@ private fun WorkspaceAreaCard(
                 text = title,
                 color = if (selected) TextPrimary else TextSecondary,
                 fontFamily = SpaceGroteskFontFamily,
-                fontSize = 15.sp,
+                fontSize = 15.5.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -897,16 +963,22 @@ private fun WorkspaceAreaCard(
             if (selected) {
                 Box(
                     modifier = Modifier
-                        .size(7.dp)
-                        .background(TextPrimary, CircleShape)
+                        .size(8.dp)
+                        .background(BorderActive, CircleShape)
+                )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .border(1.5.dp, BorderLight, CircleShape)
                 )
             }
         }
         Text(
             text = subtitle,
-            color = TextMuted,
+            color = if (selected) TextSecondary else TextMuted,
             fontSize = 11.5.sp,
-            lineHeight = 15.sp,
+            lineHeight = 16.sp,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
@@ -923,15 +995,21 @@ private fun StationProfileTile(
     onEditClick: () -> Unit
 ) {
     val bg = if (isSelected) SurfaceVariantDark else SurfaceDark
-    val borderColor = if (isSelected) BorderActive else BorderDark
+    val borderColor = if (isSelected) BorderActive else BorderSecondary
     val borderWidth = if (isSelected) 1.5.dp else 1.dp
+    val shape = RoundedCornerShape(10.dp)
 
     Row(
         modifier = modifier
             .heightIn(min = 50.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .shadow(
+                elevation = if (isSelected) 5.dp else 2.dp,
+                shape = shape,
+                ambientColor = Color.Black.copy(alpha = 0.25f)
+            )
+            .clip(shape)
             .background(bg)
-            .border(borderWidth, borderColor, RoundedCornerShape(10.dp))
+            .border(borderWidth, borderColor, shape)
             .clickable(onClick = onClick)
             .padding(start = 12.dp, end = 2.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -972,12 +1050,18 @@ private fun StationActionTile(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
+    val shape = RoundedCornerShape(10.dp)
     Row(
         modifier = modifier
             .heightIn(min = 50.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .shadow(
+                elevation = 2.dp,
+                shape = shape,
+                ambientColor = Color.Black.copy(alpha = 0.22f)
+            )
+            .clip(shape)
             .background(ButtonSecondaryBg)
-            .border(1.dp, ButtonSecondaryBorder, RoundedCornerShape(10.dp))
+            .border(1.dp, ButtonSecondaryBorder, shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,

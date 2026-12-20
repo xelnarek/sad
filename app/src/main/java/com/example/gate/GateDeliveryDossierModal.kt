@@ -32,6 +32,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -41,6 +42,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.example.ui.components.uhdAmbientBackdrop
+import com.example.ui.components.uhdGlassSurface
 import com.example.ui.theme.*
 
 internal enum class GateDossierSubTab(val label: String) {
@@ -172,6 +175,7 @@ internal fun GateDeliveryDossierModal(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .uhdAmbientBackdrop(primaryGlow = ChromePlatinum, secondaryGlow = ChromeSilver)
                     .statusBarsPadding()
                     .displayCutoutPadding()
                     .navigationBarsPadding()
@@ -182,6 +186,12 @@ internal fun GateDeliveryDossierModal(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .shadow(
+                            elevation = 4.dp,
+                            shape = RoundedCornerShape(14.dp),
+                            ambientColor = Color.Black.copy(alpha = 0.28f),
+                            spotColor = Color.Black.copy(alpha = 0.34f)
+                        )
                         .clip(RoundedCornerShape(14.dp))
                         .background(SurfaceDark)
                         .border(1.dp, BorderDark, RoundedCornerShape(14.dp))
@@ -264,6 +274,12 @@ internal fun GateDeliveryDossierModal(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .shadow(
+                            elevation = 3.dp,
+                            shape = RoundedCornerShape(12.dp),
+                            ambientColor = Color.Black.copy(alpha = 0.25f),
+                            spotColor = Color.Black.copy(alpha = 0.30f)
+                        )
                         .clip(RoundedCornerShape(12.dp))
                         .background(SurfaceInput)
                         .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
@@ -794,7 +810,14 @@ internal fun GateDeliveryDossierModal(
 
                             if (units.isEmpty()) {
                                 item(key = "dossier_units_empty") {
-                                    Text("Brak zarejestrowanych palet / opakowań dla tej przesyłki.", color = TextMuted, fontSize = 12.sp)
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .uhdGlassSurface(shape = RoundedCornerShape(14.dp), accentColor = BorderDark)
+                                            .padding(16.dp)
+                                    ) {
+                                        Text("Brak zarejestrowanych palet / opakowań dla tej przesyłki.", color = TextSecondary, fontSize = 12.sp)
+                                    }
                                 }
                             } else {
                                 items(units, key = { it.id }) { u ->
@@ -904,7 +927,14 @@ internal fun GateDeliveryDossierModal(
 
                             if (photos.isEmpty()) {
                                 item(key = "dossier_photos_empty") {
-                                    Text("Brak dodanych zdjęć dla tej przesyłki.", color = TextMuted, fontSize = 12.sp)
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .uhdGlassSurface(shape = RoundedCornerShape(14.dp), accentColor = BorderDark)
+                                            .padding(16.dp)
+                                    ) {
+                                        Text("Brak dodanych zdjęć dla tej przesyłki.", color = TextSecondary, fontSize = 12.sp)
+                                    }
                                 }
                             } else {
                                 items(photos.chunked(2), key = { row -> row.joinToString("_") { it.id } }) { pair ->
@@ -961,7 +991,7 @@ internal fun GateDeliveryDossierModal(
         val diff = delivery.actualUnits - delivery.plannedUnits
         AlertDialog(
             onDismissRequest = { showCloseDialog = false },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp),
             title = { Text("ZAMKNĄĆ PRZESYŁKĘ?", color = TextPrimary, fontWeight = FontWeight.Bold) },
             text = {
@@ -1023,7 +1053,7 @@ internal fun GateDeliveryDossierModal(
     if (showDeleteDeliveryDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDeliveryDialog = false },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp),
             title = {
                 Text(
@@ -1068,7 +1098,7 @@ internal fun GateDeliveryDossierModal(
     pendingDeleteUnit?.let { u ->
         AlertDialog(
             onDismissRequest = { pendingDeleteUnit = null },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp),
             title = {
                 Text(

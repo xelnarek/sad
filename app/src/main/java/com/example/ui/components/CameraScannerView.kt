@@ -81,12 +81,16 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.ui.theme.BorderDark
 import com.example.ui.theme.BorderLight
+import com.example.ui.theme.ChromeBarSecondary
 import com.example.ui.theme.ChromePlatinum
-import com.example.ui.theme.DarkBackground
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.MicroStatusLive
 import com.example.ui.theme.OnNeonInk
-import com.example.ui.theme.SurfaceCardHighlight
+import com.example.ui.theme.ScannerViewfinderBg
+import com.example.ui.theme.ScannerViewfinderBorder
+import com.example.ui.theme.ScannerViewfinderHudBg
+import com.example.ui.theme.ScannerViewfinderLaser
+import com.example.ui.theme.ScannerViewfinderText
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceInput
 import com.example.ui.theme.TextMuted
@@ -283,7 +287,7 @@ fun CameraScannerView(
     }
 
     val activeFeedbackColor by animateColorAsState(
-        targetValue = feedbackColor ?: ChromePlatinum,
+        targetValue = if (feedbackColor == null || feedbackColor == ChromePlatinum) ScannerViewfinderLaser else feedbackColor,
         animationSpec = tween(180),
         label = "cameraFeedbackColor"
     )
@@ -293,7 +297,7 @@ fun CameraScannerView(
                 .fillMaxWidth()
                 .height(210.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .background(DarkBackground)
+                .background(ScannerViewfinderBg)
                 .border(1.5.dp, activeFeedbackColor.copy(alpha = 0.65f), RoundedCornerShape(14.dp))
         ) {
             if (isScanningActive) {
@@ -367,7 +371,7 @@ fun CameraScannerView(
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
                         text = "SKANER KAMERY WSTRZYMANY",
-                        color = TextSecondary,
+                        color = ChromeBarSecondary,
                         fontFamily = JetBrainsMonoFontFamily,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
@@ -390,8 +394,8 @@ fun CameraScannerView(
                     .align(Alignment.TopStart)
                     .padding(10.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(DarkBackground.copy(alpha = 0.82f))
-                    .border(1.dp, BorderLight, RoundedCornerShape(8.dp))
+                    .background(ScannerViewfinderHudBg)
+                    .border(1.dp, ScannerViewfinderBorder, RoundedCornerShape(8.dp))
                     .padding(horizontal = 8.dp, vertical = 4.dp)
                     .testTag("camera_resolution_badge"),
                 verticalAlignment = Alignment.CenterVertically,
@@ -400,11 +404,11 @@ fun CameraScannerView(
                 Box(
                     modifier = Modifier
                         .size(6.dp)
-                        .background(if (useHighRes1080p) MicroStatusLive else ChromePlatinum, CircleShape)
+                        .background(if (useHighRes1080p) MicroStatusLive else ScannerViewfinderLaser, CircleShape)
                 )
                 Text(
                     text = if (useHighRes1080p) "1080p HD" else "720p",
-                    color = TextPrimary,
+                    color = ScannerViewfinderText,
                     fontFamily = JetBrainsMonoFontFamily,
                     fontSize = 9.5.sp,
                     fontWeight = FontWeight.Bold
@@ -420,11 +424,11 @@ fun CameraScannerView(
                         .size(48.dp)
                         .clip(CircleShape)
                         .background(
-                            if (torchEnabled) ChromePlatinum else DarkBackground.copy(alpha = 0.78f)
+                            if (torchEnabled) ScannerViewfinderLaser else ScannerViewfinderHudBg
                         )
                         .border(
                             1.dp,
-                            if (torchEnabled) ChromePlatinum else BorderLight,
+                            if (torchEnabled) ScannerViewfinderLaser else ScannerViewfinderBorder,
                             CircleShape
                         )
                         .testTag("camera_torch_toggle_button")
@@ -432,7 +436,7 @@ fun CameraScannerView(
                     Icon(
                         imageVector = if (torchEnabled) Icons.Filled.FlashlightOn else Icons.Filled.FlashlightOff,
                         contentDescription = if (torchEnabled) "Wyłącz latarkę" else "Włącz latarkę",
-                        tint = if (torchEnabled) OnNeonInk else TextPrimary,
+                        tint = if (torchEnabled) ScannerViewfinderBg else ScannerViewfinderText,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -454,7 +458,7 @@ fun CameraScannerView(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
-                        .background(DarkBackground.copy(alpha = 0.88f))
+                        .background(ScannerViewfinderHudBg)
                         .border(1.dp, activeFeedbackColor, RoundedCornerShape(8.dp))
                         .padding(horizontal = 10.dp, vertical = 4.dp)
                 ) {

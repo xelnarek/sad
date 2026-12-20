@@ -4,63 +4,97 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 
-// Industrial dark graphite palette: matte black, graphite cards, white primary ink — zero neon/rainbow.
-val DarkBackground = Color(0xFF0B0C0E)         // Tło główne (mat czerń)
-val DarkBackgroundElevated = Color(0xFF101215) // Pośrednie tło techniczne
-val SurfaceDark = Color(0xFF141619)            // Karty / panele (grafit)
+// Architectural Anthracite, Obsidian & Pure White HD palette:
+// Deep toned anthracite workspace backdrop, obsidian-black navigation chrome,
+// crisp pure white floating cards/dialogs/sub-menus with 1dp borders and subtle tonal shadow.
+
+// Layer 1: Anthracite Workspace Canvas (behind cards)
+val DarkBackground = Color(0xFF1B2028)         // Głębokie antracytowe tło robocze
+val CanvasBackdropTop = Color(0xFF151920)      // Górny ton głębi antracytu
+val CanvasBackdropBottom = Color(0xFF222833)   // Dolny ton przejścia HD
+val DarkBackgroundElevated = Color(0xFF252C38) // Podniesiona powierzchnia antracytowa na płótnie
+val BorderOnCanvas = Color(0xFF313A49)         // Wyraźna linia separacji bezpośrednio na antracycie
+
+// Typography rendered directly on the dark anthracite canvas (outside white cards)
+val CanvasTextPrimary = Color(0xFFF4F6FA)      // Czysta biel typografii na antracycie
+val CanvasTextSecondary = Color(0xFFC2CBD8)    // Chłodny łupek podtytułów na antracycie
+val CanvasTextMuted = Color(0xFF8E9BB0)        // Stonowana etykieta meta na antracycie
+
+// Layer 2: Pure White Cards, Dialogs, Forms & Sub-Menus
+val SurfaceDark = Color(0xFFFFFFFF)            // Karty / panele / dialogi / podmenu (czysta biel HD)
 val SurfaceCard = SurfaceDark
 val SurfaceGlass = SurfaceDark
 val SurfaceObsidianGlass = DarkBackground
-val SurfaceVariantDark = Color(0xFF1D2025)     // Hover / aktywne / przycisk drugi
-val SurfaceDarkElevated = Color(0xFF1D2025)
-val SurfaceCardHighlight = Color(0xFF23272E)   // Lekko jaśniejszy aktywny grafit
-val SurfaceInput = Color(0xFF0F1114)
+val SurfaceVariantDark = Color(0xFFEFF2F7)     // Chłodny porcelanowy łupek (sub-panele, nagłówki tabel, wybrane kafle)
+val SurfaceDarkElevated = Color(0xFFF4F6FA)    // Delikatnie wyniesiona sekcja wewnątrz białej karty
+val SurfaceCardHighlight = Color(0xFFE3E8F0)   // Aktywne tło / wyróżniony wiersz / chip
+val SurfaceInput = Color(0xFFF4F6FA)           // Pola tekstowe i formularze
 
-// Neutral monochrome highlights and button tokens
-val ChromePlatinum = Color(0xFFF4F5F6)
-val ChromeSilver = Color(0xFF9CA3AF)
-val ChromeMuted = Color(0xFF6B7280)
-val AccentBlue = Color(0xFFF4F5F6)
-val AccentCyan = Color(0xFF9CA3AF)
+// High-contrast obsidian & steel accents (for white surfaces)
+val ChromePlatinum = Color(0xFF131820)         // Główny obsydianowy akcent na bieli
+val ChromeSilver = Color(0xFF475569)           // Wtórny stalowy łupek
+val ChromeMuted = Color(0xFF647082)            // Stonowany szary techniczny
+val AccentBlue = Color(0xFF131820)
+val AccentCyan = Color(0xFF475569)
 
-// Flat 1dp industrial borders (no glow, no rainbow gradients)
-val BorderDark = Color(0xFF272B31)             // Obramowanie 1dp
-val BorderSecondary = Color(0xFF2F353D)        // Obrys drugiego przycisku
-val BorderLight = Color(0xFF3E444D)            // Aktywny obrys (grafitowy)
-val BorderActive = Color(0xFFE5E7EB)           // Aktywny obrys (biały)
+// Crisp 1dp architectural borders (razor-sharp separation)
+val BorderDark = Color(0xFFCBD3DF)             // Obramowanie 1dp kart i separatorów
+val BorderSecondary = Color(0xFFB3BDCC)        // Obrys drugiego przycisku / formularzy
+val BorderLight = Color(0xFF99A5B8)            // Wzmocniony neutralny obrys
+val BorderActive = Color(0xFF0F131A)           // Aktywny obrys (obsydianowa czerń 1.5dp)
 val BorderGlow = BorderActive
 val BorderSpecular = BorderLight
 val BorderAmber = BorderLight
 val BorderGreen = BorderLight
 val BorderPurple = BorderLight
 
-// High-contrast monochrome typography
-val TextPrimary = Color(0xFFF4F5F6)            // Tekst główny (biel)
-val TextSecondary = Color(0xFF9CA3AF)          // Tekst poboczny (popiel)
-val TextMuted = Color(0xFF6B7280)              // Tekst meta (ciemny szary)
-val TextAccent = Color(0xFFF4F5F6)
-val OnNeonInk = Color(0xFF0B0C0E)              // Ciemny tekst na białym przycisku
+// High-contrast typography on white cards (WCAG AAA)
+val TextPrimary = Color(0xFF0F131A)            // Tekst główny (głęboki obsydian >17:1)
+val TextSecondary = Color(0xFF394252)          // Tekst poboczny (ciemny grafit >9:1)
+val TextMuted = Color(0xFF5A6577)              // Tekst meta (stalowy >5.5:1)
+val TextAccent = Color(0xFF10141B)
+val OnNeonInk = Color(0xFFFFFFFF)              // Biały atrament na ciemnych przyciskach CTA i badge'ach
 
 // Explicit button tokens
-val ButtonPrimaryBg = Color(0xFFF4F5F6)
-val ButtonPrimaryText = Color(0xFF0B0C0E)
-val ButtonSecondaryBg = Color(0xFF1D2025)
-val ButtonSecondaryBorder = Color(0xFF2F353D)
-val ButtonSecondaryText = Color(0xFFF4F5F6)
+val ButtonPrimaryBg = Color(0xFF10141B)        // Główny przycisk CTA (głęboka czerń obsydianu)
+val ButtonPrimaryText = Color(0xFFFFFFFF)      // Biała etykieta na CTA
+val ButtonSecondaryBg = Color(0xFFFFFFFF)      // Drugi przycisk (czysta biel)
+val ButtonSecondaryBorder = Color(0xFFB3BDCC)  // Wyraźna ramka 1dp
+val ButtonSecondaryText = Color(0xFF10141B)    // Obsydianowa etykieta
+
+// Layer 0: Dedicated Deep Obsidian Navigation Chrome tokens (TopBar, BottomBar, NavigationRail)
+val ChromeBarSurface = Color(0xFF101318)       // Głęboka obsydianowa czerń-grafit ramy nawigacji
+val ChromeBarElevated = Color(0xFF1C212B)      // Aktywna pigułka statusu na pasku
+val ChromeBarIndicator = Color(0xFF2B3340)     // Wskaźnik aktywnej zakładki
+val ChromeBarBorder = Color(0xFF282F3C)        // Ostra linia 1dp na ramie
+val ChromeBarBorderLight = Color(0xFF3E4859)   // Wyraźniejszy obrys pigułki
+val ChromeBarText = Color(0xFFF8FAFC)          // Czysta biała typografia i ikony na ramie
+val ChromeBarSecondary = Color(0xFFD0D7E2)     // Srebrzysto-popielaty tekst poboczny na ramie
+val ChromeBarMuted = Color(0xFF919DAE)         // Stonowane nieaktywne ikony i etykiety
+
+// Dedicated Dark Live Camera Viewfinder tokens (maksymalny kontrast dla lasera i HUD)
+val ScannerViewfinderBg = Color(0xFF0D1015)
+val ScannerViewfinderHudBg = Color(0xD90D1015)
+val ScannerViewfinderBorder = Color(0xFF384152)
+val ScannerViewfinderLaser = Color(0xFFF8FAFC)
+val ScannerViewfinderText = Color(0xFFF8FAFC)
+
+// Classy translucent modal backdrop scrim (used behind sheets & full-screen overlays)
+val ModalScrimColor = Color(0xFF090B0F)
 
 // Neutral graphite scale
-val MonochromeTier1 = Color(0xFFF4F5F6)
-val MonochromeTier2 = Color(0xFFE5E7EB)
-val MonochromeTier3 = Color(0xFF9CA3AF)
-val MonochromeTier4 = Color(0xFF6B7280)
-val MonochromeTier5 = Color(0xFF3E444D)
+val MonochromeTier1 = Color(0xFF0F131A)
+val MonochromeTier2 = Color(0xFF272E3A)
+val MonochromeTier3 = Color(0xFF434D5D)
+val MonochromeTier4 = Color(0xFF647082)
+val MonochromeTier5 = Color(0xFFCBD3DF)
 
-// Semantic status colors — strictly for small 6-8dp dots, icons, or thin badges
-val MicroStatusLive = Color(0xFF22C55E)        // OK / online (stonowany)
-val MicroStatusWarning = Color(0xFFD97706)     // Uwaga / czeka (bursztyn)
-val MicroStatusError = Color(0xFFEF4444)       // Błąd / SLA / usuń (czerwień)
+// Semantic status colors — refined, crisp & high-contrast on white and obsidian surfaces
+val MicroStatusLive = Color(0xFF15803D)        // OK / online / ZOSTAJE (głęboki szmaragd)
+val MicroStatusWarning = Color(0xFFC25E00)     // Uwaga / czeka / DHL (stonowany bursztyn)
+val MicroStatusError = Color(0xFFC81E1E)       // Błąd / SLA / WC / usuń (wyraźny karmazyn)
 
-// Compatibility aliases mapped strictly to industrial graphite + restrained semantic dots
+// Compatibility aliases mapped strictly to graphite + restrained semantic dots
 val SegmentEmerald = MicroStatusLive
 val SegmentCyan = ChromePlatinum
 val SegmentAmber = MicroStatusWarning
@@ -68,34 +102,34 @@ val SegmentViolet = ChromeSilver
 val SegmentCoral = MicroStatusError
 val SegmentOrchid = ChromeSilver
 
-// Navigation/module surfaces unified to flat graphite (eliminates rainbow cards across stages)
-val BarScanObsidian = SurfaceDark
-val BarScanGraphite = SurfaceVariantDark
-val BarScanGleam = ChromePlatinum
+// Navigation/module surfaces unified to architectural obsidian chrome
+val BarScanObsidian = ChromeBarSurface
+val BarScanGraphite = ChromeBarElevated
+val BarScanGleam = ChromeBarText
 
-val BarImportObsidian = SurfaceDark
-val BarImportGraphite = SurfaceVariantDark
-val BarImportGleam = ChromePlatinum
+val BarImportObsidian = ChromeBarSurface
+val BarImportGraphite = ChromeBarElevated
+val BarImportGleam = ChromeBarText
 
-val BarT1Obsidian = SurfaceDark
-val BarT1Graphite = SurfaceVariantDark
-val BarT1Gleam = ChromePlatinum
+val BarT1Obsidian = ChromeBarSurface
+val BarT1Graphite = ChromeBarElevated
+val BarT1Gleam = ChromeBarText
 
-val BarDbObsidian = SurfaceDark
-val BarDbGraphite = SurfaceVariantDark
-val BarDbGleam = ChromePlatinum
+val BarDbObsidian = ChromeBarSurface
+val BarDbGraphite = ChromeBarElevated
+val BarDbGleam = ChromeBarText
 
-val BarReportObsidian = SurfaceDark
-val BarReportGraphite = SurfaceVariantDark
-val BarReportGleam = ChromePlatinum
+val BarReportObsidian = ChromeBarSurface
+val BarReportGraphite = ChromeBarElevated
+val BarReportGleam = ChromeBarText
 
-val BarWebObsidian = SurfaceDark
-val BarWebGraphite = SurfaceVariantDark
-val BarWebGleam = ChromePlatinum
+val BarWebObsidian = ChromeBarSurface
+val BarWebGraphite = ChromeBarElevated
+val BarWebGleam = ChromeBarText
 
-val BarPlatinumObsidian = SurfaceDark
-val BarPlatinumGraphite = SurfaceVariantDark
-val BarPlatinumGleam = ChromePlatinum
+val BarPlatinumObsidian = ChromeBarSurface
+val BarPlatinumGraphite = ChromeBarElevated
+val BarPlatinumGleam = ChromeBarText
 
 // Semantic domain aliases
 val NeonPaton = ChromeSilver
@@ -112,18 +146,21 @@ val AdrAmber = MicroStatusWarning
 val GlobalAmberGold = MicroStatusWarning
 val GlobalAmberBright = MicroStatusWarning
 
-// Carrier accents restrained to industrial monochrome / semantic indicators
+// Carrier accents restrained to crisp high-contrast industrial tones
 val CarrierDhlYellow = MicroStatusWarning
 val CarrierDhlRed = MicroStatusError
 val CarrierFedExPurple = ChromeSilver
 val CarrierFedExOrange = MicroStatusWarning
 
-// Flat brushes replacing multi-stop gradients and neon glows for smooth 120 Hz rendering
+// Clean HD tonal brushes for canvas & crisp surface fills
+val CanvasBackdropBrush: Brush = Brush.verticalGradient(
+    colors = listOf(CanvasBackdropTop, DarkBackground, CanvasBackdropBottom)
+)
 val CardGradientDark: Brush = SolidColor(SurfaceDark)
 val SurfaceGradientCard: Brush = SolidColor(SurfaceDark)
 val GlowGradientCyan: Brush = SolidColor(SurfaceVariantDark)
 val GlowGradientGreen: Brush = SolidColor(SurfaceVariantDark)
 val GlowGradientAmber: Brush = SolidColor(SurfaceVariantDark)
 val GlowGradientViolet: Brush = SolidColor(SurfaceVariantDark)
-val HeaderGradient: Brush = SolidColor(DarkBackground)
+val HeaderGradient: Brush = SolidColor(ChromeBarSurface)
 val SpecularBorderBrush: Brush = SolidColor(BorderDark)

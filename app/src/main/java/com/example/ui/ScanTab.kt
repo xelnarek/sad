@@ -44,6 +44,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -307,7 +308,7 @@ fun ScanTab(viewModel: AppViewModel) {
                     Text("ANULUJ", color = TextSecondary, fontWeight = FontWeight.Bold)
                 }
             },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp)
         )
     }
@@ -1234,7 +1235,7 @@ fun ScanTab(viewModel: AppViewModel) {
                 // Shift Sector Stats Grid with Canvas Ring Gauges
                 Text(
                     "PODSUMOWANIE WYDAŃ I SEKTORÓW",
-                    color = ChromeSilver,
+                    color = CanvasTextSecondary,
                     fontSize = 10.5.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.fillMaxWidth(),
@@ -1270,6 +1271,12 @@ fun ScanTab(viewModel: AppViewModel) {
                                 Row(
                                     modifier = Modifier
                                         .weight(1f)
+                                        .shadow(
+                                            elevation = 3.dp,
+                                            shape = RoundedCornerShape(14.dp),
+                                            ambientColor = Color.Black.copy(alpha = 0.28f),
+                                            spotColor = Color.Black.copy(alpha = 0.34f)
+                                        )
                                         .clip(RoundedCornerShape(14.dp))
                                         .background(
                                             Brush.verticalGradient(
@@ -1333,14 +1340,14 @@ fun ScanTab(viewModel: AppViewModel) {
                 ) {
                     Text(
                         "OSTATNIE OPERACJE SKANOWANIA",
-                        color = TextPrimary,
+                        color = CanvasTextPrimary,
                         fontSize = 11.5.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.5.sp
                     )
                     Text(
                         "${filteredHistory.size} z ${recentHistory.size}",
-                        color = TextMuted,
+                        color = CanvasTextSecondary,
                         fontFamily = JetBrainsMonoFontFamily,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.SemiBold
@@ -1412,7 +1419,7 @@ fun ScanTab(viewModel: AppViewModel) {
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
                             "TERMINAL SKANERA GOTOWY",
-                            color = ChromePlatinum,
+                            color = CanvasTextPrimary,
                             fontFamily = SpaceGroteskFontFamily,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
@@ -1421,7 +1428,7 @@ fun ScanTab(viewModel: AppViewModel) {
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             "Wpisz numer AWB powyżej lub kliknij APARAT aby skanować.",
-                            color = TextSecondary,
+                            color = CanvasTextSecondary,
                             fontSize = 11.sp
                         )
                     }
@@ -1587,6 +1594,12 @@ private fun WorkflowStatCard(
 ) {
     Column(
         modifier = modifier
+            .shadow(
+                elevation = 3.dp,
+                shape = RoundedCornerShape(12.dp),
+                ambientColor = Color.Black.copy(alpha = 0.28f),
+                spotColor = Color.Black.copy(alpha = 0.34f)
+            )
             .background(SurfaceDark, RoundedCornerShape(12.dp))
             .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
             .padding(horizontal = 10.dp, vertical = 10.dp),

@@ -1063,7 +1063,7 @@ private fun GlobalAlertBannerTile(
         ) {
             Text(
                 text = codeBadge,
-                color = DarkBackground,
+                color = OnNeonInk,
                 fontFamily = JetBrainsMonoFontFamily,
                 fontWeight = FontWeight.Black,
                 fontSize = 11.sp

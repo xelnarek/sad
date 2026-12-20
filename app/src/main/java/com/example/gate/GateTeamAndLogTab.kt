@@ -609,7 +609,7 @@ internal fun GateTeamAndLogTab(
     if (showClearAuditDialog) {
         AlertDialog(
             onDismissRequest = { showClearAuditDialog = false },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp),
             title = { Text("WYCZYŚCIĆ DZIENNIK AUDYTU?", color = MicroStatusError, fontWeight = FontWeight.Bold, fontSize = 14.sp) },
             text = {
@@ -651,7 +651,7 @@ internal fun GateTeamAndLogTab(
     if (showWipeAllDialog) {
         AlertDialog(
             onDismissRequest = { showWipeAllDialog = false },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp),
             title = { Text("WYCZYŚCIĆ CAŁĄ BAZĘ GATE?", color = MicroStatusError, fontWeight = FontWeight.Black, fontSize = 14.sp) },
             text = {

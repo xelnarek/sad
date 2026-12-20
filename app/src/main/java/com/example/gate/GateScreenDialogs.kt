@@ -54,6 +54,7 @@ import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.MicroStatusError
 import com.example.ui.theme.MicroStatusLive
 import com.example.ui.theme.OnNeonInk
+import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceDarkElevated
 import com.example.ui.theme.SurfaceVariantDark
 import com.example.ui.theme.TextPrimary
@@ -71,7 +72,7 @@ internal fun GatePhotoSourceChooserDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = SurfaceVariantDark,
+        containerColor = SurfaceDark,
         shape = RoundedCornerShape(18.dp),
         title = {
             Text(category.label.uppercase(), color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
@@ -310,7 +311,7 @@ internal fun GateOnlineUsersDialog(
                 Text("ZAMKNIJ", fontWeight = FontWeight.Bold)
             }
         },
-        containerColor = SurfaceVariantDark,
+        containerColor = SurfaceDark,
         shape = RoundedCornerShape(18.dp)
     )
 }

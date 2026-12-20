@@ -58,6 +58,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -366,10 +367,12 @@ fun MainScreen(
         }
     }
 
+    ApplySystemBarIconStyle(lightStatusBars = false, lightNavigationBars = false)
+
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(DarkBackground)
+            .background(CanvasBackdropBrush)
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val isWideScreen = maxWidth >= 600.dp
@@ -381,24 +384,30 @@ fun MainScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(SurfaceDark)
-                            .statusBarsPadding()
+                            .background(Color.Transparent)
                     ) {
-                        PaczkiSingleTopBar(
-                            viewModel = viewModel,
-                            screenTitle = if (currentScreen == Screen.WebAdmin) "Panel WWW" else currentScreen.title,
-                            isFullScreen = isFullScreen,
-                            showSectorWidget = showSectorWidget,
-                            onOpenAuditLog = { showAuditLogDialog = true },
-                            onOpenSettings = { showSettingsSheet = true },
-                            onToggleFullScreen = { toggleFullScreen() },
-                            onToggleSectorWidget = { showSectorWidget = !showSectorWidget },
-                            onOpenWebAdmin = { navigateTo(Screen.WebAdmin) },
-                            onOpenProfile = { showProfileDialog = true },
-                            onOpenOnlineUsers = { showOnlineUsersDialog = true },
-                            onSwitchToGlobal = onSwitchToGlobal,
-                            onLogout = onLogout
-                        )
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(ChromeBarSurface)
+                                .statusBarsPadding()
+                        ) {
+                            PaczkiSingleTopBar(
+                                viewModel = viewModel,
+                                screenTitle = if (currentScreen == Screen.WebAdmin) "Panel WWW" else currentScreen.title,
+                                isFullScreen = isFullScreen,
+                                showSectorWidget = showSectorWidget,
+                                onOpenAuditLog = { showAuditLogDialog = true },
+                                onOpenSettings = { showSettingsSheet = true },
+                                onToggleFullScreen = { toggleFullScreen() },
+                                onToggleSectorWidget = { showSectorWidget = !showSectorWidget },
+                                onOpenWebAdmin = { navigateTo(Screen.WebAdmin) },
+                                onOpenProfile = { showProfileDialog = true },
+                                onOpenOnlineUsers = { showOnlineUsersDialog = true },
+                                onSwitchToGlobal = onSwitchToGlobal,
+                                onLogout = onLogout
+                            )
+                        }
                         PaczkiInlineSyncBanner(
                             viewModel = viewModel,
                             onOpenOnlineUsers = { showOnlineUsersDialog = true }
@@ -417,12 +426,12 @@ fun MainScreen(
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(SurfaceDark)
+                                .background(ChromeBarSurface)
                         ) {
-                            HorizontalDivider(thickness = 1.dp, color = BorderDark)
+                            HorizontalDivider(thickness = 1.dp, color = ChromeBarBorder)
                             NavigationBar(
-                                containerColor = SurfaceDark,
-                                contentColor = TextPrimary,
+                                containerColor = ChromeBarSurface,
+                                contentColor = ChromeBarText,
                                 tonalElevation = 0.dp,
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -444,8 +453,8 @@ fun MainScreen(
                                                 badge = {
                                                     if (badgeCount > 0) {
                                                         Badge(
-                                                            containerColor = if (isSelected) TextPrimary else SurfaceCardHighlight,
-                                                            contentColor = if (isSelected) OnNeonInk else TextPrimary
+                                                            containerColor = if (isSelected) ChromeBarText else ChromeBarElevated,
+                                                            contentColor = if (isSelected) ChromeBarSurface else ChromeBarText
                                                         ) {
                                                             Text(
                                                                 text = if (badgeCount > 99) "99+" else badgeCount.toString(),
@@ -475,11 +484,11 @@ fun MainScreen(
                                             )
                                         },
                                         colors = NavigationBarItemDefaults.colors(
-                                            selectedIconColor = TextPrimary,
-                                            selectedTextColor = TextPrimary,
-                                            indicatorColor = SurfaceCardHighlight,
-                                            unselectedIconColor = TextMuted,
-                                            unselectedTextColor = TextMuted
+                                            selectedIconColor = ChromeBarText,
+                                            selectedTextColor = ChromeBarText,
+                                            indicatorColor = ChromeBarIndicator,
+                                            unselectedIconColor = ChromeBarMuted,
+                                            unselectedTextColor = ChromeBarMuted
                                         )
                                     )
                                 }
@@ -496,11 +505,11 @@ fun MainScreen(
                 ) {
                     if (isExpandedTablet) {
                         NavigationRail(
-                            containerColor = SurfaceDark,
-                            contentColor = TextPrimary,
+                            containerColor = ChromeBarSurface,
+                            contentColor = ChromeBarText,
                             modifier = Modifier
                                 .fillMaxHeight()
-                                .border(width = 1.dp, color = BorderDark)
+                                .border(width = 1.dp, color = ChromeBarBorder)
                         ) {
                             Spacer(Modifier.height(8.dp))
                             allItems.forEach { screen ->
@@ -513,7 +522,7 @@ fun MainScreen(
                                         Icon(
                                             imageVector = screen.icon,
                                             contentDescription = screen.title,
-                                            tint = if (isSelected) TextPrimary else TextMuted
+                                            tint = if (isSelected) ChromeBarText else ChromeBarMuted
                                         )
                                     },
                                     label = {
@@ -521,12 +530,12 @@ fun MainScreen(
                                             text = screen.title,
                                             fontSize = 10.sp,
                                             fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Medium,
-                                            color = if (isSelected) TextPrimary else TextMuted,
+                                            color = if (isSelected) ChromeBarText else ChromeBarMuted,
                                             maxLines = 1
                                         )
                                     },
                                     colors = NavigationRailItemDefaults.colors(
-                                        indicatorColor = SurfaceCardHighlight
+                                        indicatorColor = ChromeBarIndicator
                                     )
                                 )
                             }
@@ -601,6 +610,7 @@ fun MainScreen(
         )
         AlertDialog(
             onDismissRequest = { showOnlineUsersDialog = false },
+            containerColor = SurfaceDark,
             title = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Icon(
@@ -720,7 +730,6 @@ fun MainScreen(
                     Text("ZAMKNIJ", color = ChromePlatinum, fontWeight = FontWeight.Bold)
                 }
             },
-            containerColor = SurfaceVariantDark,
             shape = RoundedCornerShape(18.dp)
         )
     }
@@ -748,6 +757,7 @@ fun MainScreen(
 
         AlertDialog(
             onDismissRequest = { showProfileDialog = false },
+            containerColor = SurfaceDark,
             title = {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -765,7 +775,7 @@ fun MainScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(DarkBackground, RoundedCornerShape(10.dp))
+                            .background(SurfaceVariantDark, RoundedCornerShape(10.dp))
                             .border(1.dp, BorderDark, RoundedCornerShape(10.dp))
                             .padding(12.dp)
                     ) {
@@ -784,7 +794,7 @@ fun MainScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(DarkBackground, RoundedCornerShape(10.dp))
+                            .background(SurfaceVariantDark, RoundedCornerShape(10.dp))
                             .border(1.dp, BorderDark, RoundedCornerShape(10.dp))
                             .padding(12.dp)
                     ) {
@@ -894,7 +904,6 @@ fun MainScreen(
                     Text("ZAMKNIJ", color = ChromePlatinum, fontWeight = FontWeight.Bold)
                 }
             },
-            containerColor = SurfaceVariantDark,
             shape = RoundedCornerShape(18.dp)
         )
     }
@@ -1171,10 +1180,11 @@ private fun PaczkiInlineSyncBanner(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 2.dp)
+                .padding(horizontal = 12.dp, vertical = 4.dp)
+                .shadow(3.dp, RoundedCornerShape(9.dp), ambientColor = Color.Black.copy(alpha = 0.28f))
                 .clip(RoundedCornerShape(9.dp))
-                .background(SurfaceVariantDark)
-                .border(1.dp, bannerAccent.copy(alpha = 0.55f), RoundedCornerShape(9.dp))
+                .background(SurfaceDark)
+                .border(1.dp, bannerAccent.copy(alpha = 0.65f), RoundedCornerShape(9.dp))
                 .clickable(onClick = onOpenOnlineUsers)
                 .padding(horizontal = 8.dp, vertical = 4.dp)
                 .testTag(if (totalPendingSyncCount > 0) "offline_queue_banner" else "inline_cloud_diagnostic_banner"),

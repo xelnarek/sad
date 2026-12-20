@@ -167,7 +167,7 @@ internal fun GateWarehouseStockTable(
                 // Table Header
                 Row(
                     modifier = Modifier
-                        .background(DarkBackgroundElevated)
+                        .background(SurfaceVariantDark)
                         .padding(horizontal = 10.dp, vertical = 9.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -495,7 +495,7 @@ internal fun GateHourlyMovementSchedule(
             // Top Column Header Row
             Row(
                 modifier = Modifier
-                    .background(DarkBackgroundElevated)
+                    .background(SurfaceVariantDark)
                     .padding(vertical = 8.dp, horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -569,11 +569,11 @@ internal fun GateHourlyMovementSchedule(
                                         .fillMaxWidth()
                                         .height(34.dp)
                                         .clip(RoundedCornerShape(7.dp))
-                                        .background(DarkBackground.copy(alpha = 0.35f))
-                                        .border(1.dp, BorderDark.copy(alpha = 0.45f), RoundedCornerShape(7.dp)),
+                                        .background(SurfaceInput)
+                                        .border(1.dp, BorderDark, RoundedCornerShape(7.dp)),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text("Wolny", color = TextMuted.copy(alpha = 0.65f), fontSize = 9.5.sp)
+                                    Text("Wolny", color = TextMuted, fontSize = 9.5.sp)
                                 }
                             } else {
                                 cellCards.forEach { card ->

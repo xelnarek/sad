@@ -58,6 +58,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -157,15 +158,15 @@ fun SummaryTab(
                         .background(
                             Brush.verticalGradient(
                                 colors = listOf(
-                                    DarkBackground.copy(alpha = 0.12f),
-                                    DarkBackground.copy(alpha = 0.62f),
-                                    DarkBackground.copy(alpha = 0.95f)
+                                    ChromeBarSurface.copy(alpha = 0.14f),
+                                    ChromeBarSurface.copy(alpha = 0.65f),
+                                    ChromeBarSurface.copy(alpha = 0.94f)
                                 )
                             )
                         )
                 )
                 HudReticleCornerOverlay(
-                    accentColor = SegmentCoral,
+                    accentColor = ChromeBarText.copy(alpha = 0.72f),
                     cornerLength = 14.dp,
                     strokeWidth = 1.6.dp,
                     modifier = Modifier.matchParentSize()
@@ -184,7 +185,7 @@ fun SummaryTab(
                         Column {
                             Text(
                                 "KAPITAN KLUSKA WMS",
-                                color = TextPrimary,
+                                color = ChromeBarText,
                                 fontFamily = SpaceGroteskFontFamily,
                                 fontSize = 15.5.sp,
                                 fontWeight = FontWeight.Bold,
@@ -192,7 +193,7 @@ fun SummaryTab(
                             )
                             Text(
                                 "Centrala Danych & Analityka Magazynowa",
-                                color = ChromeSilver,
+                                color = ChromeBarSecondary,
                                 fontSize = 10.5.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -227,7 +228,7 @@ fun SummaryTab(
 
             Text(
                 "Analityka i Diagnostyka Engine",
-                color = TextPrimary,
+                color = CanvasTextPrimary,
                 fontFamily = SpaceGroteskFontFamily,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
@@ -1105,7 +1106,7 @@ fun SummaryTab(
         item(key = "summary_history_header") {
             Text(
                 "OSTATNIE ZREALIZOWANE WYDANIA",
-                color = TextPrimary,
+                color = CanvasTextPrimary,
                 fontFamily = SpaceGroteskFontFamily,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
@@ -1117,10 +1118,16 @@ fun SummaryTab(
 
         if (historyPackages.isEmpty()) {
             item {
-                Box(modifier = Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .uhdGlassSurface(shape = RoundedCornerShape(14.dp), accentColor = BorderDark)
+                        .padding(24.dp),
+                    contentAlignment = Alignment.Center
+                ) {
                     Text(
                         "Brak wydanych przesyłek dzisiaj",
-                        color = TextMuted,
+                        color = TextSecondary,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium
                     )
@@ -1143,6 +1150,12 @@ fun SummaryTab(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 3.5.dp)
+                        .shadow(
+                            elevation = 3.dp,
+                            shape = RoundedCornerShape(12.dp),
+                            ambientColor = Color.Black.copy(alpha = 0.25f),
+                            spotColor = Color.Black.copy(alpha = 0.30f)
+                        )
                         .clip(RoundedCornerShape(12.dp))
                         .background(SurfaceDark)
                         .border(1.dp, BorderDark, RoundedCornerShape(12.dp)),
@@ -1190,6 +1203,12 @@ fun SummaryTab(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 48.dp)
+                    .shadow(
+                        elevation = 3.dp,
+                        shape = RoundedCornerShape(12.dp),
+                        ambientColor = Color.Black.copy(alpha = 0.25f),
+                        spotColor = Color.Black.copy(alpha = 0.30f)
+                    )
                     .clip(RoundedCornerShape(12.dp))
                     .background(SurfaceDark)
                     .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
@@ -1241,7 +1260,7 @@ fun SummaryTab(
                     Text("ANULUJ", color = TextSecondary, fontWeight = FontWeight.Bold)
                 }
             },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp)
         )
     }
@@ -1302,7 +1321,7 @@ fun SummaryTab(
                     Text("ZAMKNIJ", color = TextSecondary, fontWeight = FontWeight.Bold)
                 }
             },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp)
         )
     }
@@ -1383,7 +1402,7 @@ fun SummaryTab(
                     Text("ZAMKNIJ", color = ChromePlatinum, fontWeight = FontWeight.Bold)
                 }
             },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp)
         )
     }

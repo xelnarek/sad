@@ -38,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -395,7 +396,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
 
                         val chipBg = when {
                             isSelected -> SurfaceCardHighlight
-                            isWarningFilter -> MicroStatusWarning.copy(alpha = 0.08f)
+                            isWarningFilter -> SurfaceDark
                             else -> SurfaceDark
                         }
                         val chipBorder = when {
@@ -470,8 +471,14 @@ fun DatabaseTab(viewModel: AppViewModel) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 52.dp)
+                    .shadow(
+                        elevation = 3.dp,
+                        shape = RoundedCornerShape(12.dp),
+                        ambientColor = Color.Black.copy(alpha = 0.28f),
+                        spotColor = Color.Black.copy(alpha = 0.34f)
+                    )
                     .clip(RoundedCornerShape(12.dp))
-                    .background(DarkBackgroundElevated)
+                    .background(SurfaceDark)
                     .border(BorderStroke(1.dp, BorderDark), RoundedCornerShape(12.dp))
                     .padding(3.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -710,7 +717,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                     if (isPiotrAdmin) {
                         Button(
                             onClick = { showClearConfirm = true },
-                            colors = ButtonDefaults.buttonColors(containerColor = MicroStatusError.copy(alpha = 0.14f)),
+                            colors = ButtonDefaults.buttonColors(containerColor = SurfaceDark),
                             border = BorderStroke(1.dp, MicroStatusError.copy(alpha = 0.7f)),
                             modifier = Modifier
                                 .heightIn(min = 48.dp)
@@ -801,7 +808,9 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                 }
                                 DropdownMenu(
                                     expanded = bulkSectorExpanded,
-                                    onDismissRequest = { bulkSectorExpanded = false }
+                                    onDismissRequest = { bulkSectorExpanded = false },
+                                    containerColor = SurfaceDark,
+                                    border = androidx.compose.foundation.BorderStroke(1.dp, BorderDark)
                                 ) {
                                     DB_SECTOR_OPTIONS.forEach { sector ->
                                         DropdownMenuItem(
@@ -831,7 +840,9 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                 }
                                 DropdownMenu(
                                     expanded = bulkStatusExpanded,
-                                    onDismissRequest = { bulkStatusExpanded = false }
+                                    onDismissRequest = { bulkStatusExpanded = false },
+                                    containerColor = SurfaceDark,
+                                    border = androidx.compose.foundation.BorderStroke(1.dp, BorderDark)
                                 ) {
                                     DB_STATUS_OPTIONS.forEach { status ->
                                         DropdownMenuItem(
@@ -1081,7 +1092,9 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                         if (statusExpanded) {
                                             DropdownMenu(
                                                 expanded = true,
-                                                onDismissRequest = { statusExpanded = false }
+                                                onDismissRequest = { statusExpanded = false },
+                                                containerColor = SurfaceDark,
+                                                border = androidx.compose.foundation.BorderStroke(1.dp, BorderDark)
                                             ) {
                                                 DB_STATUS_OPTIONS.forEach { s ->
                                                     DropdownMenuItem(
@@ -1123,7 +1136,9 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                         if (sectorExpanded) {
                                             DropdownMenu(
                                                 expanded = true,
-                                                onDismissRequest = { sectorExpanded = false }
+                                                onDismissRequest = { sectorExpanded = false },
+                                                containerColor = SurfaceDark,
+                                                border = androidx.compose.foundation.BorderStroke(1.dp, BorderDark)
                                             ) {
                                                 DB_SECTOR_OPTIONS.forEach { s ->
                                                     DropdownMenuItem(
@@ -1275,7 +1290,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                     Text("ZAMKNIJ", color = ChromePlatinum, fontWeight = FontWeight.Bold)
                 }
             },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp)
         )
     }
@@ -1325,7 +1340,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                     Text("ANULUJ", color = TextSecondary, fontWeight = FontWeight.Bold)
                 }
             },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp)
         )
     }
@@ -1369,7 +1384,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                     Text("ANULUJ", color = TextSecondary, fontWeight = FontWeight.Bold)
                 }
             },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp)
         )
     }
@@ -1448,7 +1463,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                     Text("ANULUJ", color = TextSecondary, fontWeight = FontWeight.Bold)
                 }
             },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp)
         )
     }
@@ -1484,7 +1499,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                         .heightIn(min = 48.dp)
                         .testTag("db_bulk_delete_confirm_btn")
                 ) {
-                    Text("USUŃ ($deleteCount)", color = TextPrimary, fontWeight = FontWeight.ExtraBold)
+                    Text("USUŃ ($deleteCount)", color = OnNeonInk, fontWeight = FontWeight.ExtraBold)
                 }
             },
             dismissButton = {
@@ -1496,7 +1511,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                     Text("ANULUJ", color = TextSecondary, fontWeight = FontWeight.Bold)
                 }
             },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp)
         )
     }

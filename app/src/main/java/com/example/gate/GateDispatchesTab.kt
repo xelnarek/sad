@@ -554,7 +554,7 @@ internal fun GateDispatchesTab(
     pendingCompleteDispatch?.let { disp ->
         AlertDialog(
             onDismissRequest = { pendingCompleteDispatch = null },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp),
             title = { Text("ZAMKNĄĆ WYDANIE ${disp.reference}?", color = TextPrimary, fontWeight = FontWeight.Bold) },
             text = {
@@ -589,7 +589,7 @@ internal fun GateDispatchesTab(
                 reopenTargetDispatch = null
                 reopenReason = ""
             },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp),
             title = { Text("PONOWNE OTWARCIE: ${disp.reference}", color = MicroStatusWarning, fontWeight = FontWeight.Bold, fontSize = 14.sp) },
             text = {
@@ -636,7 +636,7 @@ internal fun GateDispatchesTab(
     pendingDeleteDispatch?.let { disp ->
         AlertDialog(
             onDismissRequest = { pendingDeleteDispatch = null },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp),
             title = {
                 Text(
@@ -875,7 +875,7 @@ private fun GateDispatchSegmentCard(
                 .height(5.dp)
                 .clip(RoundedCornerShape(3.dp)),
             color = accent,
-            trackColor = DarkBackground
+            trackColor = SurfaceInput
         )
 
         FlowRow(
@@ -1292,7 +1292,7 @@ private fun GateCreateDispatchDialog(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(8.dp))
-                                    .background(DarkBackgroundElevated)
+                                    .background(SurfaceVariantDark)
                                     .border(1.dp, if (allSelected) BorderActive else BorderDark, RoundedCornerShape(8.dp))
                                     .padding(horizontal = 8.dp, vertical = 6.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,

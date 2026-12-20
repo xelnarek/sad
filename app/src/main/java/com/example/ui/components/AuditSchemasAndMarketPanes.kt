@@ -80,7 +80,7 @@ internal fun AuditSchemasPane() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DarkBackground.copy(alpha = 0.78f), RoundedCornerShape(12.dp))
+                .background(SurfaceDark, RoundedCornerShape(12.dp))
                 .border(1.dp, BorderLight, RoundedCornerShape(12.dp))
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -111,7 +111,7 @@ internal fun AuditSchemasPane() {
                     .fillMaxWidth()
                     .height(176.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(DarkBackground)
+                    .background(SurfaceVariantDark)
                     .border(1.dp, BorderDark, RoundedCornerShape(10.dp))
             )
 
@@ -128,7 +128,7 @@ internal fun AuditSchemasPane() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DarkBackground.copy(alpha = 0.78f), RoundedCornerShape(12.dp))
+                .background(SurfaceDark, RoundedCornerShape(12.dp))
                 .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -153,7 +153,7 @@ internal fun AuditSchemasPane() {
                     .fillMaxWidth()
                     .height(110.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(DarkBackground)
+                    .background(SurfaceVariantDark)
                     .border(1.dp, BorderDark, RoundedCornerShape(10.dp))
             )
 
@@ -171,7 +171,7 @@ internal fun AuditSchemasPane() {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DarkBackground.copy(alpha = 0.72f), RoundedCornerShape(12.dp))
+                .background(SurfaceDark, RoundedCornerShape(12.dp))
                 .border(1.dp, BorderLight, RoundedCornerShape(12.dp))
                 .padding(10.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -306,7 +306,7 @@ internal fun AuditMarketAndSourcesPane() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DarkBackground.copy(alpha = 0.78f), RoundedCornerShape(12.dp))
+                .background(SurfaceDark, RoundedCornerShape(12.dp))
                 .border(1.dp, BorderLight, RoundedCornerShape(12.dp))
                 .padding(10.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -388,7 +388,7 @@ internal fun AuditMarketAndSourcesPane() {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(DarkBackground.copy(alpha = 0.72f), RoundedCornerShape(10.dp))
+                    .background(SurfaceDark, RoundedCornerShape(10.dp))
                     .border(1.dp, BorderDark, RoundedCornerShape(10.dp))
                     .padding(10.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -425,7 +425,7 @@ internal fun AuditMarketAndSourcesPane() {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(DarkBackground.copy(alpha = 0.6f), RoundedCornerShape(8.dp))
+                        .background(SurfaceVariantDark, RoundedCornerShape(8.dp))
                         .padding(7.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.Top
@@ -505,7 +505,7 @@ internal fun AuditPotentialAndCostPane() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DarkBackground.copy(alpha = 0.78f), RoundedCornerShape(12.dp))
+                .background(SurfaceDark, RoundedCornerShape(12.dp))
                 .border(1.dp, BorderLight, RoundedCornerShape(12.dp))
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -539,7 +539,7 @@ internal fun AuditPotentialAndCostPane() {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(DarkBackground.copy(alpha = 0.72f), RoundedCornerShape(10.dp))
+                    .background(SurfaceDark, RoundedCornerShape(10.dp))
                     .border(1.dp, if (dim.score < 0.75f) dim.accent.copy(alpha = 0.45f) else BorderDark, RoundedCornerShape(10.dp))
                     .padding(10.dp),
                 verticalArrangement = Arrangement.spacedBy(3.dp)
@@ -665,7 +665,7 @@ private fun DrawScope.drawSchemaNode(
     fill: Color
 ) {
     drawRoundRect(
-        brush = Brush.verticalGradient(listOf(fill.copy(alpha = 0.95f), DarkBackgroundElevated)),
+        brush = Brush.verticalGradient(listOf(fill.copy(alpha = 0.95f), SurfaceVariantDark)),
         topLeft = Offset(x, y),
         size = Size(w, h),
         cornerRadius = CornerRadius(12f, 12f)

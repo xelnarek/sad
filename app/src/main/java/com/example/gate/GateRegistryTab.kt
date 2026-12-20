@@ -456,7 +456,7 @@ internal fun GateRegistryTab(
     pendingDeleteUnit?.let { u ->
         AlertDialog(
             onDismissRequest = { pendingDeleteUnit = null },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp),
             title = {
                 Text(
@@ -515,7 +515,7 @@ internal fun GateRegistryTab(
     if (showWipeAllDialog) {
         AlertDialog(
             onDismissRequest = { showWipeAllDialog = false },
-            containerColor = SurfaceVariantDark,
+            containerColor = SurfaceDark,
             shape = RoundedCornerShape(18.dp),
             title = { Text("WYCZYŚCIĆ CAŁĄ BAZĘ GATE?", color = MicroStatusError, fontWeight = FontWeight.Black, fontSize = 14.sp) },
             text = {

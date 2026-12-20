@@ -93,15 +93,15 @@ fun AuditVisualSection(
                     .background(
                         Brush.verticalGradient(
                             colors = listOf(
-                                DarkBackground.copy(alpha = 0.18f),
-                                DarkBackground.copy(alpha = 0.70f),
-                                DarkBackground.copy(alpha = 0.96f)
+                                ChromeBarSurface.copy(alpha = 0.20f),
+                                ChromeBarSurface.copy(alpha = 0.70f),
+                                ChromeBarSurface.copy(alpha = 0.94f)
                             )
                         )
                     )
             )
             HudReticleCornerOverlay(
-                accentColor = ChromePlatinum,
+                accentColor = ChromeBarText.copy(alpha = 0.75f),
                 cornerLength = 12.dp,
                 strokeWidth = 1.4.dp,
                 modifier = Modifier.matchParentSize()
@@ -116,20 +116,20 @@ fun AuditVisualSection(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    AuditTagBadge("BASELINE ed32174", ChromePlatinum)
-                    AuditTagBadge("CI PASS", ChromeSilver)
-                    AuditTagBadge("18 STRON", ChromeSilver)
+                    AuditTagBadge("BASELINE ed32174", ChromeBarText)
+                    AuditTagBadge("CI PASS", ChromeBarSecondary)
+                    AuditTagBadge("18 STRON", ChromeBarSecondary)
                 }
                 Text(
                     text = "KapiKluska WMS • porównanie baseline i wdrożenia",
-                    color = TextPrimary,
+                    color = ChromeBarText,
                     fontFamily = SpaceGroteskFontFamily,
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = "Wdrożony SHA 9cdea5a • CI run 50435194671 • testy GATE: PASS",
-                    color = TextSecondary,
+                    color = ChromeBarSecondary,
                     fontSize = 9.2.sp
                 )
             }
@@ -176,7 +176,7 @@ fun AuditVisualSection(
                                 .weight(1f)
                                 .heightIn(min = 48.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (selected) ChromePlatinum else SurfaceDark.copy(alpha = 0.45f))
+                                .background(if (selected) ChromePlatinum else SurfaceDark)
                                 .clickable { selectedSubTab = idx }
                                 .minimumInteractiveComponentSize()
                                 .testTag("audit_subtab_$idx")
@@ -226,7 +226,7 @@ private fun AuditChartsPane() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DarkBackground.copy(alpha = 0.72f), RoundedCornerShape(12.dp))
+                .background(SurfaceDark, RoundedCornerShape(12.dp))
                 .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -319,7 +319,7 @@ private fun AuditChartsPane() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DarkBackground.copy(alpha = 0.72f), RoundedCornerShape(12.dp))
+                .background(SurfaceDark, RoundedCornerShape(12.dp))
                 .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -388,7 +388,7 @@ private fun AuditChartsPane() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DarkBackground.copy(alpha = 0.72f), RoundedCornerShape(12.dp))
+                .background(SurfaceDark, RoundedCornerShape(12.dp))
                 .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -420,7 +420,7 @@ internal fun AuditValuationWbsPane() {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DarkBackground.copy(alpha = 0.72f), RoundedCornerShape(12.dp))
+                .background(SurfaceDark, RoundedCornerShape(12.dp))
                 .border(1.dp, BorderLight, RoundedCornerShape(12.dp))
                 .padding(10.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -465,7 +465,7 @@ internal fun AuditValuationWbsPane() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DarkBackground.copy(alpha = 0.72f), RoundedCornerShape(12.dp))
+                .background(SurfaceDark, RoundedCornerShape(12.dp))
                 .border(1.dp, BorderDark, RoundedCornerShape(12.dp))
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -565,7 +565,7 @@ private fun AuditNewTechnologiesPane() {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(DarkBackground.copy(alpha = 0.72f), RoundedCornerShape(10.dp))
+                    .background(SurfaceDark, RoundedCornerShape(10.dp))
                     .border(1.dp, if (item.isWarning) item.accent.copy(alpha = 0.45f) else BorderDark, RoundedCornerShape(10.dp))
                     .padding(10.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)

@@ -1,40 +1,45 @@
 package com.example.ui.theme
 
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.SwitchDefaults
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 
-private val IndustrialDarkGraphiteScheme = darkColorScheme(
+private val ArchitecturalGraphiteWhiteScheme = lightColorScheme(
     primary = ButtonPrimaryBg,
     onPrimary = ButtonPrimaryText,
-    primaryContainer = SurfaceVariantDark,
+    primaryContainer = SurfaceCardHighlight,
     onPrimaryContainer = TextPrimary,
     secondary = ChromeSilver,
-    onSecondary = DarkBackground,
-    secondaryContainer = SurfaceDark,
+    onSecondary = ButtonPrimaryText,
+    secondaryContainer = SurfaceVariantDark,
     onSecondaryContainer = TextPrimary,
     tertiary = TextMuted,
-    onTertiary = DarkBackground,
+    onTertiary = ButtonPrimaryText,
     background = DarkBackground,
-    onBackground = TextPrimary,
+    onBackground = CanvasTextPrimary,
     surface = SurfaceDark,
     onSurface = TextPrimary,
     surfaceVariant = SurfaceVariantDark,
     onSurfaceVariant = TextSecondary,
-    surfaceContainerLowest = DarkBackground,
-    surfaceContainerLow = DarkBackgroundElevated,
-    surfaceContainer = SurfaceDark,
-    surfaceContainerHigh = SurfaceVariantDark,
-    surfaceContainerHighest = SurfaceCardHighlight,
+    surfaceContainerLowest = SurfaceDark,
+    surfaceContainerLow = SurfaceInput,
+    surfaceContainer = SurfaceVariantDark,
+    surfaceContainerHigh = SurfaceDark,
+    surfaceContainerHighest = DarkBackgroundElevated,
     outline = BorderDark,
-    outlineVariant = BorderLight,
+    outlineVariant = BorderSecondary,
     error = MicroStatusError,
-    onError = TextPrimary
+    onError = ButtonPrimaryText,
+    scrim = ModalScrimColor
 )
 
 val KapiShapes = Shapes(
@@ -51,22 +56,38 @@ fun kapiSwitchColors(): SwitchColors = SwitchDefaults.colors(
     checkedTrackColor = ButtonPrimaryBg,
     checkedBorderColor = ButtonPrimaryBg,
     uncheckedThumbColor = ChromeSilver,
-    uncheckedTrackColor = SurfaceVariantDark,
-    uncheckedBorderColor = BorderLight,
+    uncheckedTrackColor = SurfaceCardHighlight,
+    uncheckedBorderColor = BorderSecondary,
     disabledCheckedThumbColor = SurfaceDark,
     disabledCheckedTrackColor = TextMuted,
     disabledUncheckedThumbColor = TextMuted,
-    disabledUncheckedTrackColor = SurfaceDark
+    disabledUncheckedTrackColor = SurfaceVariantDark
 )
 
 @Composable
+fun ApplySystemBarIconStyle(
+    lightStatusBars: Boolean,
+    lightNavigationBars: Boolean
+) {
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val activity = view.context as? ComponentActivity ?: return@SideEffect
+            val controller = WindowCompat.getInsetsController(activity.window, view)
+            controller.isAppearanceLightStatusBars = lightStatusBars
+            controller.isAppearanceLightNavigationBars = lightNavigationBars
+        }
+    }
+}
+
+@Composable
 fun KapiTheme(
-    darkTheme: Boolean = true,
+    darkTheme: Boolean = false,
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
-        colorScheme = IndustrialDarkGraphiteScheme,
+        colorScheme = ArchitecturalGraphiteWhiteScheme,
         typography = Typography,
         shapes = KapiShapes,
         content = content

@@ -312,7 +312,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                 displayZoomControls = false
                 cacheMode = WebSettings.LOAD_DEFAULT
             }
-            setBackgroundColor(android.graphics.Color.parseColor("#0E1015"))
+            setBackgroundColor(android.graphics.Color.parseColor("#1B2028"))
             addJavascriptInterface(WebAppBridge(viewModel, context) { webViewInstance }, "AndroidBridge")
             webChromeClient = object : WebChromeClient() {
                 override fun onProgressChanged(view: WebView?, newProgress: Int) {
@@ -508,7 +508,7 @@ fun WebAdminTab(viewModel: AppViewModel) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(DarkBackground)
+                        .background(CanvasBackdropBrush)
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {

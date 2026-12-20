@@ -366,8 +366,8 @@ fun ImportTab(viewModel: AppViewModel) {
                     Box(
                         modifier = Modifier
                             .size(28.dp)
-                            .background(SegmentCyan.copy(alpha = 0.14f), RoundedCornerShape(8.dp))
-                            .border(1.dp, SegmentCyan.copy(alpha = 0.55f), RoundedCornerShape(8.dp)),
+                            .background(SurfaceDark, RoundedCornerShape(8.dp))
+                            .border(1.dp, SegmentCyan.copy(alpha = 0.65f), RoundedCornerShape(8.dp)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -379,7 +379,7 @@ fun ImportTab(viewModel: AppViewModel) {
                     }
                     Text(
                         "WPROWADZANIE & IMPORT AUTOMATYCZNY",
-                        color = TextPrimary,
+                        color = CanvasTextPrimary,
                         fontFamily = SpaceGroteskFontFamily,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
@@ -389,7 +389,7 @@ fun ImportTab(viewModel: AppViewModel) {
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     "Obsługiwane separatory: spacja, przecinek, średnik, tabulator oraz ułamki. Wpisuj od razu do bazy lub prześlij do bufora.",
-                    color = TextSecondary,
+                    color = CanvasTextSecondary,
                     fontSize = 11.sp,
                     lineHeight = 15.sp
                 )
@@ -1093,7 +1093,8 @@ fun ImportTab(viewModel: AppViewModel) {
                         DropdownMenu(
                             expanded = modeExpanded,
                             onDismissRequest = { modeExpanded = false },
-                            modifier = Modifier.background(SurfaceVariantDark)
+                            containerColor = SurfaceDark,
+                            border = BorderStroke(1.dp, BorderDark)
                         ) {
                             listOf("AUTO-DETEKCJA", "WYMUSZAJ BAZĘ (PACZKI)", "WYMUSZAJ SEKTORY").forEach { m ->
                                 DropdownMenuItem(
@@ -1127,9 +1128,9 @@ fun ImportTab(viewModel: AppViewModel) {
                             modifier = Modifier.fillMaxWidth().height(48.dp),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Icon(Icons.Filled.Description, contentDescription = null, tint = DarkBackground, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Filled.Description, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("PLIK DO BAZY ($fileImportStatus)", fontWeight = FontWeight.ExtraBold, fontSize = 11.sp, color = DarkBackground)
+                            Text("PLIK DO BAZY ($fileImportStatus)", fontWeight = FontWeight.ExtraBold, fontSize = 11.sp, color = OnNeonInk)
                         }
 
                         Button(
@@ -1543,9 +1544,9 @@ fun ImportTab(viewModel: AppViewModel) {
                                                 .height(48.dp),
                                             shape = RoundedCornerShape(10.dp)
                                         ) {
-                                            Icon(Icons.Filled.Bolt, contentDescription = null, tint = DarkBackground, modifier = Modifier.size(16.dp))
+                                            Icon(Icons.Filled.Bolt, contentDescription = null, tint = OnNeonInk, modifier = Modifier.size(16.dp))
                                             Spacer(modifier = Modifier.width(4.dp))
-                                            Text("ANALIZUJ AI", color = DarkBackground, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
+                                            Text("ANALIZUJ AI", color = OnNeonInk, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
                                         }
                                         OutlinedButton(
                                             onClick = { selectedBitmapForModal = null },
@@ -1826,7 +1827,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                 shape = RoundedCornerShape(10.dp),
                                 modifier = Modifier.fillMaxWidth().height(48.dp)
                             ) {
-                                Text("ZAMKNIJ RAPORT", color = DarkBackground, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
+                                Text("ZAMKNIJ RAPORT", color = OnNeonInk, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
                             }
                         }
                     }
@@ -1938,7 +1939,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                 Icon(
                                     Icons.Filled.CheckCircle,
                                     contentDescription = null,
-                                    tint = if (verifiedCount > 0) DarkBackground else TextMuted,
+                                    tint = if (verifiedCount > 0) OnNeonInk else TextMuted,
                                     modifier = Modifier.size(15.dp)
                                 )
                                 Spacer(modifier = Modifier.width(5.dp))
@@ -1946,7 +1947,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                     text = if (reviewCount > 0) "ZATWIERDŹ GOTOWE ($verifiedCount)" else "ZATWIERDŹ ($verifiedCount)",
                                     fontSize = 10.5.sp,
                                     fontWeight = FontWeight.ExtraBold,
-                                    color = if (verifiedCount > 0) DarkBackground else TextMuted,
+                                    color = if (verifiedCount > 0) OnNeonInk else TextMuted,
                                     maxLines = 1,
                                     softWrap = false,
                                     overflow = TextOverflow.Ellipsis
@@ -2092,6 +2093,10 @@ fun ImportTab(viewModel: AppViewModel) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .uhdGlassSurface(
+                            shape = RoundedCornerShape(14.dp),
+                            accentColor = BorderDark
+                        )
                         .padding(24.dp),
                     contentAlignment = Alignment.Center
                 ) {
