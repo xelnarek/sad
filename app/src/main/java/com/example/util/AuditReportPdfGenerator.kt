@@ -50,6 +50,7 @@ object AuditReportPdfGenerator {
         val heroBitmap = loadScaledDrawableBitmap(context, R.drawable.img_audit_hero_architecture, 900, 480)
         val techStackBitmap = loadScaledDrawableBitmap(context, R.drawable.img_audit_tech_stack, 800, 600)
         val pdfDocument = PdfDocument()
+        currentHeaderDate = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(Date())
         try {
             renderPage1CoverAndSummary(pdfDocument, 1, heroBitmap)
             renderPage2SystemArchitecture(pdfDocument, 2, techStackBitmap)
@@ -142,6 +143,9 @@ object AuditReportPdfGenerator {
         canvas.drawText(caption, rect.left + 8f, rect.bottom - 5.5f, capPaint)
     }
 
+    @Volatile
+    private var currentHeaderDate: String = ""
+
     internal fun renderHeader(canvas: Canvas) {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.color = COLOR_PRIMARY
@@ -152,7 +156,7 @@ object AuditReportPdfGenerator {
         paint.color = COLOR_TEXT_MUTED
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         paint.textSize = 7.8f
-        val dateStr = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(Date())
+        val dateStr = currentHeaderDate.ifBlank { SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(Date()) }
         canvas.drawText("Data generowania: $dateStr | Stan kodu: 21.12.2026 (v1.4, code 5) | Szczegóły zmian: strona 18", 40f, 44f, paint)
 
         paint.color = COLOR_ACCENT
@@ -385,7 +389,7 @@ object AuditReportPdfGenerator {
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         val stackHighlights = listOf(
             "• UI: Compose BOM 2024.09.00, M3, motyw Obsidian Steel (bez bieli)",
-            "• rdzeń: AGP 9.1.1 • Kotlin 2.4.21 • KSP 2.3.6 • Coroutines 1.10.2",
+            "• Rdzeń: AGP 9.1.1 • Kotlin 2.4.21 • KSP 2.3.6 • Coroutines 1.10.2",
             "• AI: Firebase AI Logic (gemini-helium & 3.5-flash-lite, BOM 35.1.0)",
             "• Vision: CameraX 1.5.0 + ML Kit Barcode 17.3.0 & Text OCR 16.0.1",
             "• Chmura & Auth: Firestore + Storage <5 MB + CredentialManager 1.5.0",

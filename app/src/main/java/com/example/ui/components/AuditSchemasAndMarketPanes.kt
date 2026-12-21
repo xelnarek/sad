@@ -118,9 +118,9 @@ internal fun AuditSchemasPane() {
             // Crisp legend mapping Canvas nodes to actual code modules
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 SchemaLegendRow("1. WARSTWA UI", "LoginScreen (wybór modułu) -> GateScreen (Pulpit + <- MENU) | Paczki (MainScreen) | T1/MRN", MonochromeTier1)
-                SchemaLegendRow("2. BUFOR OFFLINE", "GateStore (SQLite WAL + gate_outbox) | Room SyncQueue + PackageOfflineSnapshotMerger", MonochromeTier2)
+                SchemaLegendRow("2. BUFOR OFFLINE", "GateStore (SQLite v7 WAL + gate_outbox) | Room 2.7 SyncQueue + SnapshotMerger", MonochromeTier2)
                 SchemaLegendRow("3. CHMURA & AI", "Firestore LIVE (8 kol. Gate + Paczki + T1), Storage <5MB, Browser OAuth, Firebase AI Logic", MonochromeTier3)
-                SchemaLegendRow("4. HALA & IO", "CameraX 720p/1080p + ML Kit, Zebra ZPL II (TCP 9100), HTTP :8080 (/vendor/*), Audio 6-PCM", MonochromeTier2)
+                SchemaLegendRow("4. HALA & IO", "CameraX 1.5 + ML Kit, Zebra ZPL II (TCP 9100), HTTP :8080 (/vendor/*), Audio 7-PCM", MonochromeTier2)
             }
         }
 
@@ -161,8 +161,8 @@ internal fun AuditSchemasPane() {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                PipelineStepPill("KROK 1", "CameraX 720p/1080p\nML Kit <45ms / AI OCR", MonochromeTier1, Modifier.weight(1f))
-                PipelineStepPill("KROK 2", "AwbValidator + WAL\nRPO=0s przed sync", MonochromeTier2, Modifier.weight(1f))
+                PipelineStepPill("KROK 1", "CameraX + ML Kit\nGemini 25s/30s/60s", MonochromeTier1, Modifier.weight(1f))
+                PipelineStepPill("KROK 2", "AwbValidator (DHL/FedEx)\n+ WAL/Room RPO=0s", MonochromeTier2, Modifier.weight(1f))
                 PipelineStepPill("KROK 3", "Firestore (!fromCache)\n+ ZPL TCP 9100 / :8080", MonochromeTier3, Modifier.weight(1f))
             }
         }
@@ -221,8 +221,8 @@ internal fun AuditMarketAndSourcesPane() {
                 tier = "WŁASNE OPROGRAMOWANIE",
                 pricingSummary = "0 zł licencji/stan. • orientacyjna estymacja wdrożenia i TCO (bez oferty dostawcy)",
                 pros = "Gate CFS (alejki, waga, plomby, C.I.R.), Paczki + T1/MRN, offline SQLite WAL + Room, ZPL II TCP 9100, HTTP :8080, Firebase AI Logic OCR.",
-                cons = "Wyłącznie Android, brak dwukierunkowego API ERP (tylko CSV/SMTPS), brak jeszcze testów halowych 8h i zewnętrznego pentestu 3P.",
-                source = "Źródło: porównanie repozytorium ed32174 → 9cdea5a; CI run 50435194671. Ceny poza kodem są estymacjami.",
+                cons = "Wyłącznie Android, brak dwukierunkowego API ERP (tylko CSV/IMAP), brak jeszcze testów halowych 8h i zewnętrznego pentestu 3P.",
+                source = "Źródło: stan kodu 21.12.2026 + hist. CI run 50435194671 (9cdea5a); pages.yml usunięty. Ceny poza kodem są estymacjami.",
                 accent = ChromePlatinum
             ),
             CommercialComparator(
@@ -293,7 +293,7 @@ internal fun AuditMarketAndSourcesPane() {
 
     val sources = remember {
         listOf(
-            AuditSourceEntry("Kod KapiKluska", "Baseline ed32174 → wdrożony 9cdea5a; 17 commitów, 39 plików; CI run 50435194671: success.", "Fakt repo/CI"),
+            AuditSourceEntry("Kod KapiKluska", "Stan 21.12.2026 (reguły 7/7, compile_applet, JVM PASS) + hist. CI 50435194671 (9cdea5a); pages.yml usunięty.", "Fakt kodu/CI"),
             AuditSourceEntry("Google Cloud / AI", "firebase.google.com/pricing (Firestore Free: 50k odczytów/20k zapisów/dzień; Blaze pay-as-you-go) & ai.google.dev/pricing.", "Cennik publiczny"),
             AuditSourceEntry("SaaS / E-Commerce", "base.com / openlinker.io / easyitem.com (Base.com 279 zł + 0,99 zł/zam.), insert.com.pl / sello.pl (Sello NX 299 zł/rok), odoo.com/pricing.", "Cennik publiczny"),
             AuditSourceEntry("WMS Polska (MŚP/Ent.)", "pomoc.comarch.pl/wms, streamsoft.pl, quantum-software.com, assecobs.pl, sap.com — brak cenników detalicznych; podano widełki partnerów.", "Estymacja partnerów"),
@@ -481,7 +481,7 @@ internal fun AuditPotentialAndCostPane() {
                 title = "Gotowość Komercyjna SaaS / Multi-Tenant & ERP API",
                 score = 0.58f,
                 badge = "5.8 / 10",
-                summary = "Największa luka rozwojowa: obecny schemat jest pod 1 organizację (brak izolacji tenantId) i łączy się z ERP wyłącznie przez CSV/IMAP/SMTPS.",
+                summary = "Największa luka rozwojowa: obecny schemat jest pod 1 organizację (brak izolacji tenantId) i łączy się z ERP wyłącznie przez CSV/IMAP.",
                 nextStep = "Dalszy rozwój: dodać konektor REST/API do Subiekt/Optima/ERP oraz warstwę multi-warehouse.",
                 accent = MicroStatusWarning
             )

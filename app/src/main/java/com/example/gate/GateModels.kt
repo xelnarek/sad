@@ -670,12 +670,12 @@ fun computeForecastSlots(
     for (window in GATE_SLOT_WINDOWS) {
         val (wStart, wEnd) = slotBoundsForDay(dayOffset, window, nowMillis)
         val matchingDeliveries = activeDeliveries.filter { d ->
-            val ds = d.slotStartTime!!
+            val ds = d.slotStartTime ?: return@filter false
             val de = d.slotEndTime ?: (ds + 7_200_000L)
             ds < wEnd && de > wStart
         }
         val matchingDispatches = activeDispatches.filter { disp ->
-            val ds = disp.slotStartTime!!
+            val ds = disp.slotStartTime ?: return@filter false
             val de = disp.slotEndTime ?: (ds + 7_200_000L)
             ds < wEnd && de > wStart
         }
@@ -1467,11 +1467,14 @@ class GatePackageIndex(
     private val dispatchesById: Map<String, GateDispatch> = dispatches.associateBy { it.id }
     private val unitsByDeliveryId: Map<String, List<GateUnit>> = allUnits.groupBy { it.deliveryId }
     private val unitsByDispatchId: Map<String, List<GateUnit>> =
-        allUnits.filter { !it.dispatchId.isNullOrBlank() }.groupBy { it.dispatchId!! }
+        allUnits.mapNotNull { u -> u.dispatchId?.takeIf(String::isNotBlank)?.let { it to u } }
+            .groupBy({ it.first }, { it.second })
     private val transportsByDeliveryId: Map<String, List<GateTransportVisit>> =
-        transports.filter { !it.deliveryId.isNullOrBlank() }.groupBy { it.deliveryId!! }
+        transports.mapNotNull { t -> t.deliveryId?.takeIf(String::isNotBlank)?.let { it to t } }
+            .groupBy({ it.first }, { it.second })
     private val transportsByDispatchId: Map<String, List<GateTransportVisit>> =
-        transports.filter { !it.dispatchId.isNullOrBlank() }.groupBy { it.dispatchId!! }
+        transports.mapNotNull { t -> t.dispatchId?.takeIf(String::isNotBlank)?.let { it to t } }
+            .groupBy({ it.first }, { it.second })
     private val transportsByNormPlate: Map<String, List<GateTransportVisit>> =
         transports.mapNotNull { t ->
             val p = normalizeGateLicensePlate(t.licensePlate)
@@ -1484,8 +1487,10 @@ class GatePackageIndex(
         transports.filter { it.dispatchId.isNullOrBlank() && it.referenceNumber.isNotBlank() }
             .groupBy { it.referenceNumber.trim().uppercase(Locale.ROOT) }
     private val unlinkedDispatchTransportsByDeliveryId: Map<String, List<GateTransportVisit>> =
-        transports.filter { it.dispatchId.isNullOrBlank() && !it.deliveryId.isNullOrBlank() }
-            .groupBy { it.deliveryId!! }
+        transports.mapNotNull { t ->
+            if (!t.dispatchId.isNullOrBlank()) null
+            else t.deliveryId?.takeIf(String::isNotBlank)?.let { it to t }
+        }.groupBy({ it.first }, { it.second })
 
     private val deliveryPackageCache = HashMap<String, GateLogisticsPackage>(deliveries.size)
     private val dispatchPackageCache = HashMap<String, GateLogisticsPackage>(dispatches.size)

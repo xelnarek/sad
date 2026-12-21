@@ -80,8 +80,8 @@ fun Modifier.uhdGlassSurface(
         highlighted -> androidx.compose.ui.graphics.Brush.verticalGradient(
             listOf(SteelAccent.copy(alpha = 0.85f), SteelAccent.copy(alpha = 0.35f))
         )
-        hasSemanticAccent -> androidx.compose.ui.graphics.Brush.verticalGradient(
-            listOf(accentColor!!.copy(alpha = 0.58f), SteelBorder)
+        hasSemanticAccent && accentColor != null -> androidx.compose.ui.graphics.Brush.verticalGradient(
+            listOf(accentColor.copy(alpha = 0.58f), SteelBorder)
         )
         else -> androidx.compose.ui.graphics.Brush.verticalGradient(
             listOf(com.example.ui.theme.SteelTopEdgeSpecular, SteelBorder)

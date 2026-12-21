@@ -163,15 +163,17 @@ fun SectorWidgetPanel(viewModel: AppViewModel, onClose: (() -> Unit)? = null) {
     val (totals, done) = remember(inbound, history) {
         val nextTotals = mutableMapOf("PATON" to 0, "B25" to 0, "B10" to 0, "WC" to 0)
         inbound.forEach { pkg ->
-            if (nextTotals.containsKey(pkg.dest)) {
-                nextTotals[pkg.dest] = nextTotals[pkg.dest]!! + 1
+            val count = nextTotals[pkg.dest]
+            if (count != null) {
+                nextTotals[pkg.dest] = count + 1
             }
         }
 
         val nextDone = mutableMapOf("PATON" to 0, "B25" to 0, "B10" to 0, "WC" to 0)
         history.forEach { h ->
-            if (nextDone.containsKey(h.dest)) {
-                nextDone[h.dest] = nextDone[h.dest]!! + 1
+            val count = nextDone[h.dest]
+            if (count != null) {
+                nextDone[h.dest] = count + 1
             }
         }
         nextTotals to nextDone

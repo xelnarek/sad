@@ -168,62 +168,65 @@ internal fun GateDispatchesTab(
         }
     }
 
-    val nowMillis = System.currentTimeMillis()
     val deliveriesById = remember(deliveries) { deliveries.associateBy { it.id } }
     val unitsByDispatch = remember(allUnits) {
-        allUnits.filter { !it.dispatchId.isNullOrBlank() }.groupBy { it.dispatchId!! }
+        allUnits.mapNotNull { u -> u.dispatchId?.takeIf(String::isNotBlank)?.let { it to u } }
+            .groupBy({ it.first }, { it.second })
     }
     val assignedShipmentsDb = remember(deliveries, allUnits, dispatches) {
-        computeAssignedShipmentsDatabase(deliveries, allUnits, dispatches, nowMillis)
+        computeAssignedShipmentsDatabase(deliveries, allUnits, dispatches, System.currentTimeMillis())
     }
-    val unassignedStagingBatches = remember(assignedShipmentsDb, searchQuery) {
-        val q = searchQuery.trim().lowercase(Locale.getDefault())
+    val trimmedQuery = searchQuery.trim()
+    val unassignedStagingBatches = remember(assignedShipmentsDb, trimmedQuery) {
         assignedShipmentsDb.filter { row ->
             row.dispatch == null && row.stagingUnitsCount > 0 && (
-                q.isBlank() ||
-                    row.delivery.reference.lowercase(Locale.getDefault()).contains(q) ||
-                    row.delivery.bookingRef.lowercase(Locale.getDefault()).contains(q) ||
-                    row.delivery.alley.lowercase(Locale.getDefault()).contains(q) ||
-                    row.delivery.principal.lowercase(Locale.getDefault()).contains(q) ||
-                    row.delivery.supplier.lowercase(Locale.getDefault()).contains(q)
+                trimmedQuery.isBlank() ||
+                    row.delivery.reference.contains(trimmedQuery, ignoreCase = true) ||
+                    row.delivery.bookingRef.contains(trimmedQuery, ignoreCase = true) ||
+                    row.delivery.alley.contains(trimmedQuery, ignoreCase = true) ||
+                    row.delivery.principal.contains(trimmedQuery, ignoreCase = true) ||
+                    row.delivery.supplier.contains(trimmedQuery, ignoreCase = true)
                 )
         }
     }
 
     fun matchesDispatchSearch(d: GateDispatch, q: String): Boolean {
         if (q.isBlank()) return true
-        val norm = q.lowercase(Locale.getDefault())
         val sourceMatches = unitsByDispatch[d.id].orEmpty().any { u ->
-            deliveriesById[u.deliveryId]?.reference?.lowercase(Locale.getDefault())?.contains(norm) == true
+            deliveriesById[u.deliveryId]?.reference?.contains(q, ignoreCase = true) == true
         }
-        return d.reference.lowercase(Locale.getDefault()).contains(norm) ||
-            d.vehicle.lowercase(Locale.getDefault()).contains(norm) ||
-            d.carrier.lowercase(Locale.getDefault()).contains(norm) ||
-            (d.ramp?.lowercase(Locale.getDefault())?.contains(norm) == true) ||
+        return d.reference.contains(q, ignoreCase = true) ||
+            d.vehicle.contains(q, ignoreCase = true) ||
+            d.carrier.contains(q, ignoreCase = true) ||
+            (d.ramp?.contains(q, ignoreCase = true) == true) ||
             sourceMatches
     }
 
-    val waitingDispatchesAll = remember(dispatches) {
-        dispatches.filter { dispatchWorkSegment(it) == GateWorkSegment.PENDING }
-    }
-    val inLoadingDispatchesAll = remember(dispatches) {
-        dispatches.filter { dispatchWorkSegment(it) == GateWorkSegment.RECEIVED }
-    }
-    val archivedDispatchesAll = remember(dispatches) {
-        dispatches.filter { dispatchWorkSegment(it) == GateWorkSegment.ARCHIVE }
+    val (waitingDispatchesAll, inLoadingDispatchesAll, archivedDispatchesAll) = remember(dispatches) {
+        val waiting = mutableListOf<GateDispatch>()
+        val inLoading = mutableListOf<GateDispatch>()
+        val archived = mutableListOf<GateDispatch>()
+        for (disp in dispatches) {
+            when (dispatchWorkSegment(disp)) {
+                GateWorkSegment.PENDING -> waiting += disp
+                GateWorkSegment.RECEIVED -> inLoading += disp
+                GateWorkSegment.ARCHIVE -> archived += disp
+            }
+        }
+        Triple(waiting, inLoading, archived)
     }
 
     val allStagingBatchCount = remember(assignedShipmentsDb) {
         assignedShipmentsDb.count { it.dispatch == null && it.stagingUnitsCount > 0 }
     }
-    val visibleWaitingDispatches = remember(waitingDispatchesAll, searchQuery, unitsByDispatch, deliveriesById) {
-        waitingDispatchesAll.filter { matchesDispatchSearch(it, searchQuery.trim()) }
+    val visibleWaitingDispatches = remember(waitingDispatchesAll, trimmedQuery, unitsByDispatch, deliveriesById) {
+        waitingDispatchesAll.filter { matchesDispatchSearch(it, trimmedQuery) }
     }
-    val visibleInLoadingDispatches = remember(inLoadingDispatchesAll, searchQuery, unitsByDispatch, deliveriesById) {
-        inLoadingDispatchesAll.filter { matchesDispatchSearch(it, searchQuery.trim()) }
+    val visibleInLoadingDispatches = remember(inLoadingDispatchesAll, trimmedQuery, unitsByDispatch, deliveriesById) {
+        inLoadingDispatchesAll.filter { matchesDispatchSearch(it, trimmedQuery) }
     }
-    val visibleArchivedDispatches = remember(archivedDispatchesAll, searchQuery, unitsByDispatch, deliveriesById) {
-        archivedDispatchesAll.filter { matchesDispatchSearch(it, searchQuery.trim()) }
+    val visibleArchivedDispatches = remember(archivedDispatchesAll, trimmedQuery, unitsByDispatch, deliveriesById) {
+        archivedDispatchesAll.filter { matchesDispatchSearch(it, trimmedQuery) }
     }
 
     val activeDispatch = remember(dispatches, activeDispatchId) {

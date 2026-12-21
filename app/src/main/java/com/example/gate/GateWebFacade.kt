@@ -451,7 +451,7 @@ class GateWebFacade(
                 fmt.format(Date(u.createdAt))
             ).joinToString(";") { escapeCsvCell(it) }
         }
-        return "\uFEFF" + lines.joinToString("\n")
+        return WarehouseFormatters.CSV_UTF8_BOM + lines.joinToString("\n")
     }
 
     fun executeGateAction(action: String, payload: JSONObject): GateWebActionResult {

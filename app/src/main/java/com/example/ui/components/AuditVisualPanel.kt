@@ -116,34 +116,34 @@ fun AuditVisualSection(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    AuditTagBadge("BASELINE ed32174", ChromeBarText)
-                    AuditTagBadge("CI PASS", ChromeBarSecondary)
+                    AuditTagBadge("STAN 21.12.2026", ChromeBarText)
+                    AuditTagBadge("BUILD PASS", ChromeBarSecondary)
                     AuditTagBadge("18 STRON", ChromeBarSecondary)
                 }
                 Text(
-                    text = "KapiKluska WMS • porównanie baseline i wdrożenia",
+                    text = "KapiKluska WMS • po co i jak działa aplikacja",
                     color = ChromeBarText,
                     fontFamily = SpaceGroteskFontFamily,
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "Wdrożony SHA 9cdea5a • CI run 50435194671 • testy GATE: PASS",
+                    text = "Baseline ed32174 → 9cdea5a (hist. CI 50435194671) • pages.yml usunięty",
                     color = ChromeBarSecondary,
                     fontSize = 9.2.sp
                 )
             }
         }
 
-        // Verified repository delta and CI status
+        // Verified repository delta and current status
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            AuditStatTile("ZMIANY", "17 commitów", ChromePlatinum, Modifier.weight(1.15f))
-            AuditStatTile("ZAKRES", "39 plików", ChromeSilver, Modifier.weight(1.2f))
-            AuditStatTile("CI 9cdea5a", "PASS", TextPrimary, Modifier.weight(1.15f))
-            AuditStatTile("GATE TESTY", "PASS (CI)", TextPrimary, Modifier.weight(1.0f))
+            AuditStatTile("WERSJA", "v1.4 (5)", ChromePlatinum, Modifier.weight(1.05f))
+            AuditStatTile("BAZY", "SQLite v7", ChromeSilver, Modifier.weight(1.1f))
+            AuditStatTile("REGUŁY 21.12", "7/7 PASS", TextPrimary, Modifier.weight(1.2f))
+            AuditStatTile("PAGES.YML", "USUNIĘTY", MicroStatusWarning, Modifier.weight(1.15f))
         }
 
         // Interactive Sub-Tab Switcher (2 clean rows so text never clips on 360dp phones)
@@ -174,11 +174,11 @@ fun AuditVisualSection(
                         Row(
                             modifier = Modifier
                                 .weight(1f)
+                                .minimumInteractiveComponentSize()
                                 .heightIn(min = 48.dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(if (selected) ChromePlatinum else SurfaceDark)
                                 .clickable { selectedSubTab = idx }
-                                .minimumInteractiveComponentSize()
                                 .testTag("audit_subtab_$idx")
                                 .padding(horizontal = 4.dp, vertical = 6.dp),
                             horizontalArrangement = Arrangement.Center,
@@ -401,10 +401,10 @@ private fun AuditChartsPane() {
             )
             val verificationBars = remember {
                 listOf(
-                    AuditChartBar("CI dla wdrożonego SHA 9cdea5a", "Run 50435194671: testy JVM, Android Lint i build debug APK zakończone powodzeniem", 100f, "PASS (CI)", MonochromeTier1),
-                    AuditChartBar("Reguły Firestore + GitHub Pages", "Emulator reguł i deploy Pages zakończyły się powodzeniem w tym samym workflow", 100f, "PASS (CI)", MonochromeTier2),
-                    AuditChartBar("Walidacja GATE", "Zmiana GateStore i testy regresji przeszły w CI; wymagany test pełnego obiegu na hali", 100f, "PASS (CI)", MonochromeTier2),
-                    AuditChartBar("Testy sprzętowe", "Brak testów na fizycznej Zebra i pełnej zmianie magazynowej", 0f, "BRAK", MicroStatusWarning),
+                    AuditChartBar("Build & reguły lokalnie (21.12.2026)", "build-web-panels, validate-firestore-config (7/7), compile_applet i testy JVM", 100f, "PASS", MonochromeTier1),
+                    AuditChartBar("Hist. CI dla SHA 9cdea5a (50435194671)", "Testy JVM, lint, build debug i testy reguł — archiwalny dowód CI", 100f, "HIST. PASS", MonochromeTier2),
+                    AuditChartBar("Workflow GitHub Pages (pages.yml)", "Plik .github/workflows/pages.yml usunięto z repozytorium", 0f, "USUNIĘTY", MicroStatusWarning),
+                    AuditChartBar("Testy sprzętowe w hali", "Brak testów na fizycznej Zebra ZM600 i pełnej zmianie 8h", 0f, "BRAK", MicroStatusWarning),
                     AuditChartBar("Pentest 3P / Audyt RODO", "Brak zewnętrznej certyfikacji bezpieczeństwa", 4f, "BRAK 3P", MicroStatusError)
                 )
             }
@@ -481,7 +481,7 @@ internal fun AuditValuationWbsPane() {
                 listOf(
                     AuditChartBar("Chmura LIVE, Dual App & Outbox", "Firestore, Browser OAuth, Room SyncQueue, SQLite WAL", 20.45f, "20 450 zł (90h)", MonochromeTier1),
                     AuditChartBar("Gate CFS, Paczki & T1/MRN", "Menu Pulpit, <- MENU, Alejki, Wagi, AwbValidator, T1", 19.80f, "19 800 zł (90h)", MonochromeTier2),
-                    AuditChartBar("Firebase AI, UX 48dp, ML Kit & Audio", "AI Logic, Zwijany Header, FlowRow, 6-PCM + TTS", 15.65f, "15 650 zł (70h)", MonochromeTier3),
+                    AuditChartBar("Firebase AI, UX 48dp, ML Kit & Audio", "AI Logic (25s/30s/60s), OcrEnhancer, FlowRow, 7-PCM + TTS", 15.65f, "15 650 zł (70h)", MonochromeTier3),
                     AuditChartBar("Zebra ZPL II, LAN :8080 & Web", "TCP 9100, ~HS, LocalWebServer + admin_panel.html", 9.90f, "9 900 zł (45h)", MonochromeTier4),
                     AuditChartBar("Vault AES-GCM, Reguły & Testy", "Keystore, weryfikacja projektu, testy JVM i emulatora Firestore", 9.20f, "9 200 zł (40h)", MonochromeTier5)
                 )
@@ -523,36 +523,36 @@ private fun AuditNewTechnologiesPane() {
     val highlights = remember {
         listOf(
             AuditTechHighlight(
-                title = "Fakt: Skaner 720p/1080p, KSP 2.3.6 & Stabilny HUD",
-                subtitle = "Ujednolicony odstęp skanów 1–5s (usunięty duplikat), ResolutionSelector 720p/1080p HD, aktualizacja KSP 2.3.6 oraz wyłączone migotanie/fale świetlne w ShimmerEffects.kt.",
-                badge = "FAKT v1.4",
+                title = "Fakt: Utwardzenia 21.12.2026 (CSV, Backup, XSS, URL)",
+                subtitle = "Wspólny escapeCsvCell (BOM + ochrona formuł), wykluczenie ustawień/paczek/T1/baz DB (-wal/-shm) z backupu, escaping HTML w Web Admin, percent-encoding URL DHL/FedEx oraz tokeny Obsidian Steel.",
+                badge = "21.12.2026",
                 accent = ChromePlatinum,
                 isWarning = false
             ),
             AuditTechHighlight(
-                title = "Fakt: Sync Multi-User (allowPrune), Dual-App & IMAP STARTTLS",
-                subtitle = "Propagacja usunięć Gate/Dispatch (ochrona kolejki lokalnej), tłumienie wyczyszczonych paczek, oddzielne isImapSyncing, literały IMAP + STARTTLS 143 oraz hybrydowy OCR chmura + ML Kit offline.",
-                badge = "WDROŻONO",
+                title = "Fakt: Skaner, Gemini AI, AwbValidator & Audio 7-PCM",
+                subtitle = "CameraX 1.5 + ML Kit, OcrImageEnhancer (kontrast 1.32f), Gemini helium/3.5-flash-lite (25s/30s, cooldown 429: 60s), AwbValidator (DHL/FedEx/GS1), 7-PCM AudioTrack i IMAP STARTTLS 143 / SSL 993 (15s).",
+                badge = "ZWERYFIK.",
                 accent = ChromeSilver,
                 isWarning = false
             ),
             AuditTechHighlight(
-                title = "Fakt: Bazy Offline, Zebra ZPL II, :8080 i Keystore",
-                subtitle = "Room SyncQueue, SQLite WAL Outbox, kompilator ZPL II TCP 9100, serwer :8080 (/vendor/*), AES-256-GCM oraz usunięcie GitHub OTA i RECORD_AUDIO.",
+                title = "Fakt: Bazy Offline, Zebra ZPL II, :8080 & Vault",
+                subtitle = "GateStore SQLite v7 WAL, Room 2.7 SyncQueue, ZPL II TCP 9100, serwer :8080 (Chart.js 4.4.4, JsBarcode 3.11.5, Lucide 1.79.0 offline), AES-256-GCM; brak RECORD_AUDIO i GitHub OTA.",
                 badge = "FAKT W KODZIE",
                 accent = ChromeSilver,
                 isWarning = false
             ),
             AuditTechHighlight(
-                title = "Luka: Brak testów na fizycznej hali (sprzęt Zebra/Dual App)",
-                subtitle = "Testy przechodzą w Robolectric/JVM (Gate allowPrune, IMAP, OCR, 360x640/780, PDF), ale brak logów z fizycznej Zebra ZM600/Dual App na hali. AI online działa w 100% bez klucza przez Firebase AI Logic.",
-                badge = "WYMAGANE TESTY",
+                title = "Luka: pages.yml usunięty i brak testów halowych",
+                subtitle = "Plik .github/workflows/pages.yml został usunięty (hist. CI 50435194671 jest archiwalny). Brak jeszcze logów z fizycznej Zebra ZM600, pełnej zmiany 8h oraz release keystore.",
+                badge = "DO DOMKNIĘCIA",
                 accent = MicroStatusWarning,
                 isWarning = true
             ),
             AuditTechHighlight(
                 title = "Ograniczenia biznesowe, ERP i brak audytu 3P",
-                subtitle = "Wyłącznie Android, brak dwukierunkowego API do ERP (jedynie CSV/SMTPS), schemat pod pojedynczego tenanta i brak zewnętrznego pentestu / audytu RODO.",
+                subtitle = "Wyłącznie Android, brak dwukierunkowego API do ERP (jedynie CSV/IMAP), schemat pod pojedynczego tenanta i brak zewnętrznego pentestu / audytu RODO.",
                 badge = "OGRANICZENIA",
                 accent = MicroStatusError,
                 isWarning = true
@@ -670,6 +670,7 @@ private fun AuditRadarCanvas(
     val polygonFill = ChromePlatinum.copy(alpha = 0.18f)
     val polygonStroke = ChromePlatinum
     val axisStroke = ChromeSilver.copy(alpha = 0.45f)
+    val levels = remember { floatArrayOf(0.35f, 0.68f, 1.0f) }
 
     Canvas(modifier = modifier) {
         val count = axes.size.coerceAtLeast(3)
@@ -678,15 +679,14 @@ private fun AuditRadarCanvas(
         val stepAngle = (2.0 * PI / count).toFloat()
         val startAngle = (-PI / 2.0).toFloat()
 
-        listOf(0.35f, 0.68f, 1.0f).forEach { level ->
-            val ringPath = Path()
+        val ringPath = Path()
+        for (level in levels) {
+            ringPath.reset()
             for (i in 0 until count) {
                 val angle = startAngle + i * stepAngle
-                val pt = Offset(
-                    center.x + radius * level * cos(angle),
-                    center.y + radius * level * sin(angle)
-                )
-                if (i == 0) ringPath.moveTo(pt.x, pt.y) else ringPath.lineTo(pt.x, pt.y)
+                val px = center.x + radius * level * cos(angle)
+                val py = center.y + radius * level * sin(angle)
+                if (i == 0) ringPath.moveTo(px, py) else ringPath.lineTo(px, py)
             }
             ringPath.close()
             drawPath(ringPath, color = gridColor, style = Stroke(width = 1.5f))
@@ -699,22 +699,23 @@ private fun AuditRadarCanvas(
         }
 
         val dataPath = Path()
-        val points = mutableListOf<Offset>()
+        val pointXs = FloatArray(axes.size)
+        val pointYs = FloatArray(axes.size)
         axes.forEachIndexed { idx, (_, value) ->
             val clamped = value.coerceIn(0.1f, 1.0f)
             val angle = startAngle + idx * stepAngle
-            val pt = Offset(
-                center.x + radius * clamped * cos(angle),
-                center.y + radius * clamped * sin(angle)
-            )
-            points.add(pt)
-            if (idx == 0) dataPath.moveTo(pt.x, pt.y) else dataPath.lineTo(pt.x, pt.y)
+            val px = center.x + radius * clamped * cos(angle)
+            val py = center.y + radius * clamped * sin(angle)
+            pointXs[idx] = px
+            pointYs[idx] = py
+            if (idx == 0) dataPath.moveTo(px, py) else dataPath.lineTo(px, py)
         }
         dataPath.close()
         drawPath(dataPath, color = polygonFill)
         drawPath(dataPath, color = polygonStroke, style = Stroke(width = 3f, cap = StrokeCap.Round))
 
-        points.forEach { pt ->
+        for (idx in axes.indices) {
+            val pt = Offset(pointXs[idx], pointYs[idx])
             drawCircle(color = ChromePlatinum, radius = 5f, center = pt)
             drawCircle(color = SurfaceDark, radius = 2.4f, center = pt)
         }

@@ -350,7 +350,10 @@ internal fun GateHourlyMovementSchedule(
     }
 
     val unitsByDelivery = remember(allUnits) { allUnits.groupBy { it.deliveryId } }
-    val unitsByDispatch = remember(allUnits) { allUnits.filter { it.dispatchId != null }.groupBy { it.dispatchId!! } }
+    val unitsByDispatch = remember(allUnits) {
+        allUnits.mapNotNull { u -> u.dispatchId?.takeIf(String::isNotBlank)?.let { it to u } }
+            .groupBy({ it.first }, { it.second })
+    }
 
     val movements = remember(deliveries, dispatches, unitsByDelivery, unitsByDispatch, dayOffset) {
         val dayStart = hourSlotBoundsForDay(dayOffset, 0).first

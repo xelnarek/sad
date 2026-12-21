@@ -2144,7 +2144,9 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
             }
             writeAudit(db, null, null, "DISPATCH_REOPENED", "Kierownik $reopenedBy ponownie otworzył wydanie $dispatchId. Powód: $cleanReason", now)
             db.setTransactionSuccessful()
-            GateResult.Success(getDispatchById(dispatchId)!!)
+            val refreshed = getDispatchById(dispatchId)
+                ?: return GateResult.Error("Nie udało się odczytać ponownie otwartego wydania.")
+            GateResult.Success(refreshed)
         } catch (e: Exception) {
             GateResult.Error(e.message ?: "Nie udało się ponownie otworzyć wydania.")
         } finally {

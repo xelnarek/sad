@@ -28,7 +28,7 @@ object GateCsvExporter {
         val assignedDb = computeAssignedShipmentsDatabase(deliveries, allUnits, dispatches)
 
         val sb = StringBuilder()
-        sb.append('\uFEFF') // UTF-8 BOM for Polish characters in Excel
+        sb.append(WarehouseFormatters.CSV_UTF8_BOM) // UTF-8 BOM for Polish characters in Excel
 
         sb.appendLine("# SEKCJA: PRZESYLKI KAPIKLUSKA GLOBAL (CFS / GATE)")
         sb.appendLine("id;referencja;typ;zleceniodawca;dostawca;booking;file_hbl;nadawca;odbiorca;etd;pochodzenie;planowane_szt;rzeczywiste_szt;waga_deklarowana_kg;waga_sumaryczna_jednostek_kg;zwazone_jednostki;lokacja;rampa;adr_un;adr_klasa;adr_pakowanie;plomby;cir_status;raport_wyslano;slot_od;slot_do;przyjazd;zamkniecie;utworzono;uwagi")

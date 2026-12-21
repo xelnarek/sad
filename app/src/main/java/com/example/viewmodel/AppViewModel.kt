@@ -441,11 +441,12 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         setUserEmail(email)
         val cleanAlias = operatorAlias?.trim()?.takeIf { it.isNotBlank() }
         val allowed = allowedUsers.value
+        val firebaseDisplayName = user.displayName?.trim()?.takeIf { it.isNotBlank() }
         val displayOperator = when {
             cleanAlias != null && allowed.any { it.equals(cleanAlias, ignoreCase = true) } ->
                 allowed.first { it.equals(cleanAlias, ignoreCase = true) }
             cleanAlias != null -> cleanAlias
-            !user.displayName.isNullOrBlank() -> user.displayName!!.trim()
+            firebaseDisplayName != null -> firebaseDisplayName
             else -> email.substringBefore("@").ifBlank { "Operator" }
         }
 

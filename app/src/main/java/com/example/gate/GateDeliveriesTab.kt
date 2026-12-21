@@ -178,14 +178,18 @@ internal fun GateDeliveriesTab(
         }
     }
 
-    val pendingCount = remember(modeFilteredDeliveries) {
-        modeFilteredDeliveries.count { deliveryWorkSegment(it) == GateWorkSegment.PENDING }
-    }
-    val receivedCount = remember(modeFilteredDeliveries) {
-        modeFilteredDeliveries.count { deliveryWorkSegment(it) == GateWorkSegment.RECEIVED }
-    }
-    val archiveCount = remember(modeFilteredDeliveries) {
-        modeFilteredDeliveries.count { deliveryWorkSegment(it) == GateWorkSegment.ARCHIVE }
+    val (pendingCount, receivedCount, archiveCount) = remember(modeFilteredDeliveries) {
+        var pending = 0
+        var received = 0
+        var archived = 0
+        for (d in modeFilteredDeliveries) {
+            when (deliveryWorkSegment(d)) {
+                GateWorkSegment.PENDING -> pending++
+                GateWorkSegment.RECEIVED -> received++
+                GateWorkSegment.ARCHIVE -> archived++
+            }
+        }
+        Triple(pending, received, archived)
     }
 
     val distinctPrincipals = remember(modeFilteredDeliveries) {
@@ -216,7 +220,7 @@ internal fun GateDeliveriesTab(
         selectedPrincipal,
         filterDayOffset
     ) {
-        val q = searchText.trim().lowercase(Locale.getDefault())
+        val q = searchText.trim()
         val targetDayMillis = filterDayOffset?.let { offset ->
             Calendar.getInstance(Locale.forLanguageTag("pl-PL")).apply {
                 add(Calendar.DAY_OF_YEAR, offset)
@@ -228,13 +232,13 @@ internal fun GateDeliveriesTab(
             val matchesPrincipal = selectedPrincipal == null || party.equals(selectedPrincipal, ignoreCase = true)
             val matchesDay = targetDayMillis == null || isSameLocalDay(d.plannedAt ?: d.arrivedAt ?: d.createdAt, targetDayMillis)
             val matchesQuery = q.isBlank() ||
-                d.reference.lowercase(Locale.getDefault()).contains(q) ||
-                d.bookingRef.lowercase(Locale.getDefault()).contains(q) ||
-                d.fileHbl.lowercase(Locale.getDefault()).contains(q) ||
-                d.principal.lowercase(Locale.getDefault()).contains(q) ||
-                d.supplier.lowercase(Locale.getDefault()).contains(q) ||
-                d.alley.lowercase(Locale.getDefault()).contains(q) ||
-                d.ramp.orEmpty().lowercase(Locale.getDefault()).contains(q)
+                d.reference.contains(q, ignoreCase = true) ||
+                d.bookingRef.contains(q, ignoreCase = true) ||
+                d.fileHbl.contains(q, ignoreCase = true) ||
+                d.principal.contains(q, ignoreCase = true) ||
+                d.supplier.contains(q, ignoreCase = true) ||
+                d.alley.contains(q, ignoreCase = true) ||
+                d.ramp.orEmpty().contains(q, ignoreCase = true)
             matchesSegment && matchesPrincipal && matchesDay && matchesQuery
         }
     }
@@ -918,13 +922,19 @@ private fun GateDeliverySegmentCard(
             }
         }
 
-        if (delivery.plannedAt != null || delivery.slotStartTime != null) {
-            val schedText = if (delivery.slotStartTime != null) {
-                "Slot: ${formatSlotRange(delivery.slotStartTime, delivery.slotEndTime)}${delivery.ramp?.let { " • $it" }.orEmpty()}"
+        val slotStart = delivery.slotStartTime
+        val plannedAt = delivery.plannedAt
+        if (plannedAt != null || slotStart != null) {
+            val schedText = if (slotStart != null) {
+                "Slot: ${formatSlotRange(slotStart, delivery.slotEndTime)}${delivery.ramp?.let { " • $it" }.orEmpty()}"
+            } else if (plannedAt != null) {
+                "Plan SLA: ${formatGateDateTime(plannedAt)}"
             } else {
-                "Plan SLA: ${formatGateDateTime(delivery.plannedAt!!)}"
+                ""
             }
-            Text(schedText, color = ChromeSilver, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+            if (schedText.isNotEmpty()) {
+                Text(schedText, color = ChromeSilver, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+            }
         }
 
         // 1-tap contextual actions row
