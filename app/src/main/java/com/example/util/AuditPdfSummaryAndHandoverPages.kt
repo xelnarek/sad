@@ -240,12 +240,12 @@ internal object AuditPdfSummaryAndHandoverPages {
         paint.textSize = 7.9f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         val qaLines = listOf(
-            "✓ GitHub Actions run 50435194671 dla SHA 9cdea5a: testy JVM, lint i build debug APK.",
-            "✓ Ten sam workflow: testy reguł Firestore/Storage oraz publikacja PWA na GitHub Pages.",
-            "✓ Wynik workflow: success; sprawdzony 19.12.2026.",
-            "⚠ APK nieopublikowany: brak starego keystore; losowy debug key nie jest używany.",
-            "⚠ Release APK niebudowany bez oryginalnego release keystore i danych w Secrets.",
-            "⚠ GitHub ma otwarty alert google_api_key; ograniczenia Firebase API key niezweryfikowane.",
+            "✓ Weryfikacja lokalna 21.12.2026: build-web-panels, validate-firestore-config (7/7 PASS).",
+            "✓ Build Android debug (compile_applet) oraz WarehouseFormattersAndAlertsTest: PASS.",
+            "✓ Historyczny CI run 50435194671 (19.12.2026, SHA 9cdea5a): testy JVM, lint, reguły — PASS.",
+            "⚠ Plik .github/workflows/pages.yml usunięto z repo — brak aktywnego deployu GitHub Pages.",
+            "⚠ APK wstrzymany bez starego keystore; release wymaga oryginalnego certyfikatu w Secrets.",
+            "⚠ Alert google_api_key wymaga potwierdzenia restrykcji klucza w konsoli Firebase/GCP.",
             "✗ Brak testów z fizyczną drukarką Zebra ZM600: kompilator ZPL wymaga próbnych wydruków na hali.",
             "✗ Brak testów obciążeniowych pełnej zmiany (6 telefonów + Dual App Xiaomi przez 8 godzin).",
             "✗ Brak niezależnego pentestu / audytu RODO firmy trzeciej — bezpieczeństwo ocenione własnoręcznie."
@@ -267,10 +267,10 @@ internal object AuditPdfSummaryAndHandoverPages {
         paint.color = COLOR_TEXT_MAIN
         paint.textSize = 7.8f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
-        canvas.drawText("SHA 9cdea5a ma zielony CI: testy, lint, build debug i publikacja PWA.", 52f, 580f, paint)
+        canvas.drawText("Kod po utwardzeniu 21.12.2026 ma zielony build debug, walidację konfiguracji i testy JVM.", 52f, 580f, paint)
         canvas.drawText("Nie jest to certyfikat produkcyjny ani potwierdzenie działania na fizycznym sprzęcie.", 52f, 595f, paint)
         canvas.drawText("Koszty i oceny na stronach 13–16 są estymacjami, nie ofertą ani niezależną wyceną.", 52f, 610f, paint)
-        canvas.drawText("Walidacja GATE z 4e9512b przeszła testy regresji w tym workflow.", 52f, 625f, paint)
+        canvas.drawText("Historyczny CI 50435194671 (9cdea5a) potwierdził testy regresji GATE; pages.yml usunięto.", 52f, 625f, paint)
 
         paint.color = COLOR_BORDER
         paint.strokeWidth = 1f
@@ -313,44 +313,44 @@ internal object AuditPdfSummaryAndHandoverPages {
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         listOf(
             "Baseline repozytorium: ed32174 (historia w checkout jest płytka/grafted).",
-            "SHA zweryfikowany w CI i wdrożony przez Pages: 9cdea5a62eb27d78a3c53d88fb02c029c5fd2744.",
-            "Od baseline do tej wersji: 17 commitów, 39 plików, +1074 / -642 linii.",
-            "Porównanie obejmuje kod do 9cdea5a; zmiany redakcyjne tego audytu są weryfikowane bieżącym CI."
+            "Historyczny SHA zweryfikowany w CI: 9cdea5a62eb27d78a3c53d88fb02c029c5fd2744 (17 commitów, 39 plików).",
+            "Stan bieżący audytu: 21.12.2026 — zaktualizowano opis 'po co i jak' pod kątem realnego kodu.",
+            "Zmiana infrastrukturalna: plik .github/workflows/pages.yml został usunięty z repozytorium."
         ).forEachIndexed { index, text -> canvas.drawText(text, 52f, 150f + index * 12f, paint) }
 
         drawCard(canvas, RectF(40f, 207f, 555f, 424f), Color.WHITE, COLOR_BORDER)
         paint.color = COLOR_PRIMARY
         paint.textSize = 8.8f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        canvas.drawText("RÓŻNICE WZGLĘDEM BASELINE", 52f, 228f, paint)
+        canvas.drawText("KLUCZOWE ZMIANY I UTWARDZENIA DO 21.12.2026", 52f, 228f, paint)
         val changes = listOf(
-            "• PWA: manifest, ikona, offline fallback i service worker; workflow publikuje stronę GitHub Pages.",
-            "• APK: publikacja jest warunkowa; wymagany jest oryginalny SHA-1, a bieżący APK ma inny certyfikat.",
-            "• Android: odświeżono paletę oraz nawigację; GATE dostał dostosowanie układu do małych ekranów.",
-            "• Firebase/CI: konfiguracja przeniesiona do kanonicznych zasobów; CI weryfikuje konfigurację i zgodność reguł.",
-            "• GATE: walidacja powiązań wjazdu z istniejącymi i otwartymi rekordami, commit 4e9512b.",
-            "  Testy regresji GateStore przeszły w CI dla 9cdea5a; testy hali nadal są wymagane."
+            "• Backup Android: wykluczono ustawienia, paczki, T1 XML oraz bazy gate_operations.db / sync_queue (-wal/-shm).",
+            "• Eksport CSV: wspólny WarehouseFormatters.escapeCsvCell (UTF-8 BOM, ';', ochrona formuł Excela).",
+            "• Bezpieczny tracking URL: UTF-8 percent-encoding dla DHL/FedEx (runCatching) i neutralne etykiety admina.",
+            "• Web Admin offline: escaping HTML (protokół, trace, zdjęcia, T1) + null-guard; przebudowano assets/admin_panel.",
+            "• Motyw Obsidian Steel: scentralizowane tokeny etykiet termicznych (#F6F6F2/#101318/#4B5563), zero bieli w UI.",
+            "• GATE & Pages: walidacja powiązań (4e9512b) zachowana; workflow .github/workflows/pages.yml usunięty."
         )
         paint.color = COLOR_TEXT_MAIN
-        paint.textSize = 7.8f
+        paint.textSize = 7.6f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
-        changes.forEachIndexed { index, text -> canvas.drawText(text, 52f, 252f + index * 22f, paint) }
+        changes.forEachIndexed { index, text -> canvas.drawText(text, 52f, 252f + index * 25f, paint) }
 
         drawCard(canvas, RectF(40f, 437f, 555f, 635f), Color.WHITE, COLOR_SUCCESS)
         paint.color = COLOR_PRIMARY
         paint.textSize = 8.8f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        canvas.drawText("DOWÓD CI DLA WERSJI WDROŻONEJ", 52f, 458f, paint)
+        canvas.drawText("DOWODY WERYFIKACJI (21.12.2026 + HIST. CI)", 52f, 458f, paint)
         paint.color = COLOR_TEXT_MAIN
-        paint.textSize = 7.8f
+        paint.textSize = 7.6f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         listOf(
-            "GitHub Actions run 50435194671 (19.12.2026): success dla SHA 9cdea5a.",
-            "Build: testy jednostkowe, Android Lint i kompilacja debug APK zakończone powodzeniem.",
-            "Firestore/Storage rules: job emulatora zakończony powodzeniem.",
-            "Pages: budowa PWA i deploy zakończone powodzeniem.",
+            "21.12.2026 lokalnie: build-web-panels.js oraz validate-firestore-config.js (7/7 PASS).",
+            "21.12.2026 lokalnie: compile_applet (debug APK) oraz WarehouseFormattersAndAlertsTest (PASS).",
+            "Hist. CI run 50435194671 (19.12.2026, SHA 9cdea5a): testy JVM, lint, debug, reguły — PASS.",
+            "Uwaga: dawny deploy GitHub Pages nie jest już aktywny (usunięto .github/workflows/pages.yml).",
             "Żaden APK nie jest publikowany bez zweryfikowanego, poprzedniego certyfikatu SHA-1.",
-            "Kanon. projekt gen-lang-client-0133869074; SHA-1 debug: 0CA4F4DC…82058F20 (paczka ...kf5f.svotlh).",
+            "Kanon. projekt gen-lang-client-0133869074; paczka com.aistudio.kapikluska.kf5f.svotlh.",
             "OpenAI API key nie jest bundlowany; unieważnienia poprzedniego klucza nie potwierdzono.",
             "Release wymaga oryginalnego keystore; klucz debug nie jest używany jako zamiennik."
         ).forEachIndexed { index, text -> canvas.drawText(text, 52f, 482f + index * 15f, paint) }
@@ -364,27 +364,30 @@ internal object AuditPdfSummaryAndHandoverPages {
         paint.textSize = 7.6f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         listOf(
-            "• Kod 9cdea5a ma zielony CI; nie oznacza to testów terenowych ani certyfikacji produkcyjnej.",
-            "• Testy jednostkowe walidacji GATE przeszły; nadal brak testów pełnego obiegu na hali.",
-            "• Brak testu drukarki Zebra / pełnej zmiany na urządzeniach oraz niezależnego pentestu/RODO.",
-            "• Wyceny na wcześniejszych stronach są orientacyjnymi scenariuszami; nie są ofertami rynkowymi."
+            "• Kod ma spójny build debug, testy jednostkowe i reguły; brak jeszcze testów terenowych 8h.",
+            "• Korekta audytu 21.12: usunięto nieaktualne opisy DPD/GLS/InPost, 6-PCM, 35s fallback i pages.yml.",
+            "• Brak testu fizycznej drukarki Zebra ZM600 oraz niezależnego pentestu / audytu RODO 3P.",
+            "• Wyceny na stronach 13–16 są orientacyjnymi estymacjami; nie stanowią oferty rynkowej."
         ).forEachIndexed { index, text -> canvas.drawText(text, 52f, 692f + index * 14f, paint) }
 
         doc.finishPage(page)
     }
 
     fun generateFallbackReportText(): String = """
-        KAPIKLUSKA WMS & GLOBAL — AKTUALIZACJA AUDYTU (18 STRON)
+        KAPIKLUSKA WMS & GLOBAL — AUDYT TECHNICZNY (18 STRON, PO CO I JAK DZIAŁA)
 
         BASELINE REPOZYTORIUM: ed32174 (historia checkoutu jest płytka/grafted)
-        SHA ZWERYFIKOWANY I WDROŻONY PRZEZ PAGES: 9cdea5a62eb27d78a3c53d88fb02c029c5fd2744
+        SHA ZWERYFIKOWANY W HIST. CI: 9cdea5a62eb27d78a3c53d88fb02c029c5fd2744
         ZMIANY OD BASELINE: 17 commitów, 39 plików, +1074 / -642 linii.
+        AKTUALIZACJA AUDYTU: 21.12.2026 (zgodność z realnym kodem; .github/workflows/pages.yml usunięty).
 
-        ZMIANY: PWA (manifest/offline/service worker) i GitHub Pages; APK jest wstrzymany bez oryginalnego podpisu,
-        odświeżenie palety/nawigacji Android oraz responsywnego układu GATE, korekty konfiguracji Firebase/CI.
+        ZMIANY 21.12.2026: wykluczenia backupu DB/XML, wspólny escapeCsvCell (UTF-8 BOM + ochrona formuł),
+        kodowanie URL trackingowych DHL/FedEx, escaping XSS w Web Admin (offline vendor), motyw Obsidian Steel.
+        Korekty merytoryczne audytu: AwbValidator (DHL/FedEx/GS1), 7-PCM AudioTrack, Gemini 25s/30s/60s, SQLite v7.
 
-        CI run 50435194671 (19.12.2026) dla 9cdea5a: success.
-        Testy JVM, Android Lint, build debug APK, reguły Firestore/Storage i publikacja Pages: PASS.
+        WERYFIKACJA LOKALNA (21.12.2026): build-web-panels, validate-firestore-config (7/7), compile_applet, JVM PASS.
+        CI run 50435194671 (19.12.2026) dla 9cdea5a: success (historyczny dowód CI; pages.yml został usunięty).
+        Testy JVM, Android Lint, build debug APK i reguły Firestore/Storage: PASS.
         BIEŻĄCY DEBUG SHA-1: 96:74:1E:5B:04:7A:09:3E:14:99:54:0D:05:F4:6D:74:54:32:0E:27
         POPRZEDNI SHA-1: FB:68:7A:1E:98:6E:3D:8E:4F:C7:08:4C:09:E1:4E:92:39:98:E4:33
         Certyfikaty różnią się; APK wymaga keystore potwierdzającego poprzedni certyfikat.

@@ -246,8 +246,9 @@ internal object AuditPdfMarketAndSchemas {
         paint.textSize = 7.7f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         val mLines = listOf(
-            "• Fakty z porównania repozytorium: baseline ed32174 → wdrożony SHA 9cdea5a; 17 commitów i 39 zmienionych plików.",
-            "  CI run 50435194671 dla 9cdea5a zakończył testy JVM, Android Lint, reguły Firestore/Storage i Pages sukcesem.",
+            "• Fakty z repozytorium: baseline ed32174 → 9cdea5a (17 commitów, 39 plików); hist. CI 50435194671 PASS.",
+            "  Weryfikacja lokalna 21.12.2026: build-web-panels, validate-firestore-config (7/7), compile_applet, testy JVM.",
+            "  Uwaga: plik .github/workflows/pages.yml został usunięty z repozytorium (brak aktywnego deployu Pages).",
             "• Cenniki publiczne dostawców: użyto oficjalnie publikowanych stawek SaaS/Cloud (Base.com, Sello NX, Odoo,",
             "  Firebase Blaze, Gemini API, katalogów dystrybucji Zebra TC22 / DNA Cloud).",
             "• Wyceny ofertowe WMS: Comarch, Streamsoft, Qguar, Asseco i SAP nie publikują cenników detalicznych — podane kwoty",
@@ -271,7 +272,7 @@ internal object AuditPdfMarketAndSchemas {
         canvas.drawText("KONKRETNE ŹRÓDŁO / PUBLIKACJA", 285f, tableY + 13f, paint)
 
         val srcRows = listOf(
-            Triple("KapiKluska WMS", "FAKT Z REPO/CI", "9cdea5a • CI run 50435194671 • wynik success"),
+            Triple("KapiKluska WMS", "FAKT Z KODU", "stan 21.12.2026 + hist. CI run 50435194671 (9cdea5a); pages.yml usunięty"),
             Triple("Firebase Blaze & Firestore", "CENNIK PUBL.", "firebase.google.com/pricing (Free: 50k reads, 20k writes, 1 GiB/dzień)"),
             Triple("Google Gemini API", "CENNIK PUBL.", "ai.google.dev/pricing (płatność per 1M tokenów, bez trenowania w Paid Tier)"),
             Triple("Base.com (BaseLinker)", "CENNIK PUBL.", "base.com / openlinker.io / easyitem.com (279 zł + 0,99 zł/zam. Business)"),
@@ -394,7 +395,7 @@ internal object AuditPdfMarketAndSchemas {
             "  programów MŚP nie ma gotowej obsługi alejek kontenerowych, plomb, C.I.R., wag sumarycznych i T1 w 1 aplikacji.",
             "• Odporność na halę bez Wi-Fi: Podwójny Outbox (SQLite WAL + Room SyncQueue) bije webowe panele SaaS na rampie.",
             "• Brak podatku od rozwoju zespołu: Dodanie 10. czy 15. operatora na Androidzie nie generuje opłaty licencyjnej/seat.",
-            "• Szybka adopcja w terenie: Polski TTS, 6-PCM AudioTrack, skaner 720p/1080p i brak migotania HUD obniżają próg szkoleń.",
+            "• Szybka adopcja w terenie: Polski TTS, 7-PCM AudioTrack, skaner 720p/1080p i motyw Obsidian Steel ułatwiają pracę.",
             "• Architektura gotowa pod rozbudowę IoT: Moduł ZPL i LAN :8080 można łatwo rozszerzyć o wagi BLE GATT i bramy RFID."
         )
         var sy = 392f

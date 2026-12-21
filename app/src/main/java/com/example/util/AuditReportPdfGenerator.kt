@@ -147,13 +147,13 @@ object AuditReportPdfGenerator {
         paint.color = COLOR_PRIMARY
         paint.textSize = 8.2f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        canvas.drawText("KAPIKLUSKA WMS & GLOBAL (GATE CFS) | MASTER AUDYT TECHNICZNY & WYCENA", 40f, 32f, paint)
+        canvas.drawText("KAPIKLUSKA WMS & GLOBAL (GATE CFS) | AUDYT TECHNICZNY: PO CO I JAK DZIAŁA", 40f, 32f, paint)
 
         paint.color = COLOR_TEXT_MUTED
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         paint.textSize = 7.8f
         val dateStr = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(Date())
-        canvas.drawText("Data audytu: $dateStr | Porównanie repozytorium i dowodów CI | Aktualizacja: strona 18", 40f, 44f, paint)
+        canvas.drawText("Data generowania: $dateStr | Stan kodu: 21.12.2026 (v1.4, code 5) | Szczegóły zmian: strona 18", 40f, 44f, paint)
 
         paint.color = COLOR_ACCENT
         paint.strokeWidth = 1.5f
@@ -220,24 +220,24 @@ object AuditReportPdfGenerator {
         renderFooter(canvas, pageNum)
 
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        drawBadge(canvas, 40f, 60f, 365f, 18f, "AUDYT AKTUALIZACYJNY: BASELINE vs WERSJA WDROŻONA", COLOR_ACCENT_LIGHT, COLOR_ACCENT)
+        drawBadge(canvas, 40f, 60f, 390f, 18f, "DOKUMENTACJA ROBOCZA: PO CO I JAK DZIAŁA SYSTEM KAPIKLUSKA", COLOR_ACCENT_LIGHT, COLOR_ACCENT)
 
         paint.color = COLOR_PRIMARY
-        paint.textSize = 18.5f
+        paint.textSize = 18.0f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        canvas.drawText("AUDYT ZMIAN I WERYFIKACJI", 40f, 98f, paint)
+        canvas.drawText("AUDYT TECHNICZNY APLIKACJI", 40f, 98f, paint)
 
         paint.color = COLOR_TEXT_MUTED
-        paint.textSize = 8.4f
+        paint.textSize = 8.1f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
-        canvas.drawText("KapiKluska WMS & Global • Android versionName 1.4 • stan repozytorium: 19.12.2026", 40f, 113f, paint)
+        canvas.drawText("KapiKluska WMS & Global • versionName 1.4 (code 5) • com.aistudio.kapikluska.kf5f • stan: 21.12.2026", 40f, 113f, paint)
 
-        // Embedded Architecture Hero Illustration (left) + Honest Self-Assessment Radar Mini-Chart (right)
+        // Embedded Architecture Hero Illustration (left) + Verification Status Card (right)
         drawRoundedBitmapCard(
             canvas,
             heroBitmap,
             RectF(40f, 122f, 388f, 232f),
-            "WIZUALIZACJA ARCHITEKTURY WMS • GATE CFS + PACZKI"
+            "ARCHITEKTURA WMS • GATE CFS + PACZKI + T1/MRN"
         )
 
         val radarCard = RectF(396f, 122f, 555f, 232f)
@@ -246,9 +246,9 @@ object AuditReportPdfGenerator {
         paint.textSize = 8f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
         canvas.drawText("STATUS WERYFIKACJI", 405f, 140f, paint)
-        paint.textSize = 7.3f
+        paint.textSize = 7.1f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
-        listOf("CI: PASS • 9cdea5a", "Testy + lint + debug build", "APK: wstrzymany — podpis", "GATE: testy CI PASS").forEachIndexed { index, text ->
+        listOf("Build/Reguły: PASS 21.12", "CI hist.: PASS • 9cdea5a", "pages.yml: USUNIĘTY", "APK: wstrzymany (podpis)").forEachIndexed { index, text ->
             canvas.drawText(text, 405f, 158f + index * 15f, paint)
         }
 
@@ -259,20 +259,20 @@ object AuditReportPdfGenerator {
         canvas.drawLine(40f, 240f, 40f, 356f, paint)
 
         paint.color = COLOR_PRIMARY
-        paint.textSize = 9.5f
+        paint.textSize = 9.3f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        canvas.drawText("PODSUMOWANIE PORÓWNANIA (stan: 19.12.2026)", 52f, 257f, paint)
+        canvas.drawText("CEL DOKUMENTU I PODSUMOWANIE STANU (21.12.2026)", 52f, 257f, paint)
 
         paint.color = COLOR_TEXT_MAIN
-        paint.textSize = 7.7f
+        paint.textSize = 7.6f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         val execLines = listOf(
-            "Zakres baseline ed32174 → zweryfikowany 9cdea5a: 17 commitów, 39 plików, +1074 / -642 linii.",
-            "1) Dodano PWA; APK nie jest udostępniany bez zweryfikowanego oryginalnego certyfikatu.",
-            "2) Android: namespace zgodny z applicationId; zachowano MainActivity i wersję 1.4.",
-            "3) CI 50435194671: testy JVM, lint, build debug, reguły Firestore i Pages: PASS.",
-            "4) APK nie jest dystrybuowany bez poprzedniego certyfikatu; release bez oryginalnego keystore.",
-            "5) Walidacja powiązań GATE jest w 4e9512b; testy regresji przeszły w CI."
+            "Dokument tłumaczy po co powstał każdy moduł KapiKluska i jak działa w realnym kodzie źródłowym.",
+            "1) Zakres: Gate CFS (kontenery, alejki, plomby), Paczki (AWB/OCR/AI) i izolowany rejestr T1/MRN.",
+            "2) Utwardzenie 21.12.2026: CSV BOM + ochrona formuł, wykluczenia backupu DB/XML, XSS w Web Admin.",
+            "3) Weryfikacja lokalna: build-web-panels, validate-firestore-config (7/7), compile_applet i testy JVM.",
+            "4) Baseline ed32174 -> 9cdea5a (hist. CI 50435194671 PASS); plik .github/workflows/pages.yml usunięto.",
+            "5) Jawne luki: brak testu na fizycznej Zebrze ZM600, pełnej zmiany 8h, pentestu 3P i release keystore."
         )
         var ey = 272f
         for (line in execLines) {
@@ -285,10 +285,10 @@ object AuditReportPdfGenerator {
         val tileHeight = 52f
         val startY = 364f
         val kpiData = listOf(
-            Triple("17", "COMMITÓW OD BASELINE", COLOR_ACCENT),
-            Triple("39", "PLIKÓW ZMIENIONYCH", COLOR_SUCCESS),
-            Triple("PASS", "CI DLA 9cdea5a", COLOR_PRIMARY),
-            Triple("PASS", "TESTY GATE W CI", COLOR_SUCCESS)
+            Triple("v1.4", "KOD 5 • KOTLIN 2.4.21", COLOR_ACCENT),
+            Triple("SQLite v7", "GATE + ROOM SYNCQUEUE", COLOR_SUCCESS),
+            Triple("7/7 PASS", "REGUŁY & KONFIG 21.12", COLOR_PRIMARY),
+            Triple("7-PCM", "AUDIO + TTS PL + ZPL II", COLOR_SUCCESS)
         )
         for (i in kpiData.indices) {
             val tx = 40f + i * (tileWidth + 11.6f)
@@ -315,18 +315,18 @@ object AuditReportPdfGenerator {
             "Multi-User & Dual-App Sync: Browser Google OAuth, Server-Confirmed LIVE & Outbox",
             "Moduł Paczki (Room SyncQueue) & Rejestr T1/MRN: AWB, Wielopaczki 1/N, Smart Paste",
             "Skaner CameraX + ML Kit & pipeline Firebase AI Logic",
-            "Akustyka Hali: 6-Waveform AudioTrack PCM (tanh), TTS PL, Haptyka i Poczta SMTPS",
-            "Trwałość Danych (Room SyncQueue + SQLite WAL + Firestore) i Higiena Cache 24h",
-            "Autonomiczny Serwer HTTP :8080 & Web Control Tower (100% Offline JS/Fonty)",
+            "Akustyka Hali: 7-Waveform AudioTrack PCM (tanh), TTS PL, Haptyka i IMAP STARTTLS/SSL",
+            "Trwałość Danych (Room 2.7 + SQLite v7 WAL + Firestore), Schematy i Higiena Cache 24h",
+            "Autonomiczny Serwer HTTP :8080 & Web Control Tower (100% Offline, XSS Guard, BOM)",
             "Przemysłowy Sterownik Zebra ZM600 (ZPL II, TCP 9100, ~HS, 7 Kodów, Manifesty)",
-            "Cyberbezpieczeństwo: Keystore AES-256-GCM, App Check, Play Policy (Brak GitHub OTA)",
+            "Cyberbezpieczeństwo: Keystore AES-256-GCM, Backup Exclusions, CSV/URL Guard, Play Policy",
             "Plan Ciągłości Działania (BCP), Macierz Ryzyk Offline oraz Procedury Recovery",
             "Porównanie 8 Systemów Komercyjnych & Matryca Funkcji (Base.com, Sello NX, Odoo, WMS PL)",
             "Rzetelny Wykaz Źródeł, Cenniki Publiczne Producentów i Granice Estymacji Rynkowej",
             "Ocena Zadatków Architektonicznych (8.2/10), Potencjał Skalowania i Mapa Kamieni Milowych",
             "Kosztorys i TCO platform (orientacyjne estymacje, nie oferty)",
-            "SLA, ograniczenia i status testów wdrożonego kodu",
-            "Porównanie baseline z wersją obecną i aktualny status weryfikacji"
+            "SLA, ograniczenia i status testów (stan 21.12.2026 + hist. CI 50435194671)",
+            "Porównanie baseline z wersją obecną, utwardzenia 21.12.2026 i usunięcie pages.yml"
         )
 
         var tocY = 452f
@@ -378,20 +378,20 @@ object AuditReportPdfGenerator {
         drawCard(canvas, boxUml, Color.rgb(248, 250, 252), COLOR_ACCENT)
         paint.color = COLOR_PRIMARY
         paint.textSize = 8.4f
-        canvas.drawText("NOWY STOS TECHNOLOGICZNY Q4 2026", 258f, 128f, paint)
+        canvas.drawText("STOS TECHNOLOGICZNY W KODZIE (GRADLE / TOML 2026)", 258f, 128f, paint)
 
         paint.color = COLOR_TEXT_MAIN
-        paint.textSize = 7.4f
+        paint.textSize = 7.3f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         val stackHighlights = listOf(
-            "• UI: Jetpack Compose + M3 + Stabilny HUD (wyłączone migotanie/fale)",
-            "• AI Core: Firebase AI Logic (gemini-helium & 3.5-flash-lite)",
-            "• Vision: CameraX 720p/1080p + ML Kit Barcode (<45 ms) & Text OCR",
-            "• Chmura: Cloud Firestore (Nazwana Baza LIVE) + Storage <5 MB",
-            "• Auth: CredentialManager + Browser Google OAuth (Dual App)",
-            "• Lokalne Bazy: Room SyncQueue (KSP 2.3.6) + SQLite WAL Outbox",
-            "• Druk & Sieć: Zebra ZPL II TCP 9100 + HTTP :8080 Offline",
-            "• Audio & Security: AudioTrack 6-PCM + Keystore AES-256-GCM"
+            "• UI: Compose BOM 2024.09.00, M3, motyw Obsidian Steel (bez bieli)",
+            "• rdzeń: AGP 9.1.1 • Kotlin 2.4.21 • KSP 2.3.6 • Coroutines 1.10.2",
+            "• AI: Firebase AI Logic (gemini-helium & 3.5-flash-lite, BOM 35.1.0)",
+            "• Vision: CameraX 1.5.0 + ML Kit Barcode 17.3.0 & Text OCR 16.0.1",
+            "• Chmura & Auth: Firestore + Storage <5 MB + CredentialManager 1.5.0",
+            "• Lokalne Bazy: Room 2.7.0 (SyncQueue) + SQLite v7 WAL (GateStore)",
+            "• Sieć/Druk: OkHttp 4.12, Retrofit 2.12, ZPL II TCP 9100, HTTP :8080",
+            "• Audio/Sec: AudioTrack 7-PCM, TTS PL, Keystore AES-256-GCM"
         )
         var sy = 146f
         for (line in stackHighlights) {
@@ -412,24 +412,24 @@ object AuditReportPdfGenerator {
         paint.color = COLOR_PRIMARY
         paint.textSize = 9.5f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        canvas.drawText("Zasady Separacji Odpowiedzialności i Nowe Usprawnienia 2026:", 52f, 508f, paint)
+        canvas.drawText("Po Co Tak Zbudowano System (Izolacja Domen i Ergonomia Hali):", 52f, 508f, paint)
 
         paint.color = COLOR_TEXT_MAIN
-        paint.textSize = 8.0f
+        paint.textSize = 7.9f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         val descs = listOf(
-            "• Izolacja Gate vs Paczki vs T1/MRN: Oddzielne kolekcje Firestore, Room SyncQueue (KSP 2.3.6)",
-            "  SQLite WAL (Gate) oraz wybór modułu wyłącznie na ekranie LoginScreen (zero mieszania tras).",
-            "• Nawigacja & Ergonomia v1.4: Menu startowe Pulpit w Gate (KPI tylko na Pulpicie, <- MENU +",
-            "  BackHandler w podmodułach), ukrywany podczas scrolla nagłówek PACZKI, FlowRow i dotyk >=48dp.",
-            "• Izolacja Wielu Instancji (Xiaomi Dual App): DeviceInstallationIdentity generuje osobne ID",
-            "  z userHandleId i hash katalogu danych — obie instancje na jednym e-mailu meldują się osobno.",
-            "• Stabilny HUD Compose (UltraHdSurface & ShimmerEffects): drawWithCache, wyłączone falowe",
-            "  migotanie tła dla komfortu wzroku operatora i pigułki LIVE 48dp na ~360x640 dp.",
-            "• Wspólny rdzeń sprzętowy: Zebra ZM600 ZPL II, CameraX 720p/1080p + ML Kit, AudioTrack 6-PCM + TTS.",
-            "• Szyfrowana warstwa poświadczeń (CredentialVault + SecureVault): Klucze API i hasła IMAP",
-            "  w sprzętowym Android Keystore AES-256-GCM z całkowitym wykluczeniem z backupu chmurowego.",
-            "• Brak zależności od GitHub OTA / zewnętrznych CDN: Serwer :8080 serwuje lokalne /vendor/*."
+            "• Izolacja Gate vs Paczki vs T1/MRN: Oddzielne kolekcje Firestore, Room SyncQueue (Paczki)",
+            "  i SQLite v7 WAL (gate_operations.db) — awaria lub czyszczenie jednego modułu nie psuje innych.",
+            "• Nawigacja & Ergonomia v1.4: Menu Pulpit w Gate (<- MENU + BackHandler), zwijany nagłówek",
+            "  PACZKI, układy FlowRow oraz pola dotyku >=48 dp do obsługi w rękawicach na małym ekranie.",
+            "• Izolacja Instancji Dual App: DeviceInstallationIdentity tworzy osobne ID z userHandleId",
+            "  i hash katalogu danych — dwa klony aplikacji na jednym koncie raportują się niezależnie.",
+            "• Motyw Obsidian Steel (#0B0E12 + 5 akcentów): ciemny grafit redukuje oślepienie na hali nocą;",
+            "  tokeny termiczne (#F6F6F2 / #101318 / #4B5563) służą wyłącznie do podglądu etykiet Zebra.",
+            "• Wspólny rdzeń sprzętowy: Zebra ZM600 ZPL II, CameraX + ML Kit, AudioTrack 7-PCM + TTS PL.",
+            "• Szyfrowany magazyn poświadczeń (CredentialVault + SecureVault): klucze API i hasła IMAP",
+            "  w Android Keystore AES-256-GCM z pełnym wykluczeniem wrażliwych plików z backupu chmurowego.",
+            "• Zero CDN i brak zewnętrznego OTA: serwer :8080 serwuje lokalne biblioteki z assets/vendor/."
         )
         var dy = 524f
         for (d in descs) {
@@ -676,8 +676,8 @@ object AuditReportPdfGenerator {
             "  zatwierdzenie całości ('CAŁOŚĆ OK') z czytelnym paskiem postępu i wskaźnikami Canvas Ring.",
             "• Elastyczne Separatory & Smart Paste: Parser rozbija wklejone listy po przecinkach, średnikach,",
             "  spacjach, tabulatorach i enterach, wyciągając numery AWB, liczbę colli, wagę oraz sektor.",
-            "• Walidator AWB (AwbValidator): Oczyszcza prefiksy GS1/JJD/0034 oraz rozpoznaje przewoźników:",
-            "  DHL (10 cyfr), FedEx (12/15/20/22 zn.), DPD (14/28 zn.), GLS (11-12 zn.) i InPost (24 cyfry)."
+            "• Walidator AWB (AwbValidator): Oczyszcza spacje/myślniki i rozpoznaje prefiks JJD oraz formaty:",
+            "  DHL (10 cyfr lub JJD + 8–22 cyfr) oraz FedEx (12, 14, 15, 20, 22 cyfry; ogon 12 cyfr z GS1 >=26)."
         )
         var y1 = 152f
         for (l in paczkiLines) {
@@ -696,11 +696,12 @@ object AuditReportPdfGenerator {
         paint.textSize = 8.1f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         val t1Lines = listOf(
-            "• Pełna Separacja Celna: Przesyłki pod procedurą tranzytową T1/MRN (nietypowe, zatrzymania)",
-            "  trafiają do dedykowanej kolekcji Firestore atypical_records, bez zaśmiecania bazy paczek.",
-            "• Generacja Kodów KK-NST: Automatyczne nadawanie wewnętrznych kodów śledzenia KK-NST z obsługą",
-            "  grupowania w partie, śledzeniem numerów MRN oraz szybkim wydrukiem etykiety na Zebrze ZM600.",
-            "• Wycofanie lub Zwolnienie do Obrotu: Możliwość archiwizacji i eksportu zestawień procedur T1."
+            "• Po co separacja: przesyłki tranzytowe T1/MRN (zatrzymania, nietypowe) nie zaśmiecają zwykłych",
+            "  list Paczek i trafiają do osobnej kolekcji Firestore atypical_records + lokalnego pliku JSON/XML.",
+            "• Jak działa grupowanie: documentGroupId spina kolejne sztuki partii (packageIndex/packageTotal),",
+            "  przechowuje numer MRN/T1, stronę przewoźnika (carrierSide), notatki, zdjęcie i autora (createdBy).",
+            "• Wykorzystanie w pracy: szybki wydruk etykiety KK-NST na Zebrze ZM600 oraz archiwizacja/zwolnienie.",
+            "• Bezpieczny tracking URL: linki DHL/FedEx kodują AWB przez UTF-8 percent-encoding (runCatching)."
         )
         var y2 = 400f
         for (l in t1Lines) {
@@ -708,28 +709,28 @@ object AuditReportPdfGenerator {
             y2 += 17f
         }
 
-        // Tabela formatow kurierskich
+        // Tabela formatow faktycznie walidowanych w kodzie
         paint.color = COLOR_PRIMARY
         paint.textSize = 9.5f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        canvas.drawText("Tabela: Obsługiwane Formaty AWB w Modułach Paczki & Import:", 40f, 582f, paint)
+        canvas.drawText("Tabela: Faktycznie Walidowane Formaty i Prefiksy w AwbValidator.kt:", 40f, 582f, paint)
 
         val tableY = 595f
         paint.color = COLOR_CARD_BG
         canvas.drawRect(40f, tableY, 555f, tableY + 20f, paint)
         paint.color = COLOR_PRIMARY
         paint.textSize = 7.8f
-        canvas.drawText("PRZEWOŹNIK", 48f, tableY + 13f, paint)
-        canvas.drawText("DŁUGOŚĆ / WZORZEC", 195f, tableY + 13f, paint)
-        canvas.drawText("WALIDACJA", 335f, tableY + 13f, paint)
-        canvas.drawText("STATUS", 465f, tableY + 13f, paint)
+        canvas.drawText("TYP / PRZEWOŹNIK", 48f, tableY + 13f, paint)
+        canvas.drawText("DŁUGOŚĆ / PREFIKS", 185f, tableY + 13f, paint)
+        canvas.drawText("JAK DZIAŁA WALIDACJA", 325f, tableY + 13f, paint)
+        canvas.drawText("STATUS", 475f, tableY + 13f, paint)
 
         val formats = listOf(
-            listOf("DHL Express / Parcel", "10 cyfr (strip JJD/00)", "Mod 7 + Regex Strict", "AKTYWNY"),
-            listOf("FedEx Ground / Express", "12, 15, 20, 22 cyfr", "Mod 11 Check + Score", "AKTYWNY"),
-            listOf("DPD Classic / Intl", "14 lub 28 znaków", "Mod 10 + Weight Spec", "AKTYWNY"),
-            listOf("GLS / InPost", "11-12 cyfr / 24 cyfry", "3-1-3-1 / GS1 EAN-128", "AKTYWNY"),
-            listOf("E-Brama (Gate CFS)", "Unikalny kod jednostki", "Skaner 1D/2D + Baza", "AKTYWNY")
+            listOf("DHL (10 cyfr)", "Dokładnie 10 cyfr", "cleanAwb + score 92 (Regex + fuzzy)", "W KODZIE"),
+            listOf("DHL (prefiks JJD)", "JJD + 8..22 cyfr (11..25)", "jjdRegex (IGNORE_CASE), strip spacji", "W KODZIE"),
+            listOf("FedEx Tracking", "12, 14, 15, 20, 22 cyfry", "tylko cyfry + score 88 (OCR/GS1)", "W KODZIE"),
+            listOf("GS1 / długi kod 1D", ">= 26 cyfr (np. 32–34)", "wycina ogon 12 cyfr jeśli pasuje FedEx", "W KODZIE"),
+            listOf("Inne / E-Brama Gate", "8..26 znaków / kod jednostki", "UNKNOWN lub weryfikacja w gate_units", "W KODZIE")
         )
         var rY = tableY + 20f
         for (i in formats.indices) {
@@ -739,11 +740,11 @@ object AuditReportPdfGenerator {
             paint.color = COLOR_TEXT_MAIN
             paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
             canvas.drawText(row[0], 48f, rY + 13f, paint)
-            canvas.drawText(row[1], 195f, rY + 13f, paint)
-            canvas.drawText(row[2], 335f, rY + 13f, paint)
+            canvas.drawText(row[1], 185f, rY + 13f, paint)
+            canvas.drawText(row[2], 325f, rY + 13f, paint)
             paint.color = COLOR_SUCCESS
             paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-            canvas.drawText(row[3], 465f, rY + 13f, paint)
+            canvas.drawText(row[3], 475f, rY + 13f, paint)
             rY += 20f
         }
 

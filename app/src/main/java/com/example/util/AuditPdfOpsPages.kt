@@ -57,11 +57,11 @@ internal object AuditPdfOpsPages {
         paint.textSize = 8.1f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         val scLines = listOf(
-            "• Silnik: Google CameraX ResolutionSelector (720p / 1080p HD) + ML Kit Barcode (<45 ms).",
+            "• Silnik: CameraX 1.5.0 ResolutionSelector (720p / 1080p) + ML Kit Barcode 17.3.0 & Text 16.0.1.",
             "• Formaty: Code 128, Code 39, EAN-13, EAN-8, QR Code, Data Matrix, PDF417, ITF.",
-            "• Ergonomia skanera v1.4: pojedynczy / ciągły tryb, ujednolicony odstęp 1–5s (bez duplikatu),",
-            "  rememberUpdatedState w analizatorze klatek, latarka LED i cichy celownik HUD bez migotania.",
-            "• Gate E-Brama bez AI Foto: szybka weryfikacja kodów 1D/2D bez narzutu analizy obrazu."
+            "• Ergonomia i cooldown: tryb single = 2500 ms, ciągły >= 500 ms (blokada duplikatu jednej etykiety),",
+            "  latarka LED, cichy celownik HUD bez migotania i rememberUpdatedState w analizatorze klatek.",
+            "• Pre-processing OCR (OcrImageEnhancer): skala bez OOM, grayscale (sat=0) + kontrast 1.32f."
         )
         var y1 = 150f
         for (l in scLines) {
@@ -109,14 +109,14 @@ internal object AuditPdfOpsPages {
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         val aiLines = listOf(
             "• Firebase AI Logic SDK: Główny model gemini-helium (ThinkingLevel.LOW, Schema.array(",
-            "  Schema.obj), maxOutputTokens=8192, auto-retry HIGH przy błędach/niskiej pewności).",
-            "• Automatyczny Fallback Modelowy: Przy błędach 429/503/504/timeout przełącza",
-            "  na gemini-3.5-flash-lite (ThinkingLevel.MINIMAL, 35 s), bez retry na błędach 400/403.",
-            "• Kompresja & Manifesty: max 1600 px, JPEG 0.82 (<7 MB) i nakładkowe paski dla",
-            "  wysokich tabel (height/width > 2.2), bez przestarzałych temperature/top_p/top_k.",
+            "  Schema.obj), timeout primary 25 s; auto-retry HIGH z timeoutem 30 s przy słabej pewności).",
+            "• Automatyczny Fallback Modelowy: Przy timeout/503/504 przełącza na gemini-3.5-flash-lite",
+            "  (ThinkingLevel.MINIMAL, timeout 30 s). Przy HTTP 429 włącza cooldown 60 s bez fallbacku.",
+            "• Kompresja & Manifesty: MAX_OCR_IMAGE_EDGE = 1600 px, MAX_INLINE_IMAGE_BYTES = 7 MB,",
+            "  wysokie manifesty cięte do maks. 3 nakładkowych pasków (MAX_MANIFEST_STRIPS = 3).",
             "• Firebase App Check (Debug/reCAPTCHA): Synchroniczny zapis tokena debugowego (.commit()).",
-            "• RODO OpenAI Vision Opt-In + Uczciwy Confidence: Wysyłka do OpenAI wyłączona domyślnie,",
-            "  a parser blokuje niepewne odczyty statusem WYMAGA POTWIERDZENIA (DO POTW.)."
+            "• Po co hybryda: szybkie kody działają offline w ML Kit, a tabele/etykiety wymagają kontekstu AI;",
+            "  niepewne odczyty są oznaczane jako WYMAGA POTWIERDZENIA (DO POTW.)."
         )
         var ay = 528f
         for (l in aiLines) {
@@ -129,14 +129,14 @@ internal object AuditPdfOpsPages {
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
         canvas.drawText("BUDŻET CZASOWY I ODPORNOŚĆ PIPELINE'U FIREBASE AI LOGIC:", 52f, 704f, paint)
         val stages = listOf(
-            Triple("1. Primary Stream (25s)", 145f, COLOR_ACCENT),
-            Triple("2. Fallback 3.5-Flash-Lite (35s)", 175f, COLOR_SUCCESS),
-            Triple("3. REST AIza/AQ. (60s)", 125f, COLOR_PURPLE)
+            Triple("1. Primary Helium (25s)", 142f, COLOR_ACCENT),
+            Triple("2. Retry HIGH / Fallback (30s)", 172f, COLOR_SUCCESS),
+            Triple("3. Cooldown HTTP 429 (60s)", 152f, COLOR_PURPLE)
         )
         var sx = 52f
         for (st in stages) {
             drawBadge(canvas, sx, 718f, st.second, 20f, st.first, COLOR_ACCENT_LIGHT, st.third)
-            sx += st.second + 14f
+            sx += st.second + 12f
         }
 
         doc.finishPage(page)
@@ -169,16 +169,15 @@ internal object AuditPdfOpsPages {
         paint.textSize = 8.1f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         val audioLines = listOf(
-            "• Studyjna Synteza 6-Waveform AudioTrack PCM (44.1 kHz): Zserializowany pojedynczy slot",
-            "  odtwarzania (zero wyczerpania miksera), wstępny pre-warm buforów IO, miękka saturacja tanh",
-            "  oraz płynne obwiednie cosinusowe bez trzasków i opóźnień I/O:",
-            "  - SUKCES / SYNC / COMPLETE: harmoniczne akordy z nakładającym się wybrzmieniem.",
-            "  - TAP (playBeepTap): subtelny impuls dotykowy zsynchronizowany z haptyką interfejsu.",
-            "  - DUPLIKAT / OSTRZEŻENIE / BŁĄD: dwuton ostrzegawczy lub niski alarm z mocną wibracją.",
+            "• Synteza 7-Waveform AudioTrack PCM (44.1 kHz): Zserializowany pojedynczy slot odtwarzania,",
+            "  pre-warm buforów, miękka saturacja tanh i płynne obwiednie cosinusowe (bez trzasków):",
+            "  - SUCCESS / STEP / COMPLETE / SYNC: rozróżnialne akordy postępu i synchronizacji.",
+            "  - TAP (playBeepTap): krótki impuls dotykowy zsynchronizowany z haptyką interfejsu.",
+            "  - DUPLICATE / ERROR: dwuton ostrzegawczy lub niski alarm z mocną wibracją w hałasie hali.",
             "• Ujednolicony Polski Syntezator Mowy (TextToSpeech): Czyta destynacje ('PATON', 'B25',",
             "  'ZOSTAJE'), postęp załadunku ('Załadowano 3 z 5') oraz komunikaty błędów rampy.",
-            "• Świadome Usunięcie Nasłuchu STT (RECORD_AUDIO): Brak uprawnienia mikrofonu eliminuje",
-            "  fałszywe komendy w głośnym środowisku przeładunkowym i wzmacnia zgodność z RODO/Play."
+            "• Świadomy brak mikrofonu (RECORD_AUDIO): eliminuje błędne komendy na głośnej hali i upraszcza",
+            "  zgodność z Google Play Policy; opcjonalny MediaPlayer odtwarza cache OpenAI TTS."
         )
         var y1 = 152f
         for (l in audioLines) {
@@ -191,17 +190,17 @@ internal object AuditPdfOpsPages {
         paint.color = COLOR_PRIMARY
         paint.textSize = 9.5f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        canvas.drawText("6.2. Automatyzacja Poczty Operacyjnej (IMAP SSL 993 & SMTPS 465)", 52f, 415f, paint)
+        canvas.drawText("6.2. Automatyzacja Poczty Operacyjnej (IMAP STARTTLS 143 / SSL 993)", 52f, 415f, paint)
 
         paint.color = COLOR_TEXT_MAIN
         paint.textSize = 8.1f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         val mailLines = listOf(
-            "• Odbiór Awizacji IMAP (ImapService): Połączenie SSL/TLS na porcie 993 (Gmail, Outlook, Onet/WP),",
-            "  filtrowanie po temacie, treści i załącznikach z automatycznym parsowaniem list AWB do bufora.",
-            "• Wysyłka Raportów Dobowych i Audytów PDF: Załączniki CSV (UTF-8 z BOM dla MS Excel) oraz",
-            "  natywne raporty PDF przesyłane bezpośrednio z aplikacji lub lokalnego serwera.",
-            "• Ochrona Danych Logowania: Hasła aplikacji IMAP są szyfrowane w Android Keystore (SecureVault)",
+            "• Odbiór Awizacji IMAP (ImapMailService): port 143 wymaga powitania * OK i upgradu STARTTLS",
+            "  (odrzucenie = wyjątek), pozostałe porty (np. 993) używają bezpośredniego SSLSocket; timeout 15 s.",
+            "• Wspólny eksport CSV (WarehouseFormatters.escapeCsvCell): UTF-8 z BOM dla MS Excel,",
+            "  separator ';', spłaszczanie enterów i neutralizacja formuł (=,+,-,@,tab z zachowaniem liczb).",
+            "• Ochrona poświadczeń: hasła aplikacji IMAP są szyfrowane w Android Keystore (SecureVault)",
             "  i całkowicie wykluczone z raportów diagnostycznych oraz eksportu konfiguracji."
         )
         var y2 = 435f
@@ -253,13 +252,13 @@ internal object AuditPdfOpsPages {
         paint.textSize = 8.1f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         val dbLines = listOf(
-            "• GateStore (SQLiteOpenHelper w trybie WAL): Relacyjna baza operacji kontenerowych z indeksami",
-            "  na kodach jednostek oraz tabelą gate_outbox zapewniającą atomowość offline.",
-            "• Paczki (Room SyncQueueDatabase + FirestoreRepository): Trwała kolejka SyncQueueDao z retry/",
-            "  backoff oraz deterministyczny PackageOfflineSnapshotMerger chroniący niezsynchronizowane zmiany.",
+            "• GateStore (SQLiteOpenHelper v7, gate_operations.db, WAL): Relacyjna baza operacji Gate",
+            "  z tabelą gate_outbox zapewniającą atomowość zapisów offline (niezależna od bazy Paczek).",
+            "• Paczki (Room 2.7.0 SyncQueueDatabase + FirestoreRepository): kolejka SyncQueueDao z retry/",
+            "  backoff oraz deterministyczny PackageOfflineSnapshotMerger chroniący lokalne zmiany.",
             "• AtypicalRepository: Izolowana kolekcja atypical_records dla zgłoszeń celnych T1/MRN.",
-            "• Ochrona przed kolizjami: Weryfikacja duplikatów AWB i E-Bramy oraz równoległe scalanie",
-            "  zdalnych zmian pod Mutex w kolejności bezpiecznej dla relacji dostawa -> jednostka -> wydanie."
+            "• Po co dwie bazy: oddzielenie operacji kontenerowych Gate od Paczek i T1 upraszcza migracje,",
+            "  zapobiega blokadom współbieżnym i chroni dane podczas czyszczenia pojedynczego modułu."
         )
         var y1 = 152f
         for (l in dbLines) {
@@ -272,19 +271,21 @@ internal object AuditPdfOpsPages {
         paint.color = COLOR_PRIMARY
         paint.textSize = 9.2f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        canvas.drawText("SCHEMAT KLUCZOWYCH MODELI DANYCH (KOTLIN DATA CLASSES):", 52f, 360f, paint)
+        canvas.drawText("KLUCZOWE MODELE DANYCH (ZWERYFIKOWANE POLA Z KODU):", 52f, 360f, paint)
 
         paint.color = COLOR_TEXT_MAIN
-        paint.textSize = 7.3f
+        paint.textSize = 6.9f
         paint.typeface = Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL)
         val schema = listOf(
-            "data class PackageModel(id, awb, colli, weight, scanned, status, dest, dateIn, dateOut, source)",
-            "data class GateDelivery(id, refCode, mode /* EXPORT|IMPORT */, fileRef, hbl, shipper, alley,",
-            "                        totalWeightKg, hasAdr, adrUn, cirStatus, createdBy, updatedAt)",
-            "data class GateUnit(id, deliveryId, barcode, unitType, weightKg, alley, sealNo, state, updatedAt)",
-            "data class GateDispatch(id, deliveryId, dispatchRef, trailerNo, containerNo, sealNo, ramp,",
-            "                        totalWeightKg, completedAt, reopenedCount, updatedAt)",
-            "data class AtypicalRecord(id, groupCode /* KK-NST */, trackingNo, mrn, notes, createdAt)"
+            "PackageModel(id, awb, colli, weight, scanned, status, dest, dateIn, historyTime,",
+            "             source, colliSource, weightSource)",
+            "GateDelivery(id, reference, kind, supplier, plannedUnits, grossWeightKg, alley,",
+            "             bookingRef, fileHbl, adrUnCode, adrClass, cirStatus, sealNumbers, updatedAt)",
+            "GateUnit(id, deliveryId, externalCode, unitType, L*W*H cm, state, dispatchId,",
+            "         packageCount, grossWeightKg, location, sealNumber, createdBy, updatedAt)",
+            "GateDispatch(id, reference, vehicle, carrier, unitCount, loadedCount, ramp, completedAt)",
+            "AtypicalRecord(id, documentGroupId, documentNumber, documentType, carrierSide,",
+            "               packageIndex, packageTotal, status, notes, photoUri, createdAt, createdBy)"
         )
         var sy = 382f
         for (l in schema) {
@@ -346,13 +347,13 @@ internal object AuditPdfOpsPages {
         paint.textSize = 8.1f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         val httpLines = listOf(
-            "• Demon gniazdowy ServerSocket HTTP/1.1 na porcie 8080 (LocalWebServer.kt) obsługujący równolegle",
-            "  przeglądarki dyspozytorów (Chrome/Edge) w sieci Wi-Fi magazynu oraz lokalny WebView w aplikacji.",
-            "• 100% Zasoby Offline (/vendor/*): Tailwind CSS, Lucide Icons, Chart.js, JsBarcode oraz fonty",
-            "  Plus Jakarta Sans i JetBrains Mono serwowane są z lokalnego katalogu assets/vendor (zero CDN).",
-            "• Pełne wsparcie UTF-8 (np. polskie znaki w żądaniach POST /api/bulk_update) i nagłówki CORS.",
-            "• Dynamiczny Audyt PDF (/audyt.pdf): Endpoint generuje i strumieniuje zawsze bieżącą,",
-            "  18-stronicową wersję raportu technicznego bezpośrednio do przeglądarki lub do pobrania."
+            "• Demon gniazdowy ServerSocket HTTP/1.1 na porcie 8080 (LocalWebServer.kt) obsługuje panele",
+            "  dyspozytorów w sieci Wi-Fi magazynu oraz osadzony WebView na telefonie (127.0.0.1).",
+            "• 100% zasoby offline (/vendor/*): Chart.js 4.4.4, JsBarcode 3.11.5, Lucide 1.79.0, lokalny",
+            "  Tailwind i lokalne fonty z assets/vendor/ — zero połączeń CDN, pełna praca bez internetu.",
+            "• Bezpieczeństwo endpointów: wyjątki bez tokena to wyłącznie /api/status oraz /vendor/*.",
+            "• Dynamiczny Audyt PDF (/audyt.pdf, /api/audyt.pdf, /audit.pdf): strumieniuje bieżący raport",
+            "  18-stronicowy prosto do przeglądarki lub do pobrania na dyspozytornię PC."
         )
         var y1 = 152f
         for (l in httpLines) {
@@ -365,43 +366,45 @@ internal object AuditPdfOpsPages {
         paint.color = COLOR_PRIMARY
         paint.textSize = 9.5f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        canvas.drawText("Specyfikacja Punktów Końcowych REST API Control Tower:", 52f, 360f, paint)
+        canvas.drawText("Pełna Mapa Punktów Końcowych REST API (LocalWebServer.kt):", 52f, 360f, paint)
 
         val eps = listOf(
-            Triple("GET /", "Pulpit dyspozytora HTML5 (admin_panel.html)", "200 OK"),
-            Triple("GET /api/packages", "Lista JSON przesyłek + statystyki sektorów", "200 OK"),
-            Triple("GET /api/logs", "Chronologiczny dziennik audytu operacyjnego", "200 OK"),
-            Triple("POST /api/bulk_update", "Masowa zmiana statusów i sektorów z poziomu PC", "200 OK"),
-            Triple("POST /api/add /delete", "Dodawanie i usuwanie pozycji przez dyspozytora", "200 OK"),
-            Triple("GET /vendor/*", "Lokalne paczki JS i fonty (.js, .ttf)", "200 OK"),
-            Triple("GET /audyt.pdf", "Aktualny 18-stronicowy Master Audyt PDF", "200 OK")
+            Triple("GET / & /api/status", "Panel admin_panel.html oraz health-check (bez tokena)", "200 OK"),
+            Triple("GET /api/packages, /logs", "Lista przesyłek + dziennik operacyjny magazynu", "TOKEN"),
+            Triple("GET /api/gate/state, /photo", "Stan Gate CFS, zdjęcia dowodów oraz /export.csv", "TOKEN"),
+            Triple("GET /api/t1", "Odczyt izolowanego rejestru celnego T1 / MRN", "TOKEN"),
+            Triple("POST /api/add, /bulk_add", "Pojedyncze i zbiorcze dodawanie przesyłek z PC", "TOKEN"),
+            Triple("POST /api/update_status, /bulk_*", "Zmiana statusu/sektora oraz delete / bulk_delete", "TOKEN"),
+            Triple("POST /api/gate/action, /t1/action", "Akcje Gate CFS i rejestru T1/MRN (walidacja po str. Androida)", "TOKEN"),
+            Triple("GET /vendor/* & /audyt.pdf", "Lokalne biblioteki JS/fonty + bieżący 18-str. PDF", "200 OK")
         )
-        var epy = 384f
+        var epy = 382f
         for (ep in eps) {
             paint.color = COLOR_ACCENT
-            paint.textSize = 7.8f
+            paint.textSize = 7.3f
             paint.typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
             canvas.drawText(ep.first, 52f, epy, paint)
             paint.color = COLOR_TEXT_MAIN
             paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
-            canvas.drawText(ep.second, 210f, epy, paint)
+            canvas.drawText(ep.second, 224f, epy, paint)
             paint.color = COLOR_SUCCESS
             paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
             canvas.drawText(ep.third, 495f, epy, paint)
-            epy += 24f
+            epy += 22.5f
         }
 
         val boxSec = RectF(40f, 590f, 555f, 775f)
         drawCard(canvas, boxSec, Color.rgb(248, 250, 252), COLOR_SUCCESS)
         paint.color = COLOR_PRIMARY
         paint.textSize = 9.5f
-        canvas.drawText("Utwardzenie WebView & Mostka JS (WebAppBridge):", 52f, 610f, paint)
+        canvas.drawText("Utwardzenie WebView, XSS i Eksportów CSV (stan 21.12.2026):", 52f, 610f, paint)
         paint.color = COLOR_TEXT_MAIN
-        paint.textSize = 8.1f
+        paint.textSize = 8.0f
         paint.typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         canvas.drawText("• Wyłączone allowFileAccess i allowUniversalAccessFromFileURLs — brak dostępu do plików systemu.", 52f, 632f, paint)
         canvas.drawText("• Blokada nawigacji do obcych domen — WebView otwiera wyłącznie lokalny loopback 127.0.0.1.", 52f, 650f, paint)
-        canvas.drawText("• Sanityzacja XSS (escapeHtml) po stronie panelu HTML oraz bezpieczny eksport CSV z BOM.", 52f, 668f, paint)
+        canvas.drawText("• Pełny escaping HTML (tabela protokołu, trace, galeria zdjęć, statusy T1) + null-guard.", 52f, 668f, paint)
+        canvas.drawText("• Wszystkie eksporty CSV (Paczki, Gate, Web) używają escapeCsvCell (BOM + ochrona formuł).", 52f, 686f, paint)
 
         doc.finishPage(page)
     }
@@ -512,13 +515,13 @@ internal object AuditPdfOpsPages {
         val secLines = listOf(
             "• Android Keystore AES-256-GCM (CredentialVault + SecureVault): Klucze Gemini, OpenAI i IMAP",
             "  są synchronizowane w sprzętowym schowku, a starsze wpisy plaintext zostają usunięte.",
-            "• Pełne Wykluczenie z Kopii Zapasowych: Plik dta_secure_vault.xml oraz starsze magazyny są",
-            "  wykluczone w backup_rules.xml i data_extraction_rules.xml (ochrona przed eksportem do chmury).",
-            "• Zero Wycieku w Raportach Diagnostycznych: Raporty systemowe i logi maskują wszelkie sekrety",
-            "  (brak nawet prefiksów kluczy API w raportach tekstowych i eksportach ustawień).",
-            "• Zero-Trust Firestore & Storage Rules: Uwierzytelnienie Google Sign-In, ochrona /admins/{uid},",
-            "  kontrola własności createdBy/updatedBy i limity zdjęć (<5 MB) zweryfikowane w emulatorze (9/9).",
-            "• Auto Token-Refresh: Przy PERMISSION_DENIED aplikacja odświeża token ID i ponawia bezpiecznie."
+            "• Pełne Wykluczenie z Backupu (backup_rules.xml + data_extraction_rules.xml, 21.12.2026):",
+            "  dta_secure_vault.xml, kapi_secure_credentials.xml, kapi_credentials_vault.json, ustawienia,",
+            "  paczki, kapi_t1_register_v4.xml oraz bazy gate_operations.db i firestore_sync_queue.db (-wal/-shm).",
+            "• Higiena Raportów i CSV: brak sekretów w logach/raportach; escapeCsvCell blokuje formula",
+            "  injection w Excelu, a buildCarrierTrackingUrl koduje AWB w URL przez UTF-8 percent-encoding.",
+            "• Zero-Trust Firestore & Storage Rules: Google Sign-In, /admins/{uid}, limity zdjęć (<5 MB);",
+            "  auto-refresh tokena przy PERMISSION_DENIED oraz neutralne komunikaty administracyjne."
         )
         var y1 = 152f
         for (l in secLines) {
