@@ -80,12 +80,11 @@ import com.example.ui.theme.SurfaceInput
 import com.example.ui.theme.SurfaceVariantDark
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
+import com.example.ui.theme.ThermalInkBlack
+import com.example.ui.theme.ThermalInkMuted
+import com.example.ui.theme.ThermalPaperWhite
 import com.example.ui.theme.kapiSwitchColors
 import java.util.Locale
-
-val ThermalPaperWhite = Color(0xFFF6F6F2)
-val ThermalInkBlack = Color(0xFF101318)
-val ThermalInkMuted = Color(0xFF4B5563)
 
 data class LabelSizePreset(
     val title: String,

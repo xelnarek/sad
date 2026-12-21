@@ -184,18 +184,46 @@ internal object AppViewModelReportHelpers {
             AwbValidator.sanitizePackageForFirestore(rawModel)?.let { newHist.add(it) }
         }
 
-        return ParsedBackupPayload(newIn, hasHistoryArray, newHist)
+        val dedupedHistMap = LinkedHashMap<String, PackageModel>()
+        newHist.forEach { pkg ->
+            val key = pkg.id.ifBlank { pkg.awb }
+            if (key.isNotBlank()) dedupedHistMap[key] = pkg.copy(id = key)
+        }
+        val dedupedInMap = LinkedHashMap<String, PackageModel>()
+        newIn.forEach { pkg ->
+            val key = pkg.id.ifBlank { pkg.awb }
+            if (key.isNotBlank() && !dedupedHistMap.containsKey(key)) {
+                dedupedInMap[key] = pkg.copy(id = key)
+            }
+        }
+
+        return ParsedBackupPayload(
+            inbound = dedupedInMap.values.toList(),
+            hasHistoryArray = hasHistoryArray,
+            history = dedupedHistMap.values.toList()
+        )
     }
 
     fun buildCsvContent(inbound: List<PackageModel>, history: List<PackageModel>): String {
-        val combined = (inbound + history).distinctBy { it.id }
+        val combined = (history + inbound).distinctBy { it.id }
         val sb = StringBuilder()
+        sb.append(WarehouseFormatters.CSV_UTF8_BOM)
         sb.append("AWB;KURIER;COLLI;WAGA_KG;STATUS;SEKTOR;DATA;CZAS\n")
         combined.forEach { p ->
             val carrier = WarehouseFormatters.normalizeCarrier(awb = p.awb)
             val colli = p.colli ?: 1
             val weightStr = p.weight?.let { String.format(Locale.US, "%.2f", it) } ?: ""
-            sb.append("${p.awb};$carrier;$colli;$weightStr;${p.status};${p.dest};${p.dateIn};${p.historyTime ?: ""}\n")
+            val row = listOf(
+                p.awb,
+                carrier,
+                colli.toString(),
+                weightStr,
+                p.status,
+                p.dest,
+                p.dateIn,
+                p.historyTime ?: ""
+            ).joinToString(";") { WarehouseFormatters.escapeCsvCell(it) }
+            sb.append(row).append('\n')
         }
         return sb.toString()
     }
@@ -216,14 +244,14 @@ internal object AppViewModelReportHelpers {
     ): String {
         val sb = StringBuilder()
         sb.appendLine("=========================================================================")
-        sb.appendLine("   KAPIKLUSKA ARCHITECTURE & SOURCE CODE MANIFEST - DECRYPTED FOR PIOTR")
+        sb.appendLine("   KAPIKLUSKA ARCHITECTURE & MANIFEST - RAPORT ADMINISTRATORA")
         sb.appendLine("   Wygenerowano: $dateStr $timeStr")
-        sb.appendLine("   Operator / Admin: $activeUser (Administrator Piotr - Dostęp Odblokowany)")
+        sb.appendLine("   Operator / Admin: $activeUser (Dostęp Administratora Odblokowany)")
         sb.appendLine("=========================================================================\n")
 
         sb.appendLine("--- 1. INFORMACJE ARCHITEKTONICZNE I KONFIGURACJA APLIKACJI ---")
-        sb.appendLine("Nazwa Aplikacji: KapiKluska Warehouse Manager")
-        sb.appendLine("Pakiet Główny Namespace: com.example")
+        sb.appendLine("Nazwa Aplikacji: KapiKluska")
+        sb.appendLine("Pakiet Główny Namespace: com.aistudio.kapikluska.kf5f")
         sb.appendLine("Application ID: ${BuildConfig.APPLICATION_ID}")
         sb.appendLine("Stan Chmury Firestore: ${if (isCloudOnline) "ONLINE (Połączono z bazą)" else "OFFLINE (Tryb Lokalny)"}")
         sb.appendLine("Liczba Aktywnych Skanerów: $activeUsersCount")
@@ -232,13 +260,13 @@ internal object AppViewModelReportHelpers {
         sb.appendLine("Tryb Głosu TTS: ${voiceMode.uppercase()} ($ttsMode)")
         sb.appendLine()
 
-        sb.appendLine("--- 2. OPIS ARCHITEKTURY KODU APKI (KOD DEWELOPERSKI I MODUŁY) ---")
+        sb.appendLine("--- 2. OPIS ARCHITEKTURY KODU APKI (MODUŁY APLIKACJI) ---")
         sb.appendLine("[MODULE 1] MainActivity.kt -> Główny kontener Android, viewport Jetpack Compose, obsługa kamery i nawigacji tabów.")
         sb.appendLine("[MODULE 2] AppViewModel.kt -> ViewModel stanu aplikacji, silnik synchronizacji Firestore, transakcje statusów OCZEKIWANIE -> ZOSTAJE -> WYDANE, synteza TTS PL.")
         sb.appendLine("[MODULE 3] ScanTab.kt -> Skaner barwnych sektorów (Wydania: PATON/B25/B10/WC, Przyjęcie: ZOSTAJE, Oczekiwanie: Stan Wirtualny), wsparcie skanera wizyjnego MLKit z podglądem na żywo.")
-        sb.appendLine("[MODULE 4] DatabaseTab.kt -> Baza danych z filtrami sektorów i statusów OCZEKIWANIE / ZOSTAJE, wyszukiwarka AWB, szybka zmiana statusu i usuwanie dla Admina Piotra.")
+        sb.appendLine("[MODULE 4] DatabaseTab.kt -> Baza danych z filtrami sektorów i statusów OCZEKIWANIE / ZOSTAJE, wyszukiwarka AWB, szybka zmiana statusu i usuwanie dla administratora.")
         sb.appendLine("[MODULE 5] ImportTab.kt -> Smart Paste 3-kolumnowy, skaner OCR z kamery (Gemini/MLKit), bufor staging i masowe przypisywanie sektorów.")
-        sb.appendLine("[MODULE 6] SummaryTab.kt -> Panel wskaźników KPI, diagnostyka systemu, zapis i odczyt kopii JSON, Odszyfrowanie i Kopiowanie Kodu dla Admina Piotra.")
+        sb.appendLine("[MODULE 6] SummaryTab.kt -> Panel wskaźników KPI, diagnostyka systemu, zapis i odczyt kopii JSON oraz eksport manifestu dla administratora.")
         sb.appendLine("[MODULE 7] FirestoreRepository.kt -> Repozytorium chmury Google Firestore, kolejkowanie zdarzeń audytowych i synchronizacja stanu offline.")
         sb.appendLine()
 

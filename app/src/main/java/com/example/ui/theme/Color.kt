@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 
 // Obsidian Steel Design System (60/30/10, WCAG AA):
-// Strictly flat dark graphite hierarchy — zero white cards, zero gradients, zero glow, zero shadows.
+// Dimensional dark graphite hierarchy with subtle top-edge specular border and vertical surface depth — zero white cards, zero neon glow.
 // Compose alpha format is 0xAARRGGBB (alpha first).
 
 // --- Canonical Obsidian Steel Tokens ---
@@ -45,8 +45,9 @@ val SteelInfo = Color(0xFF6B9EC8)
 val SteelInfoSoft = Color(0x1F6B9EC8)
 
 // Dedicated thermal label paper exception (Zebra 100x150mm preview & barcode ONLY)
-val ThermalPaperWhite = Color(0xFFFFFFFF)
-val ThermalInkBlack = Color(0xFF000000)
+val ThermalPaperWhite = Color(0xFFF6F6F2)
+val ThermalInkBlack = Color(0xFF101318)
+val ThermalInkMuted = Color(0xFF4B5563)
 
 // --- Layer 1: Workspace Canvas ---
 val DarkBackground = SteelCanvas

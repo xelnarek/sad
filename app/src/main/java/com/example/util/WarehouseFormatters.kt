@@ -88,4 +88,46 @@ object WarehouseFormatters {
             val trimmed = value.orEmpty().trim()
             trimmed.isNotEmpty() && DEMO_TOKEN_REGEX.containsMatchIn(trimmed)
         }
+
+    const val CSV_UTF8_BOM = "\uFEFF"
+
+    private val PURE_NUMBER_REGEX = Regex("^-?\\d+([.,]\\d+)?$")
+
+    /**
+     * Bezpieczne formatowanie komórki CSV (separator ';'):
+     * - normalizuje znaki nowej linii,
+     * - neutralizuje potencjalne formuły arkusza (=, +, -, @, TAB), pozostawiając czyste liczby ujemne,
+     * - cytuje komórkę, gdy zawiera separator, cudzysłów lub skrajne spacje.
+     */
+    fun escapeCsvCell(raw: String): String {
+        val normalized = raw.replace("\r\n", " ").replace('\n', ' ').replace('\r', ' ')
+        val startsWithFormula = normalized.isNotEmpty() && normalized[0] in charArrayOf('=', '+', '-', '@', '\t')
+        val neutralized = if (startsWithFormula && !PURE_NUMBER_REGEX.matches(normalized.trim())) {
+            "'$normalized"
+        } else {
+            normalized
+        }
+        val needsQuoting = neutralized.contains(';') ||
+            neutralized.contains(',') ||
+            neutralized.contains('"') ||
+            neutralized.startsWith(' ') ||
+            neutralized.endsWith(' ')
+        return if (needsQuoting) {
+            "\"${neutralized.replace("\"", "\"\"")}\""
+        } else {
+            neutralized
+        }
+    }
+
+    /**
+     * Buduje bezpieczny, zakodowany adres śledzenia przesyłki dla FedEx lub DHL.
+     */
+    fun buildCarrierTrackingUrl(carrier: String, awb: String): String {
+        val encoded = java.net.URLEncoder.encode(awb.trim(), Charsets.UTF_8.name()).replace("+", "%20")
+        return when (carrier.trim().uppercase(Locale.ROOT)) {
+            CARRIER_FEDEX -> "https://www.fedex.com/fedextrack/?trknbr=$encoded"
+            CARRIER_DHL -> "https://www.dhl.com/pl-pl/home/tracking.html?tracking-id=$encoded"
+            else -> "https://www.google.com/search?q=$encoded"
+        }
+    }
 }

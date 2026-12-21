@@ -3587,10 +3587,10 @@
       const rowsHtml = targetList.map((p, idx) => `
         <tr>
           <td class="p-2.5 border-r border-slate-300 font-mono text-xs sm:text-sm">${idx + 1}</td>
-          <td class="p-2.5 border-r border-slate-300 font-mono font-bold text-xs sm:text-sm text-slate-900">${p.awb || p.id}</td>
-          <td class="p-2.5 border-r border-slate-300 font-semibold text-xs sm:text-sm">${p.dest || 'PATON'}</td>
-          <td class="p-2.5 border-r border-slate-300 font-mono text-xs sm:text-sm">${p.colli || 1}</td>
-          <td class="p-2.5 font-mono text-xs sm:text-sm">${p.weight ? Number(p.weight).toString() + ' kg' : '--'}</td>
+          <td class="p-2.5 border-r border-slate-300 font-mono font-bold text-xs sm:text-sm text-slate-900">${escapeHtml(p.awb || p.id)}</td>
+          <td class="p-2.5 border-r border-slate-300 font-semibold text-xs sm:text-sm">${escapeHtml(p.dest || 'PATON')}</td>
+          <td class="p-2.5 border-r border-slate-300 font-mono text-xs sm:text-sm">${escapeHtml(p.colli || 1)}</td>
+          <td class="p-2.5 font-mono text-xs sm:text-sm">${Number.isFinite(Number(p.weight)) && Number(p.weight) > 0 ? escapeHtml(Number(p.weight).toString()) + ' kg' : '--'}</td>
         </tr>
       `).join('');
 
@@ -4846,7 +4846,7 @@
 
     actionPromise.then(res => {
       if (!res || !res.ok || !res.data) {
-        c.innerHTML = `<div class="p-4 rounded-xl bg-rose-500/10 text-rose-300">${esc(res.message || 'Nie znaleziono śladu jednostki.')}</div>`;
+        c.innerHTML = `<div class="p-4 rounded-xl bg-rose-500/10 text-rose-300">${esc((res && res.message) || 'Nie znaleziono śladu jednostki.')}</div>`;
         return;
       }
       const t = res.data;
@@ -5006,7 +5006,7 @@
       const dt = new Date(p.createdAt).toLocaleDateString('pl-PL');
       html += `<div onclick="openPhotoLightbox('${esc(p.id)}')" class="glass-card rounded-xl overflow-hidden border border-white/10 group cursor-pointer hover:border-pink-500/40 transition">
         <div class="aspect-video bg-black/60 relative overflow-hidden flex items-center justify-center">
-          <img src="${src}" alt="${esc(p.displayName)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" onerror="this.onerror=null;this.src='';this.alt='Brak podglądu pliku';">
+          <img src="${esc(src)}" alt="${esc(p.displayName)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" onerror="this.onerror=null;this.src='';this.alt='Brak podglądu pliku';">
           <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded text-[9px] font-bold bg-obsidian-950/80 text-pink-300 border border-pink-500/30">${esc(p.categoryLabel || p.category)}</span>
         </div>
         <div class="p-2 space-y-0.5 font-mono text-[11px]">
@@ -5197,7 +5197,7 @@
               const nextStatus = inStock ? 'WYDANA' : 'W MAGAZYNIE';
               return `<button onclick="toggleT1StatusDirect('${esc(r.id)}', '${nextStatus}')" class="px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition flex items-center gap-1.5 shadow-sm ${inStock ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30' : 'bg-slate-800 text-slate-400 border border-white/10 hover:bg-slate-700 hover:text-slate-200'}">
                 <i data-lucide="${inStock ? 'box' : 'check'}" class="w-3.5 h-3.5"></i>
-                <span>Paczka ${r.packageIndex}/${r.packageTotal}: ${r.status}</span>
+                <span>Paczka ${Number(r.packageIndex) || 1}/${Number(r.packageTotal) || 1}: ${esc(r.status)}</span>
               </button>`;
             }).join('')}
           </div>

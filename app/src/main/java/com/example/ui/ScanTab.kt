@@ -114,7 +114,7 @@ fun ScanTab(viewModel: AppViewModel) {
     val carrierScanFilter by viewModel.carrierScanFilter.collectAsStateWithLifecycle()
     val multiColliStepByStep by viewModel.multiColliStepByStep.collectAsStateWithLifecycle()
     val isAdmin by viewModel.isAdminState.collectAsStateWithLifecycle()
-    val isPiotrAdmin = isAdmin || viewModel.isAdmin()
+    val hasAdminAccess = isAdmin || viewModel.isAdmin()
 
     val (pendingCount, zostajeCount) = remember(inboundPackages) {
         var pending = 0
@@ -966,7 +966,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                                         verticalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
-                                        if (isPiotrAdmin) {
+                                        if (hasAdminAccess) {
                                             Button(
                                                 onClick = { viewModel.copySingleAwb(context, scanStatus.awb) },
                                                 colors = ButtonDefaults.buttonColors(containerColor = SurfaceDarkElevated),
@@ -1483,7 +1483,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clickable(enabled = isPiotrAdmin) {
+                                    .clickable(enabled = hasAdminAccess) {
                                         viewModel.copySingleAwb(context, entry.awb)
                                     }
                             ) {
@@ -1530,7 +1530,7 @@ fun ScanTab(viewModel: AppViewModel) {
                                         fontSize = 14.sp
                                     )
                                 }
-                                if (isPiotrAdmin) {
+                                if (hasAdminAccess) {
                                     Spacer(modifier = Modifier.width(2.dp))
                                     IconButton(
                                         onClick = { viewModel.copySingleAwb(context, entry.awb) },

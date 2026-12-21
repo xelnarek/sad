@@ -2,6 +2,7 @@ package com.example.ui
 
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -83,7 +84,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
     val historyPackages by viewModel.historyPackages.collectAsStateWithLifecycle()
     val zebraConfig by viewModel.zebraConfig.collectAsStateWithLifecycle()
     val isAdmin by viewModel.isAdminState.collectAsStateWithLifecycle()
-    val isPiotrAdmin = isAdmin || viewModel.isAdmin()
+    val hasAdminAccess = isAdmin || viewModel.isAdmin()
 
     val currentList = if (selectedTab == 0) inboundPackages else historyPackages
     val filteredList = remember(currentList, searchQuery, selectedSectorFilter) {
@@ -208,7 +209,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                 letterSpacing = 0.4.sp
                             )
                         }
-                        if (isPiotrAdmin) {
+                        if (hasAdminAccess) {
                             Box(
                                 modifier = Modifier
                                     .background(SegmentViolet.copy(alpha = 0.14f), RoundedCornerShape(6.dp))
@@ -563,7 +564,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
         }
 
         // Admin Copy Packages Bar
-        if (isPiotrAdmin) {
+        if (hasAdminAccess) {
             item(key = "db_admin_copy") {
                 Box(
                     modifier = Modifier
@@ -708,7 +709,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                         }
                     }
 
-                    if (isPiotrAdmin) {
+                    if (hasAdminAccess) {
                         Button(
                             onClick = { showClearConfirm = true },
                             colors = ButtonDefaults.buttonColors(containerColor = SurfaceDark),
@@ -851,7 +852,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                 }
                             }
 
-                            if (isPiotrAdmin) {
+                            if (hasAdminAccess) {
                                 Button(
                                     enabled = selectedIds.isNotEmpty(),
                                     onClick = { showBulkDeleteConfirm = true },
@@ -1191,31 +1192,31 @@ fun DatabaseTab(viewModel: AppViewModel) {
                                         onClick = { viewModel.openPrintEditorForPackage(pkg) },
                                         modifier = Modifier.size(48.dp)
                                     ) {
-                                        Icon(Icons.Outlined.Print, "Drukuj etykietę", tint = SteelAccent, modifier = Modifier.size(18.dp))
+                                        Icon(Icons.Outlined.Print, "Drukuj etykietę ${pkg.awb}", tint = SteelAccent, modifier = Modifier.size(18.dp))
                                     }
 
                                     IconButton(
                                         onClick = { activeTrackingPkg = pkg },
                                         modifier = Modifier.size(48.dp)
                                     ) {
-                                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, "Śledzenie", tint = SteelAccentHover, modifier = Modifier.size(17.dp))
+                                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, "Śledź przesyłkę ${pkg.awb}", tint = SteelAccentHover, modifier = Modifier.size(17.dp))
                                     }
 
                                     IconButton(
                                         onClick = { activeDetailPkg = pkg },
                                         modifier = Modifier.size(48.dp)
                                     ) {
-                                        Icon(Icons.Outlined.Info, "Detale", tint = ChromeSilver, modifier = Modifier.size(17.dp))
+                                        Icon(Icons.Outlined.Info, "Szczegóły paczki ${pkg.awb}", tint = ChromeSilver, modifier = Modifier.size(17.dp))
                                     }
 
-                                    if (isPiotrAdmin) {
+                                    if (hasAdminAccess) {
                                         IconButton(
                                             onClick = { viewModel.deletePackage(pkg.id) },
                                             modifier = Modifier
                                                 .size(48.dp)
                                                 .testTag("db_delete_pkg_${pkg.id}")
                                         ) {
-                                            Icon(Icons.Outlined.Delete, "Usuń", tint = MicroStatusError, modifier = Modifier.size(17.dp))
+                                            Icon(Icons.Outlined.Delete, "Usuń paczkę ${pkg.awb}", tint = MicroStatusError, modifier = Modifier.size(17.dp))
                                         }
                                     }
                                 }
@@ -1260,7 +1261,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
                         Spacer(modifier = Modifier.width(6.dp))
                         Text("EDYTUJ I DRUKUJ ETYKIETĘ (ZEBRA)", color = ButtonPrimaryText, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                     }
-                    if (isPiotrAdmin) {
+                    if (hasAdminAccess) {
                         Spacer(modifier = Modifier.height(4.dp))
                         Button(
                             onClick = { viewModel.copySingleAwb(context, pkg.awb) },
@@ -1300,8 +1301,12 @@ fun DatabaseTab(viewModel: AppViewModel) {
 
                     Button(
                         onClick = {
-                            val url = "https://www.fedex.com/fedextrack/?trknbr=${pkg.awb}"
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                            val url = WarehouseFormatters.buildCarrierTrackingUrl(WarehouseFormatters.CARRIER_FEDEX, pkg.awb)
+                            runCatching {
+                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                            }.onFailure {
+                                Toast.makeText(context, "Brak przeglądarki do otwarcia śledzenia FedEx", Toast.LENGTH_SHORT).show()
+                            }
                             activeTrackingPkg = null
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = SurfaceVariantDark),
@@ -1314,8 +1319,12 @@ fun DatabaseTab(viewModel: AppViewModel) {
 
                     Button(
                         onClick = {
-                            val url = "https://www.dhl.com/pl-pl/home/tracking.html?tracking-id=${pkg.awb}"
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                            val url = WarehouseFormatters.buildCarrierTrackingUrl(WarehouseFormatters.CARRIER_DHL, pkg.awb)
+                            runCatching {
+                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                            }.onFailure {
+                                Toast.makeText(context, "Brak przeglądarki do otwarcia śledzenia DHL", Toast.LENGTH_SHORT).show()
+                            }
                             activeTrackingPkg = null
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
@@ -1462,7 +1471,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
         )
     }
 
-    if (showBulkDeleteConfirm && isPiotrAdmin && selectedIds.isNotEmpty()) {
+    if (showBulkDeleteConfirm && hasAdminAccess && selectedIds.isNotEmpty()) {
         val deleteCount = selectedIds.size
         AlertDialog(
             onDismissRequest = { showBulkDeleteConfirm = false },

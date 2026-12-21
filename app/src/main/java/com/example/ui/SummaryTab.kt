@@ -1275,7 +1275,7 @@ fun SummaryTab(
             },
             text = {
                 Column(modifier = Modifier.fillMaxWidth()) {
-                    Text("Odszyfrowana struktura kodu, opis modułów oraz baza danych dla Admina Piotr:", fontSize = 11.sp, color = TextSecondary)
+                    Text("Odszyfrowana struktura modułów oraz baza danych dla administratora:", fontSize = 11.sp, color = TextSecondary)
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(
                         value = decryptedText,

@@ -45,10 +45,13 @@ import com.example.service.BarcodeEncoder
 import com.example.service.BarcodeSymbology
 import com.example.service.ZebraZplService
 import com.example.ui.theme.JetBrainsMonoFontFamily
+import com.example.ui.theme.ThermalInkBlack
+import com.example.ui.theme.ThermalInkMuted
+import com.example.ui.theme.ThermalPaperWhite
 
-val CustomThermalPaper = Color(0xFFF6F6F2)
-val CustomThermalInk = Color(0xFF101318)
-val CustomThermalMuted = Color(0xFF4B5563)
+val CustomThermalPaper = ThermalPaperWhite
+val CustomThermalInk = ThermalInkBlack
+val CustomThermalMuted = ThermalInkMuted
 
 @Composable
 fun StandardBarcodeCanvas(

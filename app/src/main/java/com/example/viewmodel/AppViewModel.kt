@@ -3973,7 +3973,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             if (parsed.hasHistoryArray) {
                 _localHistory.value = parsed.history
             }
-            val toSync = (parsed.inbound + parsed.history).distinctBy { it.id }
+            val toSync = (parsed.history + parsed.inbound).distinctBy { it.id }
             if (toSync.isNotEmpty()) {
                 toSync.forEach { pkg ->
                     val docId = pkg.id.ifBlank { pkg.awb }

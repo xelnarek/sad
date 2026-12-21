@@ -3,11 +3,29 @@
     <cloud-backup>
         <exclude domain="sharedpref" path="dta_secure_vault.xml" />
         <exclude domain="sharedpref" path="kapi_secure_credentials.xml" />
+        <exclude domain="sharedpref" path="dta_warehouse_settings.xml" />
+        <exclude domain="sharedpref" path="dta_warehouse_packages.xml" />
+        <exclude domain="sharedpref" path="kapi_t1_register_v4.xml" />
         <exclude domain="file" path="kapi_credentials_vault.json" />
+        <exclude domain="database" path="gate_operations.db" />
+        <exclude domain="database" path="gate_operations.db-wal" />
+        <exclude domain="database" path="gate_operations.db-shm" />
+        <exclude domain="database" path="firestore_sync_queue.db" />
+        <exclude domain="database" path="firestore_sync_queue.db-wal" />
+        <exclude domain="database" path="firestore_sync_queue.db-shm" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="dta_secure_vault.xml" />
         <exclude domain="sharedpref" path="kapi_secure_credentials.xml" />
+        <exclude domain="sharedpref" path="dta_warehouse_settings.xml" />
+        <exclude domain="sharedpref" path="dta_warehouse_packages.xml" />
+        <exclude domain="sharedpref" path="kapi_t1_register_v4.xml" />
         <exclude domain="file" path="kapi_credentials_vault.json" />
+        <exclude domain="database" path="gate_operations.db" />
+        <exclude domain="database" path="gate_operations.db-wal" />
+        <exclude domain="database" path="gate_operations.db-shm" />
+        <exclude domain="database" path="firestore_sync_queue.db" />
+        <exclude domain="database" path="firestore_sync_queue.db-wal" />
+        <exclude domain="database" path="firestore_sync_queue.db-shm" />
     </device-transfer>
 </data-extraction-rules>

@@ -3,6 +3,7 @@ package com.example.gate
 import android.content.Context
 import android.util.Base64
 import com.example.data.AtypicalRecord
+import com.example.util.WarehouseFormatters
 import com.example.viewmodel.AtypicalViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -1160,14 +1161,7 @@ class GateWebFacade(
             }
         }
 
-        private fun escapeCsvCell(value: String): String {
-            val cleaned = value.replace("\r", " ").replace("\n", " ")
-            return if (cleaned.contains(';') || cleaned.contains('"')) {
-                "\"" + cleaned.replace("\"", "\"\"") + "\""
-            } else {
-                cleaned
-            }
-        }
+        private fun escapeCsvCell(value: String): String = WarehouseFormatters.escapeCsvCell(value)
     }
 }
 

@@ -110,4 +110,31 @@ class WarehouseFormattersAndAlertsTest {
         assertEquals(1, summary.unreportedExportAlerts.size)
         assertEquals("d_real_1", summary.unreportedExportAlerts.first().deliveryId)
     }
+
+    @Test
+    fun escapeCsvCell_handlesQuotesNewlinesAndFormulaInjection() {
+        assertEquals("ABC123", WarehouseFormatters.escapeCsvCell("ABC123"))
+        assertEquals("\"a;b\"", WarehouseFormatters.escapeCsvCell("a;b"))
+        assertEquals("\"a,b\"", WarehouseFormatters.escapeCsvCell("a,b"))
+        assertEquals("\"say \"\"hi\"\"\"", WarehouseFormatters.escapeCsvCell("say \"hi\""))
+        assertEquals("line1 line2", WarehouseFormatters.escapeCsvCell("line1\r\nline2"))
+        assertEquals("'=SUM(A1:A2)", WarehouseFormatters.escapeCsvCell("=SUM(A1:A2)"))
+        assertEquals("'+cmd|' /C calc", WarehouseFormatters.escapeCsvCell("+cmd|' /C calc"))
+        assertEquals("'@alert", WarehouseFormatters.escapeCsvCell("@alert"))
+        assertEquals("-12.5", WarehouseFormatters.escapeCsvCell("-12.5"))
+        assertEquals("'-cmd", WarehouseFormatters.escapeCsvCell("-cmd"))
+        assertEquals("\uFEFF", WarehouseFormatters.CSV_UTF8_BOM)
+    }
+
+    @Test
+    fun buildCarrierTrackingUrl_percentEncodesAwb() {
+        assertEquals(
+            "https://www.fedex.com/fedextrack/?trknbr=123%2045%26x%3D1",
+            WarehouseFormatters.buildCarrierTrackingUrl(WarehouseFormatters.CARRIER_FEDEX, " 123 45&x=1 ")
+        )
+        assertEquals(
+            "https://www.dhl.com/pl-pl/home/tracking.html?tracking-id=JJD%23999",
+            WarehouseFormatters.buildCarrierTrackingUrl(WarehouseFormatters.CARRIER_DHL, "JJD#999")
+        )
+    }
 }

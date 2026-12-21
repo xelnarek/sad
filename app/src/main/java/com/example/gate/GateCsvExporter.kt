@@ -3,6 +3,7 @@ package com.example.gate
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.FileProvider
+import com.example.util.WarehouseFormatters
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -204,12 +205,5 @@ object GateCsvExporter {
         }
     }
 
-    private fun escapeCsv(raw: String): String {
-        val sanitized = raw.replace("\r\n", " ").replace('\n', ' ').replace('\r', ' ')
-        return if (sanitized.contains(';') || sanitized.contains('"')) {
-            "\"${sanitized.replace("\"", "\"\"")}\""
-        } else {
-            sanitized
-        }
-    }
+    private fun escapeCsv(raw: String): String = WarehouseFormatters.escapeCsvCell(raw)
 }
