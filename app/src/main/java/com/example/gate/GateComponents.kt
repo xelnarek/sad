@@ -1168,20 +1168,6 @@ internal fun formatUnitDimensions(unit: GateUnit): String {
     }
 }
 
-private val gateDateTimeFormat = ThreadLocal.withInitial {
-    SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault())
-}
-
-private val gateTimeShortFormat = ThreadLocal.withInitial {
-    SimpleDateFormat("dd.MM HH:mm", Locale.getDefault())
-}
-
-internal fun formatGateDateTime(millis: Long): String =
-    gateDateTimeFormat.get()!!.format(Date(millis))
-
-internal fun formatGateTimeShort(millis: Long): String =
-    gateTimeShortFormat.get()!!.format(Date(millis))
-
 @Composable
 internal fun GateSegmentedStatusSubMenu(
     selectedSegment: GateWorkSegment,

@@ -203,7 +203,7 @@ internal fun GateDeliveriesTab(
         val cal = Calendar.getInstance(Locale.forLanguageTag("pl-PL")).apply {
             add(Calendar.DAY_OF_YEAR, offset)
         }
-        val dateStr = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(cal.time)
+        val dateStr = formatGateDayLabel(cal.time)
         if (offset == 0) "Dzisiaj ($dateStr)" else dateStr
     }
 
@@ -1498,15 +1498,4 @@ internal fun GateAssignDeliverySlotDialog(
     )
 }
 
-internal fun parsePlannedDateMillis(input: String): Long? {
-    val clean = input.trim()
-    if (clean.isBlank()) return null
-    val patterns = listOf("dd.MM.yyyy HH:mm", "yyyy-MM-dd HH:mm", "dd.MM.yyyy")
-    for (pattern in patterns) {
-        val parsed = runCatching {
-            SimpleDateFormat(pattern, Locale.getDefault()).apply { isLenient = false }.parse(clean)?.time
-        }.getOrNull()
-        if (parsed != null) return parsed
-    }
-    return null
-}
+internal fun parsePlannedDateMillis(input: String): Long? = parseGatePlannedDateMillis(input)

@@ -905,7 +905,8 @@ fun ImapConfigDialog(
                     )
                 }
 
-                if (!testResult.isNullOrBlank()) {
+                val resultText = testResult
+                if (!resultText.isNullOrBlank()) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -913,7 +914,7 @@ fun ImapConfigDialog(
                             .border(1.dp, BorderDark, RoundedCornerShape(8.dp))
                             .padding(8.dp)
                     ) {
-                        Text(testResult!!, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+                        Text(resultText, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
                     }
                 }
 

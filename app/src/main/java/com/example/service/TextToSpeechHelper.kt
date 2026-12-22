@@ -16,7 +16,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -78,7 +80,12 @@ class TextToSpeechHelper(private val context: Context) : TextToSpeech.OnInitList
         initTtsEngine()
         ioScope.launch {
             runCatching {
-                toneGenerator = ToneGenerator(AudioManager.STREAM_MUSIC, 100)
+                val gen = ToneGenerator(AudioManager.STREAM_MUSIC, 100)
+                if (isActive) {
+                    toneGenerator = gen
+                } else {
+                    gen.release()
+                }
             }.onFailure {
                 Log.w("AudioEngine", "ToneGenerator unavailable in environment: ${it.message}")
             }
@@ -368,6 +375,19 @@ class TextToSpeechHelper(private val context: Context) : TextToSpeech.OnInitList
                         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                         .build()
                 )
+                setOnCompletionListener { player ->
+                    runCatching { player.release() }
+                    if (mediaPlayer === player) {
+                        mediaPlayer = null
+                    }
+                }
+                setOnErrorListener { player, _, _ ->
+                    runCatching { player.release() }
+                    if (mediaPlayer === player) {
+                        mediaPlayer = null
+                    }
+                    true
+                }
                 setDataSource(file.absolutePath)
                 prepare()
                 start()
@@ -777,6 +797,7 @@ class TextToSpeechHelper(private val context: Context) : TextToSpeech.OnInitList
     }
 
     fun shutdown() {
+        ioScope.cancel()
         activeOnlineTtsJob?.cancel()
         activeOnlineTtsJob = null
         cancelPendingDelayedSpeech()
@@ -797,5 +818,10 @@ class TextToSpeechHelper(private val context: Context) : TextToSpeech.OnInitList
         isReady = false
         runCatching { mediaPlayer?.release() }
         mediaPlayer = null
+        runCatching {
+            httpClient.dispatcher.cancelAll()
+            httpClient.connectionPool.evictAll()
+            httpClient.dispatcher.executorService.shutdown()
+        }
     }
 }

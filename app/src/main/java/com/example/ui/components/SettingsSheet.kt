@@ -19,8 +19,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -49,6 +53,7 @@ fun SettingsSheet(
     onRequestWipeAll: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
+    val haptic = LocalHapticFeedback.current
     val userEmail by viewModel.userEmail.collectAsStateWithLifecycle()
     val imapUserVal by viewModel.imapUser.collectAsStateWithLifecycle()
     val imapPassVal by viewModel.imapPassword.collectAsStateWithLifecycle()
@@ -433,7 +438,45 @@ fun SettingsSheet(
                             onToggle = { showTechnicalDetails = !showTechnicalDetails },
                             testTag = "settings_technical_details_toggle"
                         ) {
-                            Text("Wersja: v${com.aistudio.kapikluska.kf5f.BuildConfig.VERSION_NAME} (build ${com.aistudio.kapikluska.kf5f.BuildConfig.VERSION_CODE})", color = TextPrimary, fontSize = 11.sp)
+                            val easterEggActive by viewModel.easterEggActive.collectAsStateWithLifecycle()
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 48.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .clickable {
+                                        val progress = viewModel.registerEasterEggClick()
+                                        when (progress) {
+                                            0 -> haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                            5, 6 -> haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        }
+                                    }
+                                    .semantics {
+                                        contentDescription = "Wersja aplikacji v${com.aistudio.kapikluska.kf5f.BuildConfig.VERSION_NAME} build ${com.aistudio.kapikluska.kf5f.BuildConfig.VERSION_CODE}"
+                                    }
+                                    .padding(horizontal = 4.dp)
+                                    .testTag("settings_version_row"),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    "Wersja: v${com.aistudio.kapikluska.kf5f.BuildConfig.VERSION_NAME} (build ${com.aistudio.kapikluska.kf5f.BuildConfig.VERSION_CODE})",
+                                    color = TextPrimary,
+                                    fontSize = 11.sp
+                                )
+                                if (easterEggActive) {
+                                    Text(
+                                        "DTA",
+                                        color = ChromePlatinum,
+                                        fontSize = 9.5.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        modifier = Modifier
+                                            .background(SurfaceDarkElevated, RoundedCornerShape(6.dp))
+                                            .border(1.dp, BorderLight, RoundedCornerShape(6.dp))
+                                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                                    )
+                                }
+                            }
                             Text("Rozpoznawanie OCR: chmura z automatycznym trybem lokalnym", color = TextSecondary, fontSize = 10.5.sp)
                             Text("Baza: ${viewModel.getActiveFirestoreDatabaseName()}", color = TextSecondary, fontSize = 10.5.sp)
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

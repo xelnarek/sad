@@ -111,8 +111,19 @@ fun ImportTab(viewModel: AppViewModel) {
 
     var photoUri by remember { mutableStateOf<Uri?>(null) }
     var lastAnalyzedBitmap by remember { mutableStateOf<Bitmap?>(null) }
-    val recentBitmaps = remember { mutableStateListOf<Bitmap>() }
-    var selectedBitmapForModal by remember { mutableStateOf<Bitmap?>(null) }
+    data class RecentScanPreview(val thumbnail: Bitmap, val sourceUri: Uri?)
+    fun buildPreviewThumbnail(source: Bitmap, maxEdge: Int = 560): Bitmap {
+        val w = source.width
+        val h = source.height
+        val longest = maxOf(w, h)
+        if (w <= 0 || h <= 0 || longest <= maxEdge) return source
+        val scale = maxEdge.toFloat() / longest.toFloat()
+        val targetW = (w * scale).toInt().coerceAtLeast(1)
+        val targetH = (h * scale).toInt().coerceAtLeast(1)
+        return runCatching { Bitmap.createScaledBitmap(source, targetW, targetH, true) }.getOrDefault(source)
+    }
+    val recentBitmaps = remember { mutableStateListOf<RecentScanPreview>() }
+    var selectedBitmapForModal by remember { mutableStateOf<RecentScanPreview?>(null) }
 
     val ocrDebugReport by viewModel.lastOcrDebugReport.collectAsStateWithLifecycle()
     val ocrStatusNote by viewModel.lastOcrStatusNote.collectAsStateWithLifecycle()
@@ -156,12 +167,13 @@ fun ImportTab(viewModel: AppViewModel) {
     fun analyzeCapturedBitmap(bitmap: Bitmap) {
         if (isAnalyzing) return
         isAnalyzing = true
-        lastAnalyzedBitmap = bitmap
-        if (recentBitmaps.none { it === bitmap }) {
+        val previewThumb = buildPreviewThumbnail(bitmap)
+        lastAnalyzedBitmap = previewThumb
+        if (recentBitmaps.none { it.thumbnail === previewThumb }) {
             if (recentBitmaps.size >= 3) {
                 recentBitmaps.removeLastOrNull()
             }
-            recentBitmaps.add(0, bitmap)
+            recentBitmaps.add(0, RecentScanPreview(thumbnail = previewThumb, sourceUri = null))
         }
         coroutineScope.launch {
             try {
@@ -220,11 +232,16 @@ fun ImportTab(viewModel: AppViewModel) {
                     Toast.makeText(context, loadErrorMessage, Toast.LENGTH_SHORT).show()
                     return@launch
                 }
-                lastAnalyzedBitmap = decodedBitmap
-                if (recentBitmaps.size >= 3) {
-                    recentBitmaps.removeLastOrNull()
+                val previewThumb = withContext(Dispatchers.IO) {
+                    buildPreviewThumbnail(decodedBitmap)
                 }
-                recentBitmaps.add(0, decodedBitmap)
+                lastAnalyzedBitmap = previewThumb
+                if (recentBitmaps.none { it.sourceUri == uri }) {
+                    if (recentBitmaps.size >= 3) {
+                        recentBitmaps.removeLastOrNull()
+                    }
+                    recentBitmaps.add(0, RecentScanPreview(thumbnail = previewThumb, sourceUri = uri))
+                }
 
                 val analysisResult = com.example.service.analyzePackageImageWithDebug(
                     bitmap = decodedBitmap,
@@ -690,7 +707,8 @@ fun ImportTab(viewModel: AppViewModel) {
                         }
                     }
 
-                    if (!lastSyncSummary.isNullOrBlank()) {
+                    val syncSummaryText = lastSyncSummary
+                    if (!syncSummaryText.isNullOrBlank()) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -699,7 +717,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                 .padding(10.dp)
                         ) {
                             Text(
-                                lastSyncSummary!!,
+                                syncSummaryText,
                                 fontSize = 10.sp,
                                 color = ChromePlatinum,
                                 fontWeight = FontWeight.SemiBold
@@ -1417,7 +1435,11 @@ fun ImportTab(viewModel: AppViewModel) {
                         }
                         Spacer(modifier = Modifier.height(6.dp))
 
-                        val displayList = if (recentBitmaps.isNotEmpty()) recentBitmaps else listOfNotNull(lastAnalyzedBitmap)
+                        val displayList = if (recentBitmaps.isNotEmpty()) {
+                            recentBitmaps.toList()
+                        } else {
+                            listOfNotNull(lastAnalyzedBitmap?.let { RecentScanPreview(it, null) })
+                        }
 
                         LazyRow(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1425,8 +1447,9 @@ fun ImportTab(viewModel: AppViewModel) {
                         ) {
                             itemsIndexed(
                                 items = displayList,
-                                key = { index, bmp -> "${index}_${bmp.generationId}" }
-                            ) { index, bmp ->
+                                key = { index, item -> "${index}_${item.thumbnail.generationId}" }
+                            ) { index, item ->
+                                val bmp = item.thumbnail
                                 Box(
                                     modifier = Modifier
                                         .size(width = 140.dp, height = 100.dp)
@@ -1434,11 +1457,11 @@ fun ImportTab(viewModel: AppViewModel) {
                                         .background(SurfaceInput)
                                         .border(
                                             1.dp,
-                                            if (bmp == lastAnalyzedBitmap) ChromePlatinum else BorderDark,
+                                            if (bmp === lastAnalyzedBitmap) ChromePlatinum else BorderDark,
                                             RoundedCornerShape(10.dp)
                                         )
                                         .clickable {
-                                            selectedBitmapForModal = bmp
+                                            selectedBitmapForModal = item
                                         },
                                     contentAlignment = Alignment.Center
                                 ) {
@@ -1448,7 +1471,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                         contentScale = ContentScale.Crop,
                                         modifier = Modifier.fillMaxSize()
                                     )
-                                    if (bmp == lastAnalyzedBitmap) {
+                                    if (bmp === lastAnalyzedBitmap) {
                                         Surface(
                                             color = ChromePlatinum,
                                             shape = RoundedCornerShape(bottomStart = 6.dp),
@@ -1469,7 +1492,7 @@ fun ImportTab(viewModel: AppViewModel) {
                     }
 
                     // Modal Dialog for Enlarged Image Inspection
-                    if (selectedBitmapForModal != null) {
+                    selectedBitmapForModal?.let { modalPreview ->
                         Dialog(onDismissRequest = { selectedBitmapForModal = null }) {
                             Box(
                                 modifier = Modifier
@@ -1517,7 +1540,7 @@ fun ImportTab(viewModel: AppViewModel) {
                                         contentAlignment = Alignment.Center
                                     ) {
                                         androidx.compose.foundation.Image(
-                                            bitmap = selectedBitmapForModal!!.asImageBitmap(),
+                                            bitmap = modalPreview.thumbnail.asImageBitmap(),
                                             contentDescription = "Powiększone zdjęcie etykiety",
                                             contentScale = ContentScale.Fit,
                                             modifier = Modifier
@@ -1532,9 +1555,11 @@ fun ImportTab(viewModel: AppViewModel) {
                                     ) {
                                         Button(
                                             onClick = {
-                                                val bmp = selectedBitmapForModal
-                                                if (bmp != null) {
-                                                    analyzeCapturedBitmap(bmp)
+                                                val uri = modalPreview.sourceUri
+                                                if (uri != null) {
+                                                    analyzeImageFromUri(uri, "Nie udało się ponownie wczytać zdjęcia.")
+                                                } else {
+                                                    analyzeCapturedBitmap(modalPreview.thumbnail)
                                                 }
                                                 selectedBitmapForModal = null
                                             },
@@ -1666,8 +1691,9 @@ fun ImportTab(viewModel: AppViewModel) {
                 }
             }
 
-            if (showOcrDebugModal && ocrDebugReport != null) {
-                val report = ocrDebugReport!!
+            val debugReportSnapshot = ocrDebugReport
+            if (showOcrDebugModal && debugReportSnapshot != null) {
+                val report = debugReportSnapshot
                 Dialog(
                     onDismissRequest = { showOcrDebugModal = false },
                     properties = DialogProperties(usePlatformDefaultWidth = false)

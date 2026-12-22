@@ -1,5 +1,6 @@
 package com.example.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.annotation.SuppressLint
 import android.content.Context
@@ -7,6 +8,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import java.lang.ref.WeakReference
 import android.print.PrintAttributes
 import android.print.PrintManager
 import android.webkit.ConsoleMessage
@@ -66,9 +68,12 @@ import androidx.compose.material.icons.outlined.Wifi
 
 class WebAppBridge(
     private val viewModel: AppViewModel,
-    private val context: Context,
+    context: Context,
     private val webViewProvider: () -> WebView?
 ) {
+    private val contextRef = WeakReference(context)
+    private val context: Context?
+        get() = contextRef.get()
     @JavascriptInterface
     fun getPackagesJson(): String = viewModel.getPackagesJson()
 
@@ -136,22 +141,25 @@ class WebAppBridge(
     @JavascriptInterface
     fun showToast(msg: String) {
         Handler(Looper.getMainLooper()).post {
-            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+            val ctx = context ?: return@post
+            Toast.makeText(ctx, msg, Toast.LENGTH_SHORT).show()
         }
     }
 
     @JavascriptInterface
     fun openAuditPdf() {
         Handler(Looper.getMainLooper()).post {
-            viewModel.generateAndOpenAuditPdf(context)
+            val ctx = context ?: return@post
+            viewModel.generateAndOpenAuditPdf(ctx)
         }
     }
 
     @JavascriptInterface
     fun triggerNativePrint(docTitle: String) {
         Handler(Looper.getMainLooper()).post {
+            val ctx = context ?: return@post
             try {
-                val printManager = context.getSystemService(Context.PRINT_SERVICE) as? PrintManager
+                val printManager = ctx.getSystemService(Context.PRINT_SERVICE) as? PrintManager
                 val webView = webViewProvider()
                 if (printManager != null && webView != null) {
                     val printAdapter = webView.createPrintDocumentAdapter(docTitle.ifBlank { "KapiKluska_WMS_Dokument" })
@@ -162,10 +170,10 @@ class WebAppBridge(
                         .build()
                     printManager.print(docTitle.ifBlank { "KapiKluska_WMS_Dokument" }, printAdapter, printAttributes)
                 } else {
-                    Toast.makeText(context, "Drukarka systemowa nie jest dostępna", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(ctx, "Drukarka systemowa nie jest dostępna", Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
-                Toast.makeText(context, "Błąd wydruku: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(ctx, "Błąd wydruku: ${e.message}", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -173,6 +181,7 @@ class WebAppBridge(
     @JavascriptInterface
     fun exportCsv(csvContent: String, filename: String) {
         Handler(Looper.getMainLooper()).post {
+            val ctx = context ?: return@post
             try {
                 val sendIntent = Intent(Intent.ACTION_SEND).apply {
                     type = "text/csv"
@@ -183,9 +192,9 @@ class WebAppBridge(
                 val chooser = Intent.createChooser(sendIntent, "Eksportuj plik CSV").apply {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
-                context.startActivity(chooser)
+                ctx.startActivity(chooser)
             } catch (e: Exception) {
-                Toast.makeText(context, "Błąd udostępniania CSV: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(ctx, "Błąd udostępniania CSV: ${e.message}", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -193,6 +202,7 @@ class WebAppBridge(
     @JavascriptInterface
     fun exportJson(jsonContent: String, filename: String) {
         Handler(Looper.getMainLooper()).post {
+            val ctx = context ?: return@post
             try {
                 val sendIntent = Intent(Intent.ACTION_SEND).apply {
                     type = "application/json"
@@ -203,9 +213,9 @@ class WebAppBridge(
                 val chooser = Intent.createChooser(sendIntent, "Eksportuj kopię JSON").apply {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
-                context.startActivity(chooser)
+                ctx.startActivity(chooser)
             } catch (e: Exception) {
-                Toast.makeText(context, "Błąd udostępniania JSON: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(ctx, "Błąd udostępniania JSON: ${e.message}", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -303,6 +313,9 @@ fun WebAdminTab(viewModel: AppViewModel) {
     var isFullscreen by remember { mutableStateOf(false) }
     var showLanDialog by remember { mutableStateOf(false) }
     var showExportDialog by remember { mutableStateOf(false) }
+    BackHandler(enabled = isFullscreen) {
+        isFullscreen = false
+    }
     val activeWebPort by viewModel.activeWebServerPort.collectAsStateWithLifecycle()
     val currentUrl = "file:///android_asset/admin_panel.html"
 
@@ -368,6 +381,15 @@ fun WebAdminTab(viewModel: AppViewModel) {
         webViewInstance = webView
         onDispose {
             webViewInstance = null
+            runCatching {
+                webView.stopLoading()
+                webView.removeJavascriptInterface("AndroidBridge")
+                webView.webChromeClient = null
+                webView.loadUrl("about:blank")
+                webView.clearHistory()
+                webView.removeAllViews()
+                webView.destroy()
+            }
         }
     }
 

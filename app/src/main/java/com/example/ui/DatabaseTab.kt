@@ -1228,8 +1228,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
         }
     }
 
-    if (activeDetailPkg != null) {
-        val pkg = activeDetailPkg!!
+    activeDetailPkg?.let { pkg ->
         val colliDisplay = pkg.colli?.let { "$it szt." } ?: "—"
         val weightDisplay = pkg.weight?.let { WarehouseFormatters.formatCleanWeightKg(it) } ?: "—"
         AlertDialog(
@@ -1290,8 +1289,7 @@ fun DatabaseTab(viewModel: AppViewModel) {
         )
     }
 
-    if (activeTrackingPkg != null) {
-        val pkg = activeTrackingPkg!!
+    activeTrackingPkg?.let { pkg ->
         AlertDialog(
             onDismissRequest = { activeTrackingPkg = null },
             title = { Text("Śledzenie Paczki: ${pkg.awb}", fontWeight = FontWeight.Bold, fontFamily = JetBrainsMonoFontFamily) },

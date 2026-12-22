@@ -119,10 +119,13 @@ fun readGatePhotoBase64(context: Context, relativePath: String): String? {
             android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
         } else if (bytes.size > 700 * 1024) {
             val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
-            val stream = java.io.ByteArrayOutputStream()
-            bmp.compress(Bitmap.CompressFormat.JPEG, 70, stream)
-            val compressedBytes = stream.toByteArray()
-            bmp.recycle()
+            val compressedBytes = try {
+                val stream = java.io.ByteArrayOutputStream()
+                bmp.compress(Bitmap.CompressFormat.JPEG, 70, stream)
+                stream.toByteArray()
+            } finally {
+                if (!bmp.isRecycled) bmp.recycle()
+            }
             android.util.Base64.encodeToString(compressedBytes, android.util.Base64.NO_WRAP)
         } else null
     }.getOrNull()

@@ -539,8 +539,6 @@ fun computeGlobalDashboardSummary(
     // Demo/test deliveries never fire production alerts
     val liveExportDeliveries = exportDeliveries.filterNot { it.isDemoOrTest() }
     val unreportedExports = liveExportDeliveries.filter { isExportMissingReport(it) }
-    val dateFmt = gateSummaryIsoDateFormat.get()!!
-    val timeFmt = gateSummaryTimeFormat.get()!!
     val unreportedAlerts = unreportedExports.map { d ->
         val doneTs = d.closedAt ?: d.updatedAt
         val party = d.principal.ifBlank { d.supplier.ifBlank { "Zleceniodawca" } }
@@ -550,8 +548,8 @@ fun computeGlobalDashboardSummary(
             reference = d.reference,
             bookingRef = bRef,
             principalOrSupplier = party,
-            completedDateLabel = dateFmt.format(Date(doneTs)),
-            completedTimeLabel = timeFmt.format(Date(doneTs))
+            completedDateLabel = formatGateIsoDate(doneTs),
+            completedTimeLabel = formatGateTime24(doneTs)
         )
     }
 
@@ -1443,14 +1441,6 @@ fun resolvePackageForTransport(
         isDeliverySuggestedOnly = deliverySuggested,
         isDispatchSuggestedOnly = dispatchSuggested
     )
-}
-
-private val gateSummaryIsoDateFormat = ThreadLocal.withInitial {
-    SimpleDateFormat("yyyy-MM-dd", Locale.US)
-}
-
-private val gateSummaryTimeFormat = ThreadLocal.withInitial {
-    SimpleDateFormat("HH:mm", Locale.US)
 }
 
 /**

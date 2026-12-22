@@ -908,11 +908,17 @@ class GateCloudSyncRepository(context: Context) {
                 try {
                     ref.putFile(Uri.fromFile(localFile)).await()
                     uploaded = true
+                } catch (ce: CancellationException) {
+                    throw ce
                 } catch (stEx: Exception) {
                     handleFirestoreError(stEx, "UPLOAD_STORAGE", targetPath)
                 }
 
-                val downloadUrl = if (uploaded) runCatching { ref.downloadUrl.await().toString() }.getOrNull() else null
+                val downloadUrl = if (uploaded) {
+                    runCatching { ref.downloadUrl.await().toString() }
+                        .onFailure { if (it is CancellationException) throw it }
+                        .getOrNull()
+                } else null
                 updateRemotePhotoSyncMetadata(photo, uid, targetPath, downloadUrl)
 
                 // Also publish Base64 blob to Firestore so photos sync reliably even when Firebase Storage bucket is restricted or uninitialized
@@ -932,7 +938,7 @@ class GateCloudSyncRepository(context: Context) {
                     )
                     runCatching {
                         firestore.collection("gate_photo_blobs").document(photo.id).set(blobDoc).await()
-                    }
+                    }.onFailure { if (it is CancellationException) throw it }
                 }
 
                             store.updatePhotoSyncState(photo.id, GateSyncStatus.SYNCED, targetPath, downloadUrl)
@@ -1048,7 +1054,7 @@ class GateCloudSyncRepository(context: Context) {
         val downloadedFile = runCatching {
             val bytes = storage.reference.child(storagePath).getBytes(MAX_PHOTO_DOWNLOAD_BYTES).await()
             saveDownloadedGatePhotoBytes(appContext, photo.relativePath, bytes)
-        }.getOrNull()
+        }.onFailure { if (it is CancellationException) throw it }.getOrNull()
 
         if (downloadedFile != null) {
             store.updatePhotoSyncState(photo.id, GateSyncStatus.SYNCED, storagePath, photo.remoteUrl)
@@ -1101,6 +1107,7 @@ class GateCloudSyncRepository(context: Context) {
                 val summary = store.wipeAllGateData(queueCloudDeletes = false)
                 (remoteStoragePaths + summary.storagePaths).distinct().forEach { sp ->
                     runCatching { storage.reference.child(sp).delete().await() }
+                        .onFailure { if (it is CancellationException) throw it }
                 }
                 clearAllGatePhotoFiles(appContext)
                 GateResult.Success(summary to true)
@@ -1540,6 +1547,7 @@ class GateCloudSyncRepository(context: Context) {
                         val sp = existing.getString("storagePath")
                         if (!sp.isNullOrBlank()) {
                             runCatching { storage.reference.child(sp).delete().await() }
+                                .onFailure { if (it is CancellationException) throw it }
                         }
                         docRef.delete().await()
                     }

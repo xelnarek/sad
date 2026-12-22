@@ -491,7 +491,9 @@ class FirestoreRepository {
         } catch (error: Exception) {
             val firestoreEx = error as? com.google.firebase.firestore.FirebaseFirestoreException
             if (firestoreEx?.code == com.google.firebase.firestore.FirebaseFirestoreException.Code.PERMISSION_DENIED) {
-                val recovery = runCatching { verifyOrInvalidateSessionOnPermissionDenied() }.getOrNull()
+                val recovery = runCatching { verifyOrInvalidateSessionOnPermissionDenied() }
+                    .onFailure { if (it is CancellationException) throw it }
+                    .getOrNull()
                 if (recovery?.refreshedValid == true) {
                     return try {
                         val retried = withTimeoutOrNull(12_000L) {
@@ -927,6 +929,7 @@ class FirestoreRepository {
             }
             // Clear offline persistence cache in Firestore SDK
             runCatching { db?.clearPersistence()?.await() }
+                .onFailure { if (it is CancellationException) throw it }
         }
     }
     private data class ReconnectEmission<T>(
@@ -993,7 +996,9 @@ class FirestoreRepository {
                     isPermissionDenied = firestoreEx?.code == com.google.firebase.firestore.FirebaseFirestoreException.Code.PERMISSION_DENIED
                     var permDiagnosticOverride: String? = null
                     if (isPermissionDenied) {
-                        val recovery = runCatching { verifyOrInvalidateSessionOnPermissionDenied() }.getOrNull()
+                        val recovery = runCatching { verifyOrInvalidateSessionOnPermissionDenied() }
+                            .onFailure { if (it is CancellationException) throw it }
+                            .getOrNull()
                         if (recovery?.refreshedValid == true && !tokenRefreshTried) {
                             tokenRefreshTried = true
                             continue

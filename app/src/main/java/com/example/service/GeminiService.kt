@@ -739,6 +739,8 @@ suspend fun analyzePackageImageWithDebug(
                         errorCategory = failureCategory?.name
                     )
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.w(TAG, "OpenAI fallback failed", e)
             }

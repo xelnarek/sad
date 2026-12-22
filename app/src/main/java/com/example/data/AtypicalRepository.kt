@@ -142,7 +142,7 @@ class AtypicalRepository(
                             DeviceAuthManager.verifyOrInvalidateSessionOnPermissionDenied(
                                 isNetworkOnline = isNetworkOnlineProvider()
                             )
-                        }.getOrNull()
+                        }.onFailure { if (it is CancellationException) throw it }.getOrNull()
                         if (recovery?.refreshedValid == true && !tokenRefreshTried) {
                             tokenRefreshTried = true
                             continue

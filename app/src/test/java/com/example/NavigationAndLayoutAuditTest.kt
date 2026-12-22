@@ -362,7 +362,7 @@ class NavigationAndLayoutAuditTest {
         // Switch to Fakty & Braki
         composeRule.onNodeWithTag("audit_subtab_4").performClick()
         composeRule.waitForIdle()
-        assertTrue(composeRule.onAllNodesWithText("Fakt: Skaner 720p/1080p, KSP 2.3.6 & Stabilny HUD").fetchSemanticsNodes().isNotEmpty())
+        assertTrue(composeRule.onAllNodesWithText("Fakt: Skaner, Gemini AI, AwbValidator & Audio 7-PCM").fetchSemanticsNodes().isNotEmpty())
     }
 
     @Test
@@ -805,5 +805,53 @@ class NavigationAndLayoutAuditTest {
         composeRule.onNodeWithTag("gate_menu_team_log").assertIsDisplayed().performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("gate_back_to_menu_button").assertIsDisplayed()
+    }
+
+    @Test
+    fun `MainScreen displays dismissible DTA Easter Egg badge after 7 taps on Settings version row`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        ensureFirebaseInitialized(context)
+        val app = context as android.app.Application
+        val vm = com.example.viewmodel.AppViewModel(app)
+        vm.audioEnabled.value = false
+
+        composeRule.setContent {
+            KapiTheme {
+                Box(modifier = Modifier.size(width = 412.dp, height = 840.dp)) {
+                    MainScreen(
+                        viewModel = vm,
+                        onLogout = {},
+                        onSwitchToGlobal = {}
+                    )
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        assertFalse(vm.easterEggActive.value)
+
+        // Open Ustawienia via overflow menu -> expand Szczegóły techniczne -> tap version row 7 times
+        composeRule.onNodeWithTag("paczki_overflow_menu_button").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("paczki_menu_settings").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("settings_technical_details_toggle").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        val versionRow = composeRule.onNodeWithTag("settings_version_row")
+        versionRow.performScrollTo()
+        val bounds = versionRow.fetchSemanticsNode().boundsInRoot
+        assertTrue("Settings version row touch height must be >= 48dp", bounds.height >= 48f)
+        repeat(7) {
+            versionRow.performClick()
+        }
+        composeRule.waitForIdle()
+        assertTrue(vm.easterEggActive.value)
+        assertTrue(!vm.easterEggMotto.value.isNullOrBlank())
+
+        // Close Settings dialog and confirm the pulsing DTA badge is visible and dismisses mode on tap
+        composeRule.onNodeWithTag("settings_sheet_close").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("dta_easter_egg_badge").assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
+        assertFalse(vm.easterEggActive.value)
     }
 }

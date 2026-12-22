@@ -38,6 +38,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -407,14 +408,21 @@ fun ZebraPrinterConfigDialog(
                             ) {
                                 Text(prof.name, color = if (active) ChromePlatinum else TextPrimary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                                 if (config.profiles.size > 1) {
-                                    Icon(
-                                        Icons.Outlined.Delete,
-                                        contentDescription = "Usuń profil",
-                                        tint = MicroStatusError,
+                                    Box(
                                         modifier = Modifier
-                                            .size(18.dp)
-                                            .clickable { onDeleteProfile(prof.id) }
-                                    )
+                                            .minimumInteractiveComponentSize()
+                                            .size(32.dp)
+                                            .clip(RoundedCornerShape(6.dp))
+                                            .clickable { onDeleteProfile(prof.id) },
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            Icons.Outlined.Delete,
+                                            contentDescription = "Usuń profil",
+                                            tint = MicroStatusError,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
                                 }
                             }
                         }

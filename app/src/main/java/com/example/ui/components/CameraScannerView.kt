@@ -180,6 +180,8 @@ fun CameraScannerView(
     val barcodeScanner = remember {
         runCatching { BarcodeScanning.getClient() }.getOrNull()
     }
+    val isDisposed = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
+    var cameraProviderRef by remember { mutableStateOf<ProcessCameraProvider?>(null) }
     LaunchedEffect(isScanningActive, torchEnabled, boundCamera) {
         if (!isScanningActive && torchEnabled) {
             torchEnabled = false
@@ -206,8 +208,10 @@ fun CameraScannerView(
         val previewView = previewViewRef ?: return@LaunchedEffect
         val cameraProviderFuture = ProcessCameraProvider.getInstance(context)
         cameraProviderFuture.addListener({
+            if (isDisposed.get()) return@addListener
             runCatching {
                 val cameraProvider = cameraProviderFuture.get()
+                cameraProviderRef = cameraProvider
                 val targetSize = if (useHighRes1080p) Size(1920, 1080) else Size(1280, 720)
                 val resolutionSelector = ResolutionSelector.Builder()
                     .setAspectRatioStrategy(AspectRatioStrategy.RATIO_16_9_FALLBACK_AUTO_STRATEGY)
@@ -232,7 +236,7 @@ fun CameraScannerView(
                         imageAnalysis.setAnalyzer(analyzerExecutor) { imageProxy ->
                             val mediaImage = imageProxy.image
                             val scanner = barcodeScanner
-                            if (mediaImage == null || scanner == null) {
+                            if (isDisposed.get() || mediaImage == null || scanner == null) {
                                 imageProxy.close()
                                 return@setAnalyzer
                             }
@@ -281,7 +285,10 @@ fun CameraScannerView(
 
     DisposableEffect(Unit) {
         onDispose {
+            isDisposed.set(true)
             runCatching { boundCamera?.cameraControl?.enableTorch(false) }
+            runCatching { cameraProviderRef?.unbindAll() }
+            cameraProviderRef = null
             boundCamera = null
             previewViewRef = null
             runCatching { barcodeScanner?.close() }
@@ -306,6 +313,7 @@ fun CameraScannerView(
             if (isScanningActive) {
                 DisposableEffect(Unit) {
                     onDispose {
+                        runCatching { cameraProviderRef?.unbindAll() }
                         previewViewRef = null
                         boundCamera = null
                     }

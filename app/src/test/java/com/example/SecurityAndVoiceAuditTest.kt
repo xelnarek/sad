@@ -11,6 +11,8 @@ import com.example.util.SecureVault
 import com.example.viewmodel.AppViewModel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -659,7 +661,7 @@ class SecurityAndVoiceAuditTest {
     }
 
     @Test
-    fun `TextToSpeechHelper synthesizes bounded anti-click PCM studio waveforms for all 6 events`() {
+    fun `TextToSpeechHelper synthesizes bounded anti-click PCM studio waveforms for all 7 events`() {
         val application = ApplicationProvider.getApplicationContext<Application>()
         val helper = com.example.service.TextToSpeechHelper(application)
         try {
@@ -948,5 +950,43 @@ class SecurityAndVoiceAuditTest {
             1,
             com.example.service.sliceTallManifestIfNeeded(scaled).size
         )
+    }
+
+    @Test
+    fun `AppViewModel Easter Egg enforces 3s click window toggles motto and avoids immediate repeats`() {
+        val application = ApplicationProvider.getApplicationContext<Application>()
+        val viewModel = com.example.viewmodel.AppViewModel(application)
+        viewModel.audioEnabled.value = false
+
+        // 5 clicks then >3s gap must reset progress instead of activating on click 7
+        repeat(5) { idx ->
+            assertEquals(idx + 1, viewModel.registerEasterEggClick(nowMs = 1_000L + idx * 200L))
+        }
+        assertEquals(1, viewModel.registerEasterEggClick(nowMs = 6_000L))
+        assertFalse(viewModel.easterEggActive.value)
+
+        // 6 more rapid clicks reach 7 and activate DTA mode with a non-blank motto
+        for (step in 2..6) {
+            assertEquals(step, viewModel.registerEasterEggClick(nowMs = 6_000L + step * 150L))
+        }
+        assertEquals(0, viewModel.registerEasterEggClick(nowMs = 7_100L) { 0 })
+        assertTrue(viewModel.easterEggActive.value)
+        val firstMotto = viewModel.easterEggMotto.value
+        assertTrue(!firstMotto.isNullOrBlank())
+
+        // Direct deactivation clears both flag and motto
+        viewModel.deactivateEasterEgg()
+        assertFalse(viewModel.easterEggActive.value)
+        assertNull(viewModel.easterEggMotto.value)
+
+        // Re-activating with the same random seed (0) must pick a different motto
+        repeat(6) { idx ->
+            viewModel.registerEasterEggClick(nowMs = 20_000L + idx * 100L) { 0 }
+        }
+        assertEquals(0, viewModel.registerEasterEggClick(nowMs = 20_700L) { 0 })
+        assertTrue(viewModel.easterEggActive.value)
+        val secondMotto = viewModel.easterEggMotto.value
+        assertTrue(!secondMotto.isNullOrBlank())
+        assertNotEquals(firstMotto, secondMotto)
     }
 }

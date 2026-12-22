@@ -47,6 +47,7 @@ class LocalWebServer(
     private val lock = Any()
     @Volatile
     private var serverSocket: ServerSocket? = null
+    private val activeClientSockets = mutableSetOf<Socket>()
     private var serverJob: Job? = null
     private var scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -187,11 +188,14 @@ class LocalWebServer(
     fun stop() {
         val jobToCancel: Job?
         val socketToClose: ServerSocket?
+        val clientsToClose: List<Socket>
         val boundPort: Int
         synchronized(lock) {
             isRunning = false
             socketToClose = serverSocket
             serverSocket = null
+            clientsToClose = activeClientSockets.toList()
+            activeClientSockets.clear()
             jobToCancel = serverJob
             serverJob = null
             boundPort = activePort
@@ -202,13 +206,22 @@ class LocalWebServer(
             }
         }
         runCatching { socketToClose?.close() }
+        clientsToClose.forEach { client -> runCatching { client.close() } }
         jobToCancel?.cancel()
         scope.coroutineContext[Job]?.cancelChildren()
         onStateChanged?.invoke(false, boundPort)
     }
 
     private fun handleClient(socket: Socket) {
-        socket.use { s ->
+        synchronized(lock) {
+            if (!isRunning) {
+                runCatching { socket.close() }
+                return
+            }
+            activeClientSockets.add(socket)
+        }
+        try {
+            socket.use { s ->
             try {
                 s.soTimeout = 8000
                 val input = BufferedInputStream(s.getInputStream())
@@ -511,6 +524,11 @@ class LocalWebServer(
                 }
             } catch (e: Exception) {
                 Log.e(tag, "Client handle error", e)
+            }
+            }
+        } finally {
+            synchronized(lock) {
+                activeClientSockets.remove(socket)
             }
         }
     }

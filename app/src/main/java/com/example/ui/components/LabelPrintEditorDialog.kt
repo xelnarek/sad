@@ -35,6 +35,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -204,14 +205,21 @@ fun LabelPrintEditorDialog(
                         ) {
                             Text(tpl.name, color = if (active) ChromePlatinum else TextPrimary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                             if (!tpl.isBuiltIn) {
-                                Icon(
-                                    Icons.Outlined.Delete,
-                                    contentDescription = "Usuń szablon",
-                                    tint = MicroStatusError,
+                                Box(
                                     modifier = Modifier
-                                        .size(18.dp)
-                                        .clickable { onDeleteTemplate(tpl.id) }
-                                )
+                                        .minimumInteractiveComponentSize()
+                                        .size(32.dp)
+                                        .clip(RoundedCornerShape(6.dp))
+                                        .clickable { onDeleteTemplate(tpl.id) },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        Icons.Outlined.Delete,
+                                        contentDescription = "Usuń szablon",
+                                        tint = MicroStatusError,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
                             }
                         }
                     }

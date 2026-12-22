@@ -2027,8 +2027,20 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // Easter Egg & Mode
+    data class EasterEggMotto(val badgeText: String, val speechText: String)
     val easterEggActive = MutableStateFlow(false)
+    val easterEggMotto = MutableStateFlow<String?>(null)
     private var easterEggClickCount = 0
+    private var lastEasterEggClickAtMs = 0L
+    private var lastEasterEggMottoIndex = -1
+    private val easterEggClickWindowMs = 3_000L
+    private val easterEggMottos = listOf(
+        EasterEggMotto("DTA do boju!", "DTA do boju! Na pier do lamy!"),
+        EasterEggMotto("Rampa pełna, tempo 100%", "Rampa pełna, tempo sto procent! DTA daje radę!"),
+        EasterEggMotto("Zero opóźnień na bramie", "Zero opóźnień na bramie! DTA trzyma kurs!"),
+        EasterEggMotto("Skaner grzeje się do czerwoności", "Skaner grzeje się do czerwoności! Lecimy z paletami!"),
+        EasterEggMotto("Brygada DTA w trybie turbo", "Brygada DTA w trybie turbo! Wszystkie przesyłki pod kontrolą!")
+    )
 
     // System Diagnostics Tests
     private val _testResults = MutableStateFlow<List<SystemTestResult>>(emptyList())
@@ -2313,17 +2325,61 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         speak(if (voiceMode.value == "long") "Tryb głosu pełny" else "Tryb głosu krótki")
     }
 
-    fun registerEasterEggClick() {
+    fun registerEasterEggClick(
+        nowMs: Long = System.currentTimeMillis(),
+        randomIndexProvider: (Int) -> Int = { size -> kotlin.random.Random.nextInt(size) }
+    ): Int {
+        if (lastEasterEggClickAtMs > 0L && nowMs - lastEasterEggClickAtMs > easterEggClickWindowMs) {
+            easterEggClickCount = 0
+        }
+        lastEasterEggClickAtMs = nowMs
         easterEggClickCount++
         if (easterEggClickCount >= 7) {
-            easterEggActive.value = !easterEggActive.value
             easterEggClickCount = 0
-            if (easterEggActive.value) {
-                speak("DTA do boju! Na pier do lamy!")
+            lastEasterEggClickAtMs = 0L
+            if (!easterEggActive.value) {
+                activateEasterEgg(randomIndexProvider)
             } else {
-                speak("Tryb bojowy wyłączony")
+                deactivateEasterEgg()
             }
+            return 0
         }
+        return easterEggClickCount
+    }
+
+    private fun activateEasterEgg(randomIndexProvider: (Int) -> Int) {
+        val nextIndex = pickNextEasterEggMottoIndex(randomIndexProvider)
+        lastEasterEggMottoIndex = nextIndex
+        val motto = easterEggMottos[nextIndex]
+        easterEggMotto.value = motto.badgeText
+        easterEggActive.value = true
+        if (audioEnabled.value) {
+            ttsHelper.playBeepComplete()
+        }
+        speak(motto.speechText)
+    }
+
+    private fun pickNextEasterEggMottoIndex(randomIndexProvider: (Int) -> Int): Int {
+        val size = easterEggMottos.size
+        if (size <= 1) return 0
+        val candidate = randomIndexProvider(size).coerceIn(0, size - 1)
+        return if (candidate == lastEasterEggMottoIndex) {
+            (candidate + 1) % size
+        } else {
+            candidate
+        }
+    }
+
+    fun deactivateEasterEgg() {
+        if (!easterEggActive.value && easterEggMotto.value == null) return
+        easterEggActive.value = false
+        easterEggMotto.value = null
+        easterEggClickCount = 0
+        lastEasterEggClickAtMs = 0L
+        if (audioEnabled.value) {
+            ttsHelper.playBeepDuplicate()
+        }
+        speak("Tryb bojowy wyłączony")
     }
 
     fun speak(text: String) {

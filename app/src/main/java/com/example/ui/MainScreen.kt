@@ -6,7 +6,11 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
@@ -412,6 +416,7 @@ fun MainScreen(
                             viewModel = viewModel,
                             onOpenOnlineUsers = { showOnlineUsersDialog = true }
                         )
+                        DtaEasterEggBanner(viewModel = viewModel)
                         AnimatedVisibility(
                             visible = showSectorWidget,
                             enter = expandVertically(tween(160, easing = FastOutSlowInEasing)) + fadeIn(tween(150)),
@@ -1350,3 +1355,77 @@ private fun PaczkiInlineSyncBanner(
     }
 }
 
+@Composable
+private fun DtaEasterEggBanner(viewModel: AppViewModel) {
+    val active by viewModel.easterEggActive.collectAsStateWithLifecycle()
+    val motto by viewModel.easterEggMotto.collectAsStateWithLifecycle()
+
+    AnimatedVisibility(
+        visible = active,
+        enter = expandVertically(tween(180, easing = FastOutSlowInEasing)) + fadeIn(tween(160)),
+        exit = shrinkVertically(tween(150, easing = FastOutSlowInEasing)) + fadeOut(tween(120))
+    ) {
+        val pulseTransition = rememberInfiniteTransition(label = "dta_badge_pulse")
+        val pulseAlpha by pulseTransition.animateFloat(
+            initialValue = 0.42f,
+            targetValue = 0.92f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1250, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "dta_badge_alpha"
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(ChromeBarSurface)
+                .padding(horizontal = 12.dp, vertical = 4.dp)
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(SurfaceDarkElevated)
+                .border(1.dp, SegmentCyan.copy(alpha = pulseAlpha), RoundedCornerShape(10.dp))
+                .clickable { viewModel.deactivateEasterEgg() }
+                .padding(horizontal = 10.dp, vertical = 6.dp)
+                .testTag("dta_easter_egg_badge"),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.weight(1f)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .background(SegmentCyan.copy(alpha = pulseAlpha), CircleShape)
+                )
+                Text(
+                    text = "TRYB DTA",
+                    color = ChromePlatinum,
+                    fontFamily = JetBrainsMonoFontFamily,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    modifier = Modifier
+                        .background(SurfaceInput, RoundedCornerShape(6.dp))
+                        .border(1.dp, BorderLight.copy(alpha = 0.7f), RoundedCornerShape(6.dp))
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                )
+                Text(
+                    text = motto ?: "DTA do boju!",
+                    color = TextPrimary,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Icon(
+                imageVector = Icons.Outlined.Close,
+                contentDescription = "Wyłącz tryb DTA",
+                tint = TextSecondary,
+                modifier = Modifier.size(16.dp)
+            )
+        }
+    }
+}

@@ -346,7 +346,7 @@ internal fun GateHourlyMovementSchedule(
         val cal = Calendar.getInstance(Locale.forLanguageTag("pl-PL")).apply {
             add(Calendar.DAY_OF_YEAR, dayOffset)
         }
-        SimpleDateFormat("dd.MM.yyyy (EEEE)", Locale.forLanguageTag("pl-PL")).format(cal.time)
+        formatGateDayWithWeekday(cal.time)
     }
 
     val unitsByDelivery = remember(allUnits) { allUnits.groupBy { it.deliveryId } }

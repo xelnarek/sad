@@ -1554,6 +1554,17 @@ class GateStoreTest {
         assertTrue(pkg.isDeliverySuggestedOnly)
     }
 
+    @Test
+    fun `GateDateFormatters format and parse dates safely without null assertions`() {
+        val ms = requireNotNull(com.example.gate.parseGatePlannedDateMillis("21.12.2026 14:35"))
+        assertEquals("2026-12-21", com.example.gate.formatGateIsoDate(ms))
+        assertEquals("14:35", com.example.gate.formatGateTime24(ms))
+        assertEquals("21.12.2026", com.example.gate.formatGateDayLabel(java.util.Date(ms)))
+        assertTrue(com.example.gate.formatGateDayWithWeekday(java.util.Date(ms)).startsWith("21.12.2026"))
+        assertNull(com.example.gate.parseGatePlannedDateMillis("   "))
+        assertNull(com.example.gate.parseGatePlannedDateMillis("99.99.2026"))
+    }
+
 }
 
 
