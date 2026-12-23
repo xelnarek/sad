@@ -1624,8 +1624,7 @@ fun GateScreen(
                             photos = withContext(Dispatchers.IO) { store.listDeliveryPhotos(delivery.id) }
                         }
                     },
-                    onCreateDelivery = { ref, kind, supplier, plannedUnits, weightKg, alley, notes, plannedAt, ramp, slotStart, slotEnd,
-                                         principal, bookingRef, fileHbl, shipper, consignee, etd, originKind, adrUnCode, sealNumbers ->
+                    onCreateDelivery = { payload ->
                         if (!canCreateDeliveryEffective) {
                             val err = "Brak uprawnień — nowe dostawy i awizacje wprowadza wyłącznie BIURO lub KIEROWNIK."
                             postStatus(err, isError = true)
@@ -1636,27 +1635,34 @@ fun GateScreen(
                         scope.launch {
                             val result = withContext(Dispatchers.IO) {
                                 store.createDelivery(
-                                    reference = ref,
-                                    kind = kind,
-                                    supplier = supplier,
-                                    plannedUnits = plannedUnits,
-                                    grossWeightKg = weightKg,
-                                    alley = alley,
-                                    notes = notes,
-                                    plannedAt = plannedAt,
+                                    reference = payload.reference,
+                                    kind = payload.kind,
+                                    supplier = payload.supplier,
+                                    plannedUnits = payload.plannedUnits,
+                                    grossWeightKg = payload.grossWeightKg,
+                                    alley = payload.alley,
+                                    notes = payload.notes,
+                                    plannedAt = payload.plannedAt,
                                     operatorName = activeUser,
-                                    ramp = ramp,
-                                    slotStartTime = slotStart,
-                                    slotEndTime = slotEnd,
-                                    principal = principal,
-                                    bookingRef = bookingRef,
-                                    fileHbl = fileHbl,
-                                    shipper = shipper,
-                                    consignee = consignee,
-                                    etd = etd,
-                                    originKind = originKind,
-                                    adrUnCode = adrUnCode,
-                                    sealNumbers = sealNumbers
+                                    ramp = payload.ramp,
+                                    slotStartTime = payload.slotStartTime,
+                                    slotEndTime = payload.slotEndTime,
+                                    principal = payload.principal,
+                                    bookingRef = payload.bookingRef,
+                                    fileHbl = payload.fileHbl,
+                                    shipper = payload.shipper,
+                                    consignee = payload.consignee,
+                                    etd = payload.etd,
+                                    originKind = payload.originKind,
+                                    adrUnCode = payload.adrUnCode,
+                                    adrClass = payload.adrClass,
+                                    adrPackingGroup = payload.adrPackingGroup,
+                                    adrNotes = payload.adrNotes,
+                                    sealNumbers = payload.sealNumbers,
+                                    priority = payload.priority,
+                                    containerType = payload.containerType,
+                                    containerNumber = payload.containerNumber,
+                                    cutOffAt = payload.cutOffAt
                                 )
                             }
                             busy = false
@@ -2479,7 +2485,8 @@ fun GateScreen(
         GateEditDossierDialog(
             delivery = target,
             onDismiss = { editDossierDelivery = null },
-            onSave = { principal, bookingRef, fileHbl, shipper, consignee, etd, originKind, sealNumbers, supplier, plannedUnits, grossWeightKg, notes ->
+            onSave = { principal, bookingRef, fileHbl, shipper, consignee, etd, originKind, sealNumbers, supplier, plannedUnits, grossWeightKg, notes,
+                       priority, containerType, containerNumber, cutOffAt ->
                 editDossierDelivery = null
                 busy = true
                 scope.launch {
@@ -2498,7 +2505,12 @@ fun GateScreen(
                             plannedUnits = plannedUnits,
                             grossWeightKg = grossWeightKg,
                             notes = notes,
-                            operatorName = activeUser
+                            operatorName = activeUser,
+                            priority = priority,
+                            containerType = containerType,
+                            containerNumber = containerNumber,
+                            cutOffAt = cutOffAt,
+                            updateLogisticsFields = true
                         )
                     }
                     busy = false

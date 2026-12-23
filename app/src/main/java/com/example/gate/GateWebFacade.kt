@@ -190,6 +190,13 @@ class GateWebFacade(
                             put("cirNotes", d.cirNotes)
                             put("reportSentAt", d.reportSentAt ?: JSONObject.NULL)
                             put("reportSentBy", d.reportSentBy ?: JSONObject.NULL)
+                            val cutOff = computeDeliveryCutOffStatus(d, now)
+                            put("priority", d.priority.name)
+                            put("containerType", d.containerType ?: JSONObject.NULL)
+                            put("containerNumber", d.containerNumber ?: JSONObject.NULL)
+                            put("cutOffAt", d.cutOffAt ?: JSONObject.NULL)
+                            put("cutOffSeverity", cutOff.severity.name)
+                            put("cutOffLabel", cutOff.label)
                             put("slaStatus", sla.status.name)
                             put("slaLabel", sla.label)
                             put("delayMinutes", sla.delayMinutes)
@@ -488,7 +495,11 @@ class GateWebFacade(
                     adrClass = payload.optNullableString("adrClass"),
                     adrPackingGroup = packingGroup,
                     adrNotes = payload.optCleanString("adrNotes"),
-                    sealNumbers = payload.optCleanString("sealNumbers")
+                    sealNumbers = payload.optCleanString("sealNumbers"),
+                    priority = GateDeliveryPriority.fromRaw(payload.optNullableString("priority")),
+                    containerType = payload.optNullableString("containerType"),
+                    containerNumber = payload.optNullableString("containerNumber"),
+                    cutOffAt = payload.optNullableLong("cutOffAt")
                 )
                 if (res is GateResult.Success) {
                     val cirStatus = payload.optNullableString("cirStatus")?.uppercase(Locale.ROOT)
@@ -526,7 +537,12 @@ class GateWebFacade(
                     plannedUnits = payload.optSafeInt("plannedUnits", 0),
                     grossWeightKg = payload.optNullableDouble("grossWeightKg"),
                     notes = payload.optCleanString("notes"),
-                    operatorName = op
+                    operatorName = op,
+                    priority = payload.optNullableString("priority")?.let { GateDeliveryPriority.fromRaw(it) },
+                    containerType = payload.optNullableString("containerType"),
+                    containerNumber = payload.optNullableString("containerNumber"),
+                    cutOffAt = payload.optNullableLong("cutOffAt"),
+                    updateLogisticsFields = payload.has("priority") || payload.has("containerType") || payload.has("containerNumber") || payload.has("cutOffAt")
                 )
                 if (res is GateResult.Success) {
                     val requestedAlley = payload.optCleanString("alley")

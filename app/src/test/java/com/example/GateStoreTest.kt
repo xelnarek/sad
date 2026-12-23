@@ -1565,7 +1565,100 @@ class GateStoreTest {
         assertNull(com.example.gate.parseGatePlannedDateMillis("99.99.2026"))
     }
 
+    @Test
+    fun `delivery priority container and cutOffAt persist across create dossier update and v7 to v8 migration`() {
+        val cutOff = System.currentTimeMillis() + 90L * 60_000L
+        val created = (store.createDelivery(
+            reference = "EXP-LOG-8",
+            kind = GateDeliveryKind.EXPORT,
+            supplier = "MSC Carrier",
+            plannedUnits = 12,
+            grossWeightKg = 2400.0,
+            alley = "EXP-KONTENER-A",
+            notes = "Pilny kontener",
+            operatorName = "Biuro",
+            priority = com.example.gate.GateDeliveryPriority.URGENT,
+            containerType = "40'HC",
+            containerNumber = "  mscu 1234567  ",
+            cutOffAt = cutOff
+        ) as GateResult.Success).value
+
+        val loaded = requireNotNull(store.getDeliveryById(created.id))
+        assertEquals(com.example.gate.GateDeliveryPriority.URGENT, loaded.priority)
+        assertEquals("40'HC", loaded.containerType)
+        assertEquals("MSCU 1234567", loaded.containerNumber)
+        assertEquals(cutOff, loaded.cutOffAt)
+
+        val updated = (store.updateDeliveryDossier(
+            deliveryId = loaded.id,
+            principal = "Klient A",
+            bookingRef = "BK-8",
+            fileHbl = "HBL-8",
+            shipper = "S",
+            consignee = "C",
+            etd = "2026-12-30",
+            originKind = "PIERWOTNE",
+            sealNumbers = "PL123",
+            supplier = "MSC Carrier",
+            plannedUnits = 14,
+            grossWeightKg = 2600.0,
+            notes = "Zmiana na HIGH",
+            operatorName = "Kierownik",
+            priority = com.example.gate.GateDeliveryPriority.HIGH,
+            containerType = "TIR",
+            containerNumber = "dw-99887",
+            cutOffAt = null,
+            updateLogisticsFields = true
+        ) as GateResult.Success).value
+        assertEquals(com.example.gate.GateDeliveryPriority.HIGH, updated.priority)
+        assertEquals("TIR", updated.containerType)
+        assertEquals("DW-99887", updated.containerNumber)
+        assertNull(updated.cutOffAt)
+
+        // Verify v7 -> v8 additive upgrade preserves legacy delivery with safe defaults
+        store.close()
+        val db = android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(
+            context.getDatabasePath("gate_v7_test.db"),
+            null
+        )
+        try {
+            db.execSQL(
+                """CREATE TABLE gate_deliveries(
+                    id TEXT PRIMARY KEY NOT NULL, reference TEXT NOT NULL, kind TEXT NOT NULL,
+                    supplier TEXT NOT NULL, planned_units INTEGER NOT NULL, gross_weight_kg REAL,
+                    alley TEXT NOT NULL, notes TEXT NOT NULL, created_at INTEGER NOT NULL, closed_at INTEGER,
+                    ramp TEXT, arrival_at INTEGER, planned_at INTEGER, slot_start_time INTEGER, slot_end_time INTEGER,
+                    updated_at INTEGER NOT NULL DEFAULT 0, principal TEXT NOT NULL DEFAULT '',
+                    booking_ref TEXT NOT NULL DEFAULT '', file_hbl TEXT NOT NULL DEFAULT '',
+                    shipper TEXT NOT NULL DEFAULT '', consignee TEXT NOT NULL DEFAULT '', etd TEXT NOT NULL DEFAULT '',
+                    origin_kind TEXT NOT NULL DEFAULT 'PIERWOTNE', adr_un_code TEXT, adr_class TEXT,
+                    adr_packing_group TEXT, adr_notes TEXT NOT NULL DEFAULT '', seal_numbers TEXT NOT NULL DEFAULT '',
+                    cir_status TEXT, cir_notes TEXT NOT NULL DEFAULT '', report_sent_at INTEGER, report_sent_by TEXT
+                )"""
+            )
+            db.execSQL(
+                "INSERT INTO gate_deliveries(id,reference,kind,supplier,planned_units,alley,notes,created_at,updated_at) " +
+                    "VALUES('legacy-1','LEG-01','IMPORT','Sup',2,'AL-01','',1000,1000)"
+            )
+            val migrator = GateStore(context)
+            migrator.onUpgrade(db, 7, 8)
+            migrator.close()
+
+            db.rawQuery(
+                "SELECT reference, priority, container_type, container_number, cut_off_at FROM gate_deliveries WHERE id='legacy-1'",
+                null
+            ).use { c ->
+                assertTrue(c.moveToFirst())
+                assertEquals("LEG-01", c.getString(0))
+                assertEquals("NORMAL", c.getString(1))
+                assertTrue(c.isNull(2))
+                assertTrue(c.isNull(3))
+                assertTrue(c.isNull(4))
+            }
+        } finally {
+            db.close()
+            context.deleteDatabase("gate_v7_test.db")
+        }
+    }
+
 }
-
-
-

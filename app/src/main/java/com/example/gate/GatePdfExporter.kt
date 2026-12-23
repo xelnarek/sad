@@ -181,15 +181,24 @@ object GatePdfExporter {
                             d.arrivedAt != null -> "RAMPA ${d.ramp ?: "—"}"
                             else -> "OCZEKUJE"
                         }
+                        val priorityPart = if (d.priority != GateDeliveryPriority.NORMAL) " • ${d.priority.shortLabel}" else ""
+                        val containerPart = d.formatContainerLabel().takeIf { it.isNotBlank() }?.let { " • $it" }.orEmpty()
+                        val cutOff = computeDeliveryCutOffStatus(d, now)
+                        val cutOffPart = if (cutOff.severity != GateCutOffSeverity.NONE) " • ${cutOff.label}" else ""
                         val bookingPart = if (d.bookingRef.isNotBlank()) " • Booking: ${d.bookingRef}" else ""
                         val hblPart = if (d.fileHbl.isNotBlank()) " • HBL: ${d.fileHbl}" else ""
                         val adrPart = if (d.hasAdr) " • ADR(${d.formatAdrBadge()})" else ""
                         val cirPart = if (!d.cirStatus.isNullOrBlank()) " • C.I.R.: ${d.cirStatus}" else ""
-                        val line = "${d.kind.name} ${d.reference}$bookingPart$hblPart • ${d.principal.ifBlank { d.supplier.ifBlank { "Brak zleceniodawcy" } }} • " +
+                        val line = "${d.kind.name} ${d.reference}$priorityPart$containerPart$cutOffPart$bookingPart$hblPart • ${d.principal.ifBlank { d.supplier.ifBlank { "Brak zleceniodawcy" } }} • " +
                             "Szt: ${d.actualUnits}/${d.plannedUnits}$weightPart • Alejka (bez reg.): ${d.alley}$adrPart$cirPart • $statusLabel • SLA: ${sla.label}"
                         val p = when {
-                            sla.status == GateSlaStatus.DELAYED || sla.status == GateSlaStatus.OVERDUE_WAITING -> alertPaint
-                            d.hasAdr -> warnPaint
+                            d.priority == GateDeliveryPriority.URGENT ||
+                                cutOff.severity == GateCutOffSeverity.OVERDUE ||
+                                sla.status == GateSlaStatus.DELAYED ||
+                                sla.status == GateSlaStatus.OVERDUE_WAITING -> alertPaint
+                            d.priority == GateDeliveryPriority.HIGH ||
+                                cutOff.severity == GateCutOffSeverity.SOON ||
+                                d.hasAdr -> warnPaint
                             else -> bodyPaint
                         }
                         drawWrappedLine(line, p)

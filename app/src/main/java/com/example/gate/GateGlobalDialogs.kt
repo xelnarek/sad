@@ -44,6 +44,7 @@ private val ADR_PRESETS = listOf(
     AdrPreset(label = "UN 1993 • Ciecz palna (C:3, P:III)", unCode = "1993", adrClass = "3", packingGroup = "III")
 )
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun GateEditDossierDialog(
     delivery: GateDelivery,
@@ -60,7 +61,11 @@ internal fun GateEditDossierDialog(
         supplier: String,
         plannedUnits: Int,
         grossWeightKg: Double?,
-        notes: String
+        notes: String,
+        priority: GateDeliveryPriority,
+        containerType: String?,
+        containerNumber: String?,
+        cutOffAt: Long?
     ) -> Unit
 ) {
     var principal by remember(delivery) { mutableStateOf(delivery.principal) }
@@ -75,6 +80,11 @@ internal fun GateEditDossierDialog(
     var plannedUnits by remember(delivery) { mutableStateOf(delivery.plannedUnits.toString()) }
     var grossWeight by remember(delivery) { mutableStateOf(delivery.grossWeightKg?.let { formatGateWeightKg(it) }.orEmpty()) }
     var notes by remember(delivery) { mutableStateOf(delivery.notes) }
+    var priority by remember(delivery) { mutableStateOf(delivery.priority) }
+    var containerType by remember(delivery) { mutableStateOf(GateContainerType.fromRaw(delivery.containerType)) }
+    var containerNumber by remember(delivery) { mutableStateOf(delivery.containerNumber.orEmpty()) }
+    var cutOffText by remember(delivery) { mutableStateOf(delivery.cutOffAt?.let { formatGateDateTime(it) }.orEmpty()) }
+    val cutOffParse = remember(cutOffText) { parseGateDateStrict(cutOffText, "CUT-OFF") }
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -150,6 +160,61 @@ internal fun GateEditDossierDialog(
                     )
                 }
 
+                Text("Priorytet i kontener / CUT-OFF:", color = TextSecondary, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    GateDeliveryPriority.entries.forEach { p ->
+                        val sel = priority == p
+                        val accent = when (p) {
+                            GateDeliveryPriority.NORMAL -> SteelAccent
+                            GateDeliveryPriority.HIGH -> MicroStatusWarning
+                            GateDeliveryPriority.URGENT -> MicroStatusError
+                        }
+                        FilterChip(
+                            selected = sel,
+                            onClick = { priority = p },
+                            label = { Text(p.label, fontSize = 10.sp, fontWeight = FontWeight.Bold) },
+                            colors = gateMonochromeChipColors(),
+                            border = androidx.compose.foundation.BorderStroke(if (sel) 1.5.dp else 1.dp, if (sel) accent else BorderDark),
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                        )
+                    }
+                }
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    GateContainerType.entries.forEach { ct ->
+                        val sel = containerType == ct
+                        FilterChip(
+                            selected = sel,
+                            onClick = { containerType = if (sel) null else ct },
+                            label = { Text(ct.label, fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
+                            colors = gateMonochromeChipColors(),
+                            border = gateMonochromeChipBorder(sel),
+                            modifier = Modifier.heightIn(min = 48.dp)
+                        )
+                    }
+                }
+                GateTextField(
+                    value = containerNumber,
+                    onValueChange = { containerNumber = it.uppercase().take(32) },
+                    label = "Nr kontenera / naczepy (opcj.)",
+                    modifier = Modifier.fillMaxWidth()
+                )
+                GateTextField(
+                    value = cutOffText,
+                    onValueChange = { cutOffText = it },
+                    label = "Termin CUT-OFF (dd.MM.yyyy HH:mm)",
+                    modifier = Modifier.fillMaxWidth()
+                )
+                if (cutOffParse is GateDateParseResult.Invalid) {
+                    Text(cutOffParse.message, color = MicroStatusError, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+                }
+
                 GateTextField(notes, { notes = it }, "Uwagi operacyjne", Modifier.fillMaxWidth())
 
                 Row(
@@ -160,6 +225,7 @@ internal fun GateEditDossierDialog(
                         Text("ANULUJ", color = TextMuted, fontWeight = FontWeight.Bold)
                     }
                     Button(
+                        enabled = cutOffParse !is GateDateParseResult.Invalid,
                         onClick = {
                             onSave(
                                 principal.trim(),
@@ -173,7 +239,11 @@ internal fun GateEditDossierDialog(
                                 supplier.trim(),
                                 plannedUnits.toIntOrNull()?.coerceAtLeast(1) ?: delivery.plannedUnits,
                                 grossWeight.replace(',', '.').toDoubleOrNull(),
-                                notes.trim()
+                                notes.trim(),
+                                priority,
+                                containerType?.label,
+                                normalizeGateContainerNumber(containerNumber),
+                                (cutOffParse as? GateDateParseResult.Valid)?.millis
                             )
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),

@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import java.util.UUID
 
 /** Separate local database: GATE never writes into KapiKluska/T1 collections. */
-class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext, "gate_operations.db", null, 7) {
+class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext, "gate_operations.db", null, 8) {
     private val _outboxEvents = MutableSharedFlow<Long>(
         extraBufferCapacity = 1,
         onBufferOverflow = BufferOverflow.DROP_OLDEST
@@ -58,7 +58,11 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
                 cir_status TEXT,
                 cir_notes TEXT NOT NULL DEFAULT '',
                 report_sent_at INTEGER,
-                report_sent_by TEXT
+                report_sent_by TEXT,
+                priority TEXT NOT NULL DEFAULT 'NORMAL',
+                container_type TEXT,
+                container_number TEXT,
+                cut_off_at INTEGER
             )"""
         )
         db.execSQL(
@@ -281,6 +285,12 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
 
             db.execSQL("ALTER TABLE gate_photos ADD COLUMN category TEXT NOT NULL DEFAULT 'OTHER'")
         }
+        if (oldVersion < 8) {
+            db.execSQL("ALTER TABLE gate_deliveries ADD COLUMN priority TEXT NOT NULL DEFAULT 'NORMAL'")
+            db.execSQL("ALTER TABLE gate_deliveries ADD COLUMN container_type TEXT")
+            db.execSQL("ALTER TABLE gate_deliveries ADD COLUMN container_number TEXT")
+            db.execSQL("ALTER TABLE gate_deliveries ADD COLUMN cut_off_at INTEGER")
+        }
     }
 
     @Synchronized
@@ -308,7 +318,11 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
         adrClass: String? = null,
         adrPackingGroup: String? = null,
         adrNotes: String = "",
-        sealNumbers: String = ""
+        sealNumbers: String = "",
+        priority: GateDeliveryPriority = GateDeliveryPriority.NORMAL,
+        containerType: String? = null,
+        containerNumber: String? = null,
+        cutOffAt: Long? = null
     ): GateResult<GateDelivery> {
         val ref = reference.trim()
         if (ref.isBlank()) return GateResult.Error("Podaj numer awizacji / przesyłki.")
@@ -326,6 +340,9 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
         }
         val cleanAdrClass = adrClass?.trim()?.takeIf { it.isNotBlank() }
         val cleanAdrPacking = adrPackingGroup?.trim()?.uppercase()?.takeIf { it.isNotBlank() }
+        val cleanContainerType = GateContainerType.fromRaw(containerType)?.label
+            ?: containerType?.trim()?.take(24)?.takeIf { it.isNotBlank() }
+        val cleanContainerNumber = normalizeGateContainerNumber(containerNumber)
         val effectivePlannedAt = plannedAt ?: slotStartTime
         val id = UUID.randomUUID().toString()
         val now = System.currentTimeMillis()
@@ -369,6 +386,10 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
                     if (cleanAdrPacking != null) put("adr_packing_group", cleanAdrPacking)
                     put("adr_notes", adrNotes.trim())
                     put("seal_numbers", sealNumbers.trim())
+                    put("priority", priority.name)
+                    if (cleanContainerType != null) put("container_type", cleanContainerType)
+                    if (cleanContainerNumber != null) put("container_number", cleanContainerNumber)
+                    if (cutOffAt != null) put("cut_off_at", cutOffAt)
                     put("updated_at", now)
                 })
                 enqueueOutbox(db, ENTITY_DELIVERY, id, OP_UPSERT, now)
@@ -494,7 +515,11 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
                     adrClass = cleanAdrClass,
                     adrPackingGroup = cleanAdrPacking,
                     adrNotes = adrNotes.trim(),
-                    sealNumbers = sealNumbers.trim()
+                    sealNumbers = sealNumbers.trim(),
+                    priority = priority,
+                    containerType = cleanContainerType,
+                    containerNumber = cleanContainerNumber,
+                    cutOffAt = cutOffAt
                 )
             )
         } catch (_: Exception) {
@@ -517,7 +542,12 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
         plannedUnits: Int,
         grossWeightKg: Double?,
         notes: String,
-        operatorName: String = ""
+        operatorName: String = "",
+        priority: GateDeliveryPriority? = null,
+        containerType: String? = null,
+        containerNumber: String? = null,
+        cutOffAt: Long? = null,
+        updateLogisticsFields: Boolean = false
     ): GateResult<GateDelivery> {
         if (plannedUnits < 0) return GateResult.Error("Planowana liczba jednostek nie może być ujemna.")
         if (grossWeightKg != null && grossWeightKg < 0.0) return GateResult.Error("Waga deklarowana nie może być ujemna.")
@@ -543,6 +573,15 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
                     put("planned_units", plannedUnits)
                     if (grossWeightKg != null) put("gross_weight_kg", grossWeightKg) else putNull("gross_weight_kg")
                     put("notes", notes.trim().take(1000))
+                    if (updateLogisticsFields) {
+                        put("priority", (priority ?: existing.priority).name)
+                        val cleanCType = GateContainerType.fromRaw(containerType)?.label
+                            ?: containerType?.trim()?.take(24)?.takeIf { it.isNotBlank() }
+                        val cleanCNum = normalizeGateContainerNumber(containerNumber)
+                        if (cleanCType != null) put("container_type", cleanCType) else putNull("container_type")
+                        if (cleanCNum != null) put("container_number", cleanCNum) else putNull("container_number")
+                        if (cutOffAt != null) put("cut_off_at", cutOffAt) else putNull("cut_off_at")
+                    }
                     put("updated_at", now)
                 },
                 "id=?",
@@ -2833,7 +2872,11 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
         cirStatus = if (isNull(29)) null else getString(29),
         cirNotes = if (isNull(30)) "" else getString(30),
         reportSentAt = if (isNull(31)) null else getLong(31),
-        reportSentBy = if (isNull(32)) null else getString(32)
+        reportSentBy = if (isNull(32)) null else getString(32),
+        priority = GateDeliveryPriority.fromRaw(if (isNull(33)) null else getString(33)),
+        containerType = if (isNull(34)) null else getString(34),
+        containerNumber = if (isNull(35)) null else getString(35),
+        cutOffAt = if (isNull(36)) null else getLong(36)
     )
 
     private fun android.database.Cursor.toGateUnit(): GateUnit = GateUnit(
@@ -2975,7 +3018,7 @@ class GateStore(context: Context) : SQLiteOpenHelper(context.applicationContext,
         fun assignmentDocId(dispatchId: String, unitId: String): String = "${dispatchId}_${unitId}"
 
         private const val DELIVERY_SELECT_COLS_ALIASED =
-            "d.id,d.reference,d.kind,d.supplier,d.planned_units,d.gross_weight_kg,d.alley,d.notes,d.created_at,d.closed_at,(SELECT COUNT(*) FROM gate_units u WHERE u.delivery_id=d.id),d.ramp,d.arrival_at,d.planned_at,d.updated_at,d.slot_start_time,d.slot_end_time,d.principal,d.booking_ref,d.file_hbl,d.shipper,d.consignee,d.etd,d.origin_kind,d.adr_un_code,d.adr_class,d.adr_packing_group,d.adr_notes,d.seal_numbers,d.cir_status,d.cir_notes,d.report_sent_at,d.report_sent_by"
+            "d.id,d.reference,d.kind,d.supplier,d.planned_units,d.gross_weight_kg,d.alley,d.notes,d.created_at,d.closed_at,(SELECT COUNT(*) FROM gate_units u WHERE u.delivery_id=d.id),d.ramp,d.arrival_at,d.planned_at,d.updated_at,d.slot_start_time,d.slot_end_time,d.principal,d.booking_ref,d.file_hbl,d.shipper,d.consignee,d.etd,d.origin_kind,d.adr_un_code,d.adr_class,d.adr_packing_group,d.adr_notes,d.seal_numbers,d.cir_status,d.cir_notes,d.report_sent_at,d.report_sent_by,d.priority,d.container_type,d.container_number,d.cut_off_at"
         private const val UNIT_SELECT_COLS =
             "id,delivery_id,external_code,unit_type,length_cm,width_cm,height_cm,state,dispatch_id,created_at,blocked_reason,blocked_at,updated_at,origin,package_count,gross_weight_kg,location,seal_number,created_by"
         private const val UNIT_SELECT_COLS_ALIASED =

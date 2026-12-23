@@ -40,6 +40,10 @@ internal object GateFirestoreMapper {
             put("cirNotes", delivery.cirNotes)
             delivery.reportSentAt?.let { put("reportSentAt", it) }
             delivery.reportSentBy?.takeIf { it.isNotBlank() }?.let { put("reportSentBy", it) }
+            put("priority", delivery.priority.name)
+            delivery.containerType?.takeIf { it.isNotBlank() }?.let { put("containerType", it) }
+            delivery.containerNumber?.takeIf { it.isNotBlank() }?.let { put("containerNumber", it) }
+            delivery.cutOffAt?.let { put("cutOffAt", it) }
             put("createdByUid", uid)
             put("updatedByUid", uid)
             put("serverCreatedAt", FieldValue.serverTimestamp())
@@ -81,6 +85,10 @@ internal object GateFirestoreMapper {
             "cirNotes" to delivery.cirNotes,
             "reportSentAt" to (delivery.reportSentAt ?: FieldValue.delete()),
             "reportSentBy" to (delivery.reportSentBy?.takeIf { it.isNotBlank() } ?: FieldValue.delete()),
+            "priority" to delivery.priority.name,
+            "containerType" to (delivery.containerType?.takeIf { it.isNotBlank() } ?: FieldValue.delete()),
+            "containerNumber" to (delivery.containerNumber?.takeIf { it.isNotBlank() } ?: FieldValue.delete()),
+            "cutOffAt" to (delivery.cutOffAt ?: FieldValue.delete()),
             "updatedByUid" to uid,
             "serverUpdatedAt" to FieldValue.serverTimestamp()
         )
@@ -359,7 +367,11 @@ internal object GateFirestoreMapper {
             cirStatus = doc.getString("cirStatus"),
             cirNotes = doc.getString("cirNotes").orEmpty(),
             reportSentAt = doc.getLong("reportSentAt"),
-            reportSentBy = doc.getString("reportSentBy")
+            reportSentBy = doc.getString("reportSentBy"),
+            priority = GateDeliveryPriority.fromRaw(doc.getString("priority")),
+            containerType = doc.getString("containerType"),
+            containerNumber = doc.getString("containerNumber"),
+            cutOffAt = doc.getLong("cutOffAt")
         )
     }
 

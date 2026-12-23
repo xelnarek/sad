@@ -145,10 +145,19 @@ data class GateDelivery(
     val cirNotes: String = "",
     val reportSentAt: Long? = null,
     val reportSentBy: String? = null,
+    val priority: GateDeliveryPriority = GateDeliveryPriority.NORMAL,
+    val containerType: String? = null,
+    val containerNumber: String? = null,
+    val cutOffAt: Long? = null,
     val isTest: Boolean = false
 ) {
     val hasAdr: Boolean
         get() = !adrUnCode.isNullOrBlank() || !adrClass.isNullOrBlank()
+
+    val hasContainerInfo: Boolean
+        get() = !containerType.isNullOrBlank() || !containerNumber.isNullOrBlank()
+
+    fun formatContainerLabel(): String = formatGateContainerSummary(containerType, containerNumber)
 
     fun isDemoOrTest(): Boolean =
         isTest || com.example.util.WarehouseFormatters.isDemoOrTestText(reference, bookingRef, notes)
@@ -297,8 +306,23 @@ data class GateGlobalDashboardSummary(
     // Informacje i alerty (OUT / EX)
     val remainingAdvisedDispatches: Int = 0,
     val duplicateBookingAlerts: List<GateDuplicateBookingAlert> = emptyList(),
-    val unreportedExportAlerts: List<GateUnreportedExportAlert> = emptyList()
-)
+    val unreportedExportAlerts: List<GateUnreportedExportAlert> = emptyList(),
+    // Rozszerzona sygnalizacja operacyjna (bez dźwięku)
+    val urgentOpenCount: Int = 0,
+    val overdueSlaCount: Int = 0,
+    val cutOffAlertCount: Int = 0,
+    val discrepancyAlertCount: Int = 0,
+    val missingSlotCount: Int = 0
+) {
+    val totalCriticalAlertsCount: Int
+        get() = duplicateBookingAlerts.size +
+            unreportedExportAlerts.size +
+            urgentOpenCount +
+            overdueSlaCount +
+            cutOffAlertCount +
+            discrepancyAlertCount +
+            missingSlotCount
+}
 
 data class GateUnitPreset(
     val label: String,
@@ -586,6 +610,19 @@ fun computeGlobalDashboardSummary(
     }
 
     val adrDeliveries = deliveries.filter { it.hasAdr }
+    val liveDeliveries = deliveries.filterNot { it.isDemoOrTest() }
+    val evaluatedLive = liveDeliveries.map { it to evaluateDeliveryAlerts(it, nowMillis) }
+    val urgentOpenCount = evaluatedLive.count { (d, _) ->
+        d.closedAt == null && d.priority != GateDeliveryPriority.NORMAL
+    }
+    val overdueSlaCount = evaluatedLive.count { (_, e) ->
+        e.timeliness.status == GateSlaStatus.OVERDUE_WAITING || e.timeliness.status == GateSlaStatus.DELAYED
+    }
+    val cutOffAlertCount = evaluatedLive.count { (_, e) ->
+        e.cutOff.severity == GateCutOffSeverity.OVERDUE || e.cutOff.severity == GateCutOffSeverity.SOON
+    }
+    val discrepancyAlertCount = evaluatedLive.count { (_, e) -> e.hasDiscrepancy }
+    val missingSlotCount = evaluatedLive.count { (_, e) -> e.missingSlot }
 
     return GateGlobalDashboardSummary(
         loadingsPending = loadingsPending,
@@ -602,7 +639,12 @@ fun computeGlobalDashboardSummary(
         adrDeliveries = adrDeliveries,
         remainingAdvisedDispatches = openDispatches.size,
         duplicateBookingAlerts = duplicateBookingAlerts,
-        unreportedExportAlerts = unreportedAlerts
+        unreportedExportAlerts = unreportedAlerts,
+        urgentOpenCount = urgentOpenCount,
+        overdueSlaCount = overdueSlaCount,
+        cutOffAlertCount = cutOffAlertCount,
+        discrepancyAlertCount = discrepancyAlertCount,
+        missingSlotCount = missingSlotCount
     )
 }
 

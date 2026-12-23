@@ -31,7 +31,7 @@ object GateCsvExporter {
         sb.append(WarehouseFormatters.CSV_UTF8_BOM) // UTF-8 BOM for Polish characters in Excel
 
         sb.appendLine("# SEKCJA: PRZESYLKI KAPIKLUSKA GLOBAL (CFS / GATE)")
-        sb.appendLine("id;referencja;typ;zleceniodawca;dostawca;booking;file_hbl;nadawca;odbiorca;etd;pochodzenie;planowane_szt;rzeczywiste_szt;waga_deklarowana_kg;waga_sumaryczna_jednostek_kg;zwazone_jednostki;lokacja;rampa;adr_un;adr_klasa;adr_pakowanie;plomby;cir_status;raport_wyslano;slot_od;slot_do;przyjazd;zamkniecie;utworzono;uwagi")
+        sb.appendLine("id;referencja;typ;priorytet;typ_kontenera;nr_kontenera;cut_off;zleceniodawca;dostawca;booking;file_hbl;nadawca;odbiorca;etd;pochodzenie;planowane_szt;rzeczywiste_szt;waga_deklarowana_kg;waga_sumaryczna_jednostek_kg;zwazone_jednostki;lokacja;rampa;adr_un;adr_klasa;adr_pakowanie;plomby;cir_status;raport_wyslano;slot_od;slot_do;przyjazd;zamkniecie;utworzono;uwagi")
         deliveries.forEach { d ->
             val wSummary = computeDeliveryCumulativeWeight(d, unitsByDelivery[d.id].orEmpty())
             sb.appendLine(
@@ -39,6 +39,10 @@ object GateCsvExporter {
                     d.id,
                     d.reference,
                     d.kind.name,
+                    d.priority.name,
+                    d.containerType.orEmpty(),
+                    d.containerNumber.orEmpty(),
+                    d.cutOffAt?.let { dateFmt.format(Date(it)) }.orEmpty(),
                     d.principal,
                     d.supplier,
                     d.bookingRef,

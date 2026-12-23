@@ -78,28 +78,7 @@ internal fun GateDeliveriesTab(
     scannedCodeInput: String,
     onScannedCodeConsumed: () -> Unit,
     onSelectDelivery: (GateDelivery) -> Unit,
-    onCreateDelivery: (
-        reference: String,
-        kind: GateDeliveryKind,
-        supplier: String,
-        plannedUnits: Int,
-        grossWeightKg: Double?,
-        alley: String,
-        notes: String,
-        plannedAt: Long?,
-        ramp: String?,
-        slotStartTime: Long?,
-        slotEndTime: Long?,
-        principal: String,
-        bookingRef: String,
-        fileHbl: String,
-        shipper: String,
-        consignee: String,
-        etd: String,
-        originKind: String,
-        adrUnCode: String?,
-        sealNumbers: String
-    ) -> Unit,
+    onCreateDelivery: (GateNewDeliveryPayload) -> Unit,
     onAssignDeliverySlot: (deliveryId: String, ramp: String, slotStartTime: Long, slotEndTime: Long) -> Unit,
     onConfirmArrival: (deliveryId: String, ramp: String) -> Unit,
     onCloseDelivery: (deliveryId: String) -> Unit,
@@ -157,6 +136,7 @@ internal fun GateDeliveriesTab(
     var selectedPrincipal by remember { mutableStateOf<String?>(null) }
     var filterDayOffset by remember { mutableStateOf<Int?>(null) }
     var hideTestRecords by remember { mutableStateOf(true) }
+    var quickAlertFilter by remember { mutableStateOf(GateDeliveryQuickFilter.ALL) }
 
     var quickRampDelivery by remember { mutableStateOf<GateDelivery?>(null) }
     var quickCloseDelivery by remember { mutableStateOf<GateDelivery?>(null) }
@@ -207,30 +187,59 @@ internal fun GateDeliveriesTab(
         if (offset == 0) "Dzisiaj ($dateStr)" else dateStr
     }
 
-    val activeFiltersCount = remember(searchText, selectedPrincipal, filterDayOffset) {
+    val activeFiltersCount = remember(searchText, selectedPrincipal, filterDayOffset, quickAlertFilter) {
         (if (searchText.isNotBlank()) 1 else 0) +
             (if (selectedPrincipal != null) 1 else 0) +
-            (if (filterDayOffset != null) 1 else 0)
+            (if (filterDayOffset != null) 1 else 0) +
+            (if (quickAlertFilter != GateDeliveryQuickFilter.ALL) 1 else 0)
+    }
+
+    val segmentDeliveries = remember(modeFilteredDeliveries, workSegment) {
+        modeFilteredDeliveries.filter { deliveryWorkSegment(it) == workSegment }
+    }
+
+    val quickFilterCounts = remember(segmentDeliveries) {
+        val now = System.currentTimeMillis()
+        GateDeliveryQuickFilter.entries.associateWith { filter ->
+            segmentDeliveries.count { matchesDeliveryQuickFilter(it, filter, now) }
+        }
+    }
+
+    val segmentAlertSummary = remember(segmentDeliveries) {
+        val now = System.currentTimeMillis()
+        var critical = 0
+        var warning = 0
+        segmentDeliveries.forEach { d ->
+            if (d.isDemoOrTest()) return@forEach
+            val eval = evaluateDeliveryAlerts(d, now)
+            when (eval.worstSeverity) {
+                GateAlertSeverity.CRITICAL -> critical++
+                GateAlertSeverity.WARNING -> warning++
+                else -> Unit
+            }
+        }
+        critical to warning
     }
 
     val visibleDeliveries = remember(
-        modeFilteredDeliveries,
-        workSegment,
+        segmentDeliveries,
         searchText,
         selectedPrincipal,
-        filterDayOffset
+        filterDayOffset,
+        quickAlertFilter
     ) {
         val q = searchText.trim()
+        val now = System.currentTimeMillis()
         val targetDayMillis = filterDayOffset?.let { offset ->
             Calendar.getInstance(Locale.forLanguageTag("pl-PL")).apply {
                 add(Calendar.DAY_OF_YEAR, offset)
             }.timeInMillis
         }
-        modeFilteredDeliveries.filter { d ->
-            val matchesSegment = deliveryWorkSegment(d) == workSegment
+        segmentDeliveries.filter { d ->
             val party = (d.principal.ifBlank { d.supplier }).trim()
             val matchesPrincipal = selectedPrincipal == null || party.equals(selectedPrincipal, ignoreCase = true)
             val matchesDay = targetDayMillis == null || isSameLocalDay(d.plannedAt ?: d.arrivedAt ?: d.createdAt, targetDayMillis)
+            val matchesQuick = matchesDeliveryQuickFilter(d, quickAlertFilter, now)
             val matchesQuery = q.isBlank() ||
                 d.reference.contains(q, ignoreCase = true) ||
                 d.bookingRef.contains(q, ignoreCase = true) ||
@@ -238,9 +247,22 @@ internal fun GateDeliveriesTab(
                 d.principal.contains(q, ignoreCase = true) ||
                 d.supplier.contains(q, ignoreCase = true) ||
                 d.alley.contains(q, ignoreCase = true) ||
+                d.containerNumber.orEmpty().contains(q, ignoreCase = true) ||
+                d.containerType.orEmpty().contains(q, ignoreCase = true) ||
                 d.ramp.orEmpty().contains(q, ignoreCase = true)
-            matchesSegment && matchesPrincipal && matchesDay && matchesQuery
-        }
+            matchesPrincipal && matchesDay && matchesQuick && matchesQuery
+        }.sortedWith(
+            compareByDescending<GateDelivery> { d ->
+                val eval = evaluateDeliveryAlerts(d, now)
+                when {
+                    d.closedAt == null && (d.priority == GateDeliveryPriority.URGENT || eval.cutOff.severity == GateCutOffSeverity.OVERDUE) -> 4
+                    d.closedAt == null && eval.timeliness.status == GateSlaStatus.OVERDUE_WAITING -> 3
+                    d.closedAt == null && (d.priority == GateDeliveryPriority.HIGH || eval.cutOff.severity == GateCutOffSeverity.SOON) -> 2
+                    eval.worstSeverity == GateAlertSeverity.WARNING -> 1
+                    else -> 0
+                }
+            }.thenByDescending { it.createdAt }
+        )
     }
 
     val unitsByDelivery = remember(allUnits) { allUnits.groupBy { it.deliveryId } }
@@ -435,6 +457,7 @@ internal fun GateDeliveriesTab(
                                     searchText = ""
                                     selectedPrincipal = null
                                     filterDayOffset = null
+                                    quickAlertFilter = GateDeliveryQuickFilter.ALL
                                 },
                                 border = BorderStroke(1.dp, BorderLight),
                                 modifier = Modifier.fillMaxWidth().height(48.dp)
@@ -443,6 +466,40 @@ internal fun GateDeliveriesTab(
                             }
                         }
                     }
+                }
+            }
+        }
+
+        // Silent visual alert strip + quick alert filters (no extra sounds)
+        if (segmentDeliveries.isNotEmpty()) {
+            item(key = "gate_deliveries_signal_strip") {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val (critCount, warnCount) = segmentAlertSummary
+                    if (critCount > 0 || warnCount > 0) {
+                        GateSilentAlertStrip(
+                            title = if (critCount > 0) "Sygnalizacja krytyczna: $critCount dost." else "Wymagają uwagi: $warnCount dost.",
+                            subtitle = buildString {
+                                if (critCount > 0) append("Pilne / przekroczony CUT-OFF lub SLA")
+                                if (critCount > 0 && warnCount > 0) append(" • ")
+                                if (warnCount > 0) append("Ostrzeżenia / ADR / rozbieżności: $warnCount")
+                            },
+                            severity = if (critCount > 0) GateAlertSeverity.CRITICAL else GateAlertSeverity.WARNING,
+                            actionLabel = if (quickAlertFilter == GateDeliveryQuickFilter.ALERTS) "POKAŻ WSZYSTKIE" else "FILTRUJ",
+                            testTagName = "gate_deliveries_alert_strip",
+                            onAction = {
+                                quickAlertFilter = if (quickAlertFilter == GateDeliveryQuickFilter.ALERTS) {
+                                    GateDeliveryQuickFilter.ALL
+                                } else {
+                                    GateDeliveryQuickFilter.ALERTS
+                                }
+                            }
+                        )
+                    }
+                    GateQuickAlertFilterRow(
+                        selectedFilter = quickAlertFilter,
+                        counts = quickFilterCounts,
+                        onSelect = { quickAlertFilter = it }
+                    )
                 }
             }
         }
@@ -495,6 +552,7 @@ internal fun GateDeliveriesTab(
                                     searchText = ""
                                     selectedPrincipal = null
                                     filterDayOffset = null
+                                    quickAlertFilter = GateDeliveryQuickFilter.ALL
                                 }
                             )
                         } else if (workSegment == GateWorkSegment.PENDING && canCreateDelivery) {
@@ -672,13 +730,9 @@ internal fun GateDeliveriesTab(
             initialModeFilter = modeFilter,
             busy = busy,
             onDismiss = { showCreateDialog = false },
-            onSave = { ref, kind, supplier, plannedUnits, weightKg, alley, notes, plannedAt, ramp, slotStart, slotEnd,
-                       principal, bookingRef, fileHbl, shipper, consignee, etd, originKind, adrUnCode, sealNumbers ->
+            onSave = { payload ->
                 showCreateDialog = false
-                onCreateDelivery(
-                    ref, kind, supplier, plannedUnits, weightKg, alley, notes, plannedAt, ramp, slotStart, slotEnd,
-                    principal, bookingRef, fileHbl, shipper, consignee, etd, originKind, adrUnCode, sealNumbers
-                )
+                onCreateDelivery(payload)
             }
         )
     }
@@ -808,21 +862,24 @@ private fun GateDeliverySegmentCard(
     onDeleteDelivery: () -> Unit
 ) {
     val segment = deliveryWorkSegment(delivery)
-    val sla = remember(delivery) { computeDeliveryTimeliness(delivery) }
+    val alertEval = remember(delivery) { evaluateDeliveryAlerts(delivery) }
+    val sla = alertEval.timeliness
     val weightSummary = remember(delivery, deliveryUnits) { computeDeliveryCumulativeWeight(delivery, deliveryUnits) }
     val (statusText, statusColor) = when {
         delivery.reportSentAt != null -> "RAPORT 100%" to TextPrimary
         segment == GateWorkSegment.ARCHIVE -> "ZAMKNIĘTA" to TextSecondary
         segment == GateWorkSegment.RECEIVED -> "PRZYJĘTE • ${delivery.ramp ?: "—"}" to MicroStatusLive
+        delivery.priority == GateDeliveryPriority.URGENT && segment == GateWorkSegment.PENDING -> "PILNE" to MicroStatusError
+        alertEval.cutOff.severity == GateCutOffSeverity.OVERDUE && segment == GateWorkSegment.PENDING -> "CUT-OFF!" to MicroStatusError
         sla.status == GateSlaStatus.OVERDUE_WAITING -> "PO TERMINIE" to MicroStatusError
         else -> "OCZEKUJE" to MicroStatusWarning
     }
 
     GateStatusAccentCard(
-        accent = statusColor,
+        accent = if (alertEval.isUrgentOrCritical && segment != GateWorkSegment.ARCHIVE) MicroStatusError else statusColor,
         isSelected = isSelected,
         isArchiveMuted = segment == GateWorkSegment.ARCHIVE,
-        isUrgentGlow = sla.status == GateSlaStatus.OVERDUE_WAITING && segment == GateWorkSegment.PENDING,
+        isUrgentGlow = alertEval.isUrgentOrCritical && segment == GateWorkSegment.PENDING,
         testTagName = "gate_delivery_card_${delivery.id}",
         onClick = onOpenDossier
     ) {
@@ -898,6 +955,11 @@ private fun GateDeliverySegmentCard(
             )
             if (delivery.plannedAt != null) GateDeliverySlaBadge(sla)
         }
+
+        GateDeliverySignalBadgesRow(
+            evaluation = alertEval,
+            delivery = delivery
+        )
 
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -1091,306 +1153,6 @@ private fun GateQuickRampArrivalDialog(
             ) { Text("ANULUJ", color = TextSecondary, fontWeight = FontWeight.Bold) }
         }
     )
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun GateCreateDeliveryDialog(
-    deliveries: List<GateDelivery>,
-    dispatches: List<GateDispatch>,
-    initialModeFilter: GateDeliveryModeFilter,
-    busy: Boolean,
-    onDismiss: () -> Unit,
-    onSave: (
-        reference: String,
-        kind: GateDeliveryKind,
-        supplier: String,
-        plannedUnits: Int,
-        grossWeightKg: Double?,
-        alley: String,
-        notes: String,
-        plannedAt: Long?,
-        ramp: String?,
-        slotStartTime: Long?,
-        slotEndTime: Long?,
-        principal: String,
-        bookingRef: String,
-        fileHbl: String,
-        shipper: String,
-        consignee: String,
-        etd: String,
-        originKind: String,
-        adrUnCode: String?,
-        sealNumbers: String
-    ) -> Unit
-) {
-    var kind by remember(initialModeFilter) {
-        mutableStateOf(
-            if (initialModeFilter == GateDeliveryModeFilter.IMPORT_DEVANNING) GateDeliveryKind.IMPORT else GateDeliveryKind.EXPORT
-        )
-    }
-    var reference by remember { mutableStateOf("") }
-    var principal by remember { mutableStateOf("") }
-    var bookingRef by remember { mutableStateOf("") }
-    var fileHbl by remember { mutableStateOf("") }
-    var shipper by remember { mutableStateOf("") }
-    var consignee by remember { mutableStateOf("") }
-    var etd by remember { mutableStateOf("") }
-    var originKind by remember { mutableStateOf("PIERWOTNE") }
-    var adrUnCode by remember { mutableStateOf("") }
-    var sealNumbers by remember { mutableStateOf("") }
-    var supplier by remember { mutableStateOf("") }
-    var planned by remember { mutableStateOf("1") }
-    var weight by remember { mutableStateOf("") }
-    var alley by remember { mutableStateOf("ML-10") }
-    var plannedDateText by remember { mutableStateOf("") }
-    var notes by remember { mutableStateOf("") }
-    var slotDayOffset by remember { mutableStateOf<Int?>(null) }
-    var slotRamp by remember { mutableStateOf(GATE_STANDARD_RAMPS.first()) }
-    var slotWindow by remember { mutableStateOf(GATE_SLOT_WINDOWS[1]) }
-
-    val forecastForCreate = remember(deliveries, dispatches, slotDayOffset) {
-        slotDayOffset?.let { offset -> computeForecastSlots(offset, deliveries, dispatches) }.orEmpty()
-    }
-    val selectedCreateSlotOccupancy = remember(forecastForCreate, slotRamp, slotWindow) {
-        forecastForCreate.firstOrNull { it.ramp == slotRamp && it.windowLabel == slotWindow.label }
-    }
-
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
-    ) {
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight(0.94f)
-                .navigationBarsPadding()
-                .imePadding()
-                .padding(horizontal = 10.dp),
-            shape = RoundedCornerShape(20.dp),
-            color = SurfaceDark,
-            border = BorderStroke(1.dp, BorderDark)
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text("NOWA AWIZACJA / PRZESYŁKA CFS", color = TextPrimary, fontFamily = SpaceGroteskFontFamily, fontWeight = FontWeight.Black, fontSize = 14.sp)
-                        Text("Utworzona awizacja pojawi się w zakładce OCZEKUJĄCE.", color = TextMuted, fontSize = 10.5.sp)
-                    }
-                    IconButton(onClick = onDismiss, modifier = Modifier.size(48.dp)) {
-                        Icon(Icons.Outlined.Close, contentDescription = "Zamknij okno", tint = TextPrimary)
-                    }
-                }
-
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        GateChoiceButton("EKSPORT (CFS)", kind == GateDeliveryKind.EXPORT, Modifier.weight(1f), SegmentEmerald) {
-                            kind = GateDeliveryKind.EXPORT
-                        }
-                        GateChoiceButton("ROZFORMOWANIE IMP.", kind == GateDeliveryKind.IMPORT, Modifier.weight(1f), SegmentViolet) {
-                            kind = GateDeliveryKind.IMPORT
-                        }
-                    }
-                    GateTextField(reference, { reference = it }, "Numer przesyłki / awizacji *", testTagName = "gate_delivery_ref_input")
-                    GateTextField(principal, { principal = it }, "Zleceniodawca (Spedycja / Klient)")
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        GateTextField(bookingRef, { bookingRef = it }, "Booking", Modifier.weight(1f))
-                        GateTextField(fileHbl, { fileHbl = it }, "File / HBL", Modifier.weight(1f))
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        GateTextField(shipper, { shipper = it }, "Nadawca", Modifier.weight(1f))
-                        GateTextField(consignee, { consignee = it }, "Odbiorca", Modifier.weight(1f))
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        GateTextField(etd, { etd = it }, "ETD (opcj.)", Modifier.weight(1f))
-                        GateTextField(
-                            value = adrUnCode,
-                            onValueChange = { adrUnCode = it.filter(Char::isDigit).take(4) },
-                            label = "UN ADR (4 cyfry, opcj.)",
-                            modifier = Modifier.weight(1f),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-                        )
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        GateChoiceButton("PIERWOTNE", originKind == "PIERWOTNE", Modifier.weight(1f), ButtonPrimaryBg) { originKind = "PIERWOTNE" }
-                        GateChoiceButton("OBCE", originKind == "OBCE", Modifier.weight(1f), SegmentAmber) { originKind = "OBCE" }
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        GateTextField(supplier, { supplier = it }, "Przewoźnik / Transport", Modifier.weight(1f))
-                        GateTextField(sealNumbers, { sealNumbers = it }, "Plomby (opcj.)", Modifier.weight(1f))
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        GateTextField(
-                            value = planned,
-                            onValueChange = { planned = it.filter(Char::isDigit) },
-                            label = "Deklarowana ilość (szt.)",
-                            modifier = Modifier.weight(1f),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-                        )
-                        GateTextField(
-                            value = weight,
-                            onValueChange = { weight = it.filter { ch -> ch.isDigit() || ch == '.' || ch == ',' } },
-                            label = "Waga brutto (kg)",
-                            modifier = Modifier.weight(1f),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)
-                        )
-                    }
-                    GateTextField(
-                        value = alley,
-                        onValueChange = { alley = it.uppercase() },
-                        label = "Alejka / Strefa kontenerowa (np. ML-10) *",
-                        testTagName = "gate_delivery_alley_input"
-                    )
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        GATE_STANDARD_ALLEYS.forEach { presetAlley ->
-                            val sel = alley.equals(presetAlley, ignoreCase = true)
-                            FilterChip(
-                                selected = sel,
-                                onClick = { alley = presetAlley },
-                                label = { Text(presetAlley, fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
-                                colors = gateMonochromeChipColors(),
-                                border = gateMonochromeChipBorder(sel),
-                                modifier = Modifier.heightIn(min = 48.dp)
-                            )
-                        }
-                    }
-                    Text("Okno czasowe rampy (Forecast E-Bramy):", color = ChromeSilver, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        FilterChip(selected = slotDayOffset == null, onClick = { slotDayOffset = null }, label = { Text("Bez slotu", fontSize = 10.sp) }, colors = gateMonochromeChipColors(), border = gateMonochromeChipBorder(slotDayOffset == null), modifier = Modifier.heightIn(min = 48.dp))
-                        FilterChip(selected = slotDayOffset == 0, onClick = { slotDayOffset = 0 }, label = { Text("Dziś", fontSize = 10.sp) }, colors = gateMonochromeChipColors(), border = gateMonochromeChipBorder(slotDayOffset == 0), modifier = Modifier.heightIn(min = 48.dp))
-                        FilterChip(selected = slotDayOffset == 1, onClick = { slotDayOffset = 1 }, label = { Text("Jutro", fontSize = 10.sp) }, colors = gateMonochromeChipColors(), border = gateMonochromeChipBorder(slotDayOffset == 1), modifier = Modifier.heightIn(min = 48.dp))
-                    }
-                    if (slotDayOffset != null) {
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            GATE_STANDARD_RAMPS.forEach { r ->
-                                val occ = forecastForCreate.firstOrNull { it.ramp == r && it.windowLabel == slotWindow.label }
-                                val isBusy = occ != null && !occ.isFree
-                                val sel = slotRamp == r
-                                FilterChip(
-                                    selected = sel,
-                                    onClick = { slotRamp = r },
-                                    label = { Text(if (isBusy) "$r (zaj.)" else r, fontSize = 10.sp, color = if (isBusy && !sel) MicroStatusError else if (sel) OnNeonInk else TextPrimary) },
-                                    colors = gateMonochromeChipColors(),
-                                    border = gateMonochromeChipBorder(sel),
-                                    modifier = Modifier.heightIn(min = 48.dp)
-                                )
-                            }
-                        }
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            GATE_SLOT_WINDOWS.forEach { w ->
-                                val windowPeak = forecastForCreate.firstOrNull { it.windowLabel == w.label }?.isPeakHour == true
-                                val sel = slotWindow == w
-                                FilterChip(
-                                    selected = sel,
-                                    onClick = { slotWindow = w },
-                                    label = { Text(if (windowPeak) "${w.label} ★" else w.label, fontSize = 10.sp) },
-                                    colors = gateMonochromeChipColors(),
-                                    border = gateMonochromeChipBorder(sel),
-                                    modifier = Modifier.heightIn(min = 48.dp)
-                                )
-                            }
-                        }
-                        if (selectedCreateSlotOccupancy != null && !selectedCreateSlotOccupancy.isFree) {
-                            Text(
-                                text = "Rampa $slotRamp w oknie ${slotWindow.label} zajęta przez ${selectedCreateSlotOccupancy.occupiedByRef}.",
-                                color = MicroStatusError,
-                                fontSize = 10.5.sp,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
-                    }
-
-                    GateTextField(
-                        value = plannedDateText,
-                        onValueChange = { plannedDateText = it },
-                        label = "Planowana data/godz. (opcj., np. 30.11.2026 14:00)"
-                    )
-                    GateTextField(notes, { notes = it }, "Uwagi operacyjne (opcjonalnie)", singleLine = false)
-                }
-
-                val slotConflict = slotDayOffset != null && selectedCreateSlotOccupancy != null && !selectedCreateSlotOccupancy.isFree
-                val invalidAdr = adrUnCode.isNotBlank() && adrUnCode.length != 4
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    OutlinedButton(
-                        onClick = onDismiss,
-                        border = BorderStroke(1.dp, BorderLight),
-                        modifier = Modifier.weight(0.4f).height(48.dp)
-                    ) {
-                        Text("ANULUJ", color = TextSecondary, fontWeight = FontWeight.Bold, fontSize = 11.sp)
-                    }
-                    Button(
-                        enabled = !busy && reference.isNotBlank() && alley.isNotBlank() && !slotConflict && !invalidAdr,
-                        onClick = {
-                            val bounds = slotDayOffset?.let { slotBoundsForDay(it, slotWindow) }
-                            val parsedPlannedAt = parsePlannedDateMillis(plannedDateText) ?: bounds?.first
-                            onSave(
-                                reference,
-                                kind,
-                                supplier,
-                                planned.toIntOrNull() ?: 0,
-                                weight.replace(',', '.').toDoubleOrNull(),
-                                alley,
-                                notes,
-                                parsedPlannedAt,
-                                if (bounds != null) slotRamp else null,
-                                bounds?.first,
-                                bounds?.second,
-                                principal,
-                                bookingRef,
-                                fileHbl,
-                                shipper,
-                                consignee,
-                                etd,
-                                originKind,
-                                adrUnCode.takeIf { it.length == 4 },
-                                sealNumbers
-                            )
-                        },
-                        colors = ButtonDefaults.buttonColors(containerColor = ButtonPrimaryBg, contentColor = ButtonPrimaryText),
-                        modifier = Modifier
-                            .weight(0.6f)
-                            .height(48.dp)
-                            .testTag("gate_save_delivery_button")
-                    ) {
-                        Text("ZAPISZ AWIZACJĘ", fontWeight = FontWeight.Black, fontSize = 11.sp)
-                    }
-                }
-            }
-        }
-    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)

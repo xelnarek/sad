@@ -260,6 +260,12 @@ internal fun GateDeliveryDossierModal(
                         Spacer(Modifier.width(8.dp))
                         GateStatusBadge(text = statusText, color = accent)
                     }
+                    val dossierAlertEval = remember(delivery) { evaluateDeliveryAlerts(delivery) }
+                    GateDeliverySignalBadgesRow(
+                        evaluation = dossierAlertEval,
+                        delivery = delivery,
+                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
+                    )
                 }
 
                 // 3-Tab Sub-Menu Inside Dossier

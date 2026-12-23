@@ -215,6 +215,7 @@ service cloud.firestore {
           'plannedUnits', 'grossWeightKg', 'alley', 'notes',
           'adrUnCode', 'adrClass', 'adrPackingGroup', 'adrNotes',
           'sealNumbers', 'cirStatus', 'cirNotes', 'reportSentAt', 'reportSentBy',
+          'priority', 'containerType', 'containerNumber', 'cutOffAt',
           'createdAt', 'updatedAt', 'closedAt', 'ramp', 'arrivedAt', 'plannedAt', 'slotStartTime', 'slotEndTime',
           'createdByUid', 'updatedByUid', 'serverCreatedAt', 'serverUpdatedAt'
         ])
@@ -246,6 +247,10 @@ service cloud.firestore {
         && (!('cirNotes' in data) || (data.cirNotes is string && data.cirNotes.size() <= 1000))
         && (!('reportSentAt' in data) || (data.reportSentAt is int && data.reportSentAt >= 0))
         && (!('reportSentBy' in data) || (data.reportSentBy is string && data.reportSentBy.size() <= 140))
+        && (!('priority' in data) || data.priority in ['NORMAL', 'HIGH', 'URGENT'])
+        && (!('containerType' in data) || (data.containerType is string && data.containerType.size() <= 24))
+        && (!('containerNumber' in data) || (data.containerNumber is string && data.containerNumber.size() <= 40))
+        && (!('cutOffAt' in data) || (data.cutOffAt is int && data.cutOffAt >= 0))
         && (!('closedAt' in data) || (data.closedAt is int && data.closedAt >= 0))
         && (!('ramp' in data) || (data.ramp is string && data.ramp.size() <= 50))
         && (!('arrivedAt' in data) || (data.arrivedAt is int && data.arrivedAt >= 0))

@@ -172,9 +172,13 @@ internal fun GateDashboardTab(
         dispatches.count { it.completedAt == null }
     }
 
-    val totalAlertsCount = summary.duplicateBookingAlerts.size + summary.unreportedExportAlerts.size
+    val totalAlertsCount = summary.totalCriticalAlertsCount
     val devanningActiveCount = (summary.devanningTotalCount - summary.devanningCompletedCount).coerceAtLeast(0)
-    val heroAccent = SteelAccent
+    val heroAccent = if (summary.urgentOpenCount > 0 || summary.cutOffAlertCount > 0 || summary.overdueSlaCount > 0) {
+        MicroStatusError
+    } else {
+        SteelAccent
+    }
     val heroRoleLabel = when (selectedRoleView) {
         GateDashboardRoleView.OFFICE -> "BIURO • AWIZACJE I RAPORTY"
         GateDashboardRoleView.WAREHOUSE -> "MAGAZYN • PRZYJĘCIA I WYDANIA"
@@ -202,6 +206,33 @@ internal fun GateDashboardTab(
                 stats = stats,
                 alertsCount = totalAlertsCount
             )
+        }
+
+        // Silent visual critical alert bar (zero extra sounds)
+        if (totalAlertsCount > 0) {
+            item(key = "global_silent_alert_strip", contentType = "silent_alert_strip") {
+                val hasCritical = summary.urgentOpenCount > 0 ||
+                    summary.overdueSlaCount > 0 ||
+                    summary.cutOffAlertCount > 0 ||
+                    summary.duplicateBookingAlerts.isNotEmpty()
+                val alertParts = buildList {
+                    if (summary.urgentOpenCount > 0) add("Pilne/wys.: ${summary.urgentOpenCount}")
+                    if (summary.cutOffAlertCount > 0) add("CUT-OFF: ${summary.cutOffAlertCount}")
+                    if (summary.overdueSlaCount > 0) add("SLA: ${summary.overdueSlaCount}")
+                    if (summary.discrepancyAlertCount > 0) add("Niezg.: ${summary.discrepancyAlertCount}")
+                    if (summary.unreportedExportAlerts.isNotEmpty()) add("Raporty: ${summary.unreportedExportAlerts.size}")
+                    if (summary.duplicateBookingAlerts.isNotEmpty()) add("Duplikaty: ${summary.duplicateBookingAlerts.size}")
+                    if (summary.missingSlotCount > 0) add("Bez slotu: ${summary.missingSlotCount}")
+                }
+                GateSilentAlertStrip(
+                    title = "Alerty operacyjne: $totalAlertsCount",
+                    subtitle = alertParts.joinToString(" • "),
+                    severity = if (hasCritical) GateAlertSeverity.CRITICAL else GateAlertSeverity.WARNING,
+                    actionLabel = "DOSTAWY",
+                    testTagName = "gate_dashboard_alert_strip",
+                    onAction = { onOpenDeliveriesSegment(GateDeliveryModeFilter.ALL, GateWorkSegment.PENDING) }
+                )
+            }
         }
 
         // Concise warehouse connection summary (tap opens full technical details)
@@ -343,7 +374,11 @@ internal fun GateDashboardTab(
                         }
                         GateStatusBadge(
                             text = if (totalAlertsCount == 0) "Brak alertów" else "Alerty: $totalAlertsCount",
-                            color = if (totalAlertsCount == 0) SegmentEmerald else MicroStatusWarning,
+                            color = when {
+                                totalAlertsCount == 0 -> SegmentEmerald
+                                summary.urgentOpenCount > 0 || summary.overdueSlaCount > 0 || summary.cutOffAlertCount > 0 -> MicroStatusError
+                                else -> MicroStatusWarning
+                            },
                             isPulsing = false
                         )
                     }

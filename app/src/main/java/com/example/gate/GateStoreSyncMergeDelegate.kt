@@ -56,6 +56,10 @@ internal object GateStoreSyncMergeDelegate {
                     put("cir_notes", remote.cirNotes)
                     if (remote.reportSentAt != null) put("report_sent_at", remote.reportSentAt) else putNull("report_sent_at")
                     if (!remote.reportSentBy.isNullOrBlank()) put("report_sent_by", remote.reportSentBy) else putNull("report_sent_by")
+                    put("priority", remote.priority.name)
+                    if (!remote.containerType.isNullOrBlank()) put("container_type", remote.containerType) else putNull("container_type")
+                    if (!remote.containerNumber.isNullOrBlank()) put("container_number", remote.containerNumber) else putNull("container_number")
+                    if (remote.cutOffAt != null) put("cut_off_at", remote.cutOffAt) else putNull("cut_off_at")
                     put("updated_at", remote.updatedAt)
                 }
                 if (localUpdatedAt == null) {

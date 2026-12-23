@@ -137,4 +137,79 @@ class WarehouseFormattersAndAlertsTest {
             WarehouseFormatters.buildCarrierTrackingUrl(WarehouseFormatters.CARRIER_DHL, "JJD#999")
         )
     }
+
+    @Test
+    fun gateSignals_cutOffPriorityDiscrepanciesAndStrictDateParser() {
+        val now = 1_700_000_000_000L
+        val base = GateDelivery(
+            id = "sig-base",
+            reference = "EXP-SIG-1",
+            kind = GateDeliveryKind.EXPORT,
+            supplier = "Carrier",
+            plannedUnits = 5,
+            actualUnits = 3,
+            grossWeightKg = 500.0,
+            alley = "ML-10",
+            notes = "",
+            createdAt = now - 60_000L,
+            priority = com.example.gate.GateDeliveryPriority.URGENT,
+            containerType = "40'HC",
+            containerNumber = "MSCU1234567",
+            cutOffAt = now - 30L * 60_000L
+        )
+        val overdueEval = com.example.gate.evaluateDeliveryAlerts(base, now)
+        assertEquals(com.example.gate.GateCutOffSeverity.OVERDUE, overdueEval.cutOff.severity)
+        assertEquals(com.example.gate.GateAlertSeverity.CRITICAL, overdueEval.worstSeverity)
+        assertTrue(overdueEval.badges.any { it.code == "URGENT" })
+        assertTrue(overdueEval.badges.any { it.code == "CUTOFF_OVERDUE" })
+        assertTrue(overdueEval.missingSlot)
+        assertTrue(com.example.gate.isStandardIsoContainerNumber("MSCU1234567"))
+        assertFalse(com.example.gate.isStandardIsoContainerNumber("DW-123"))
+
+        val soonDelivery = base.copy(
+            id = "sig-soon",
+            priority = com.example.gate.GateDeliveryPriority.HIGH,
+            cutOffAt = now + 45L * 60_000L,
+            ramp = "R-01",
+            slotStartTime = now
+        )
+        val soonEval = com.example.gate.evaluateDeliveryAlerts(soonDelivery, now)
+        assertEquals(com.example.gate.GateCutOffSeverity.SOON, soonEval.cutOff.severity)
+        assertTrue(soonEval.badges.any { it.code == "HIGH" })
+        assertTrue(soonEval.badges.any { it.code == "CUTOFF_SOON" })
+        assertFalse(soonEval.missingSlot)
+
+        val closedDiscrepancy = base.copy(
+            id = "sig-disc",
+            priority = com.example.gate.GateDeliveryPriority.NORMAL,
+            closedAt = now,
+            reportSentAt = now,
+            cutOffAt = now + 5L * 3_600_000L
+        )
+        val discEval = com.example.gate.evaluateDeliveryAlerts(closedDiscrepancy, now)
+        assertTrue(discEval.hasDiscrepancy)
+        assertTrue(discEval.badges.any { it.code == "DISCREPANCY" })
+
+        val summary = computeGlobalDashboardSummary(
+            deliveries = listOf(base, soonDelivery, closedDiscrepancy),
+            allUnits = emptyList(),
+            dispatches = emptyList(),
+            nowMillis = now
+        )
+        assertEquals(2, summary.urgentOpenCount)
+        assertEquals(2, summary.cutOffAlertCount)
+        assertEquals(1, summary.discrepancyAlertCount)
+        assertEquals(1, summary.missingSlotCount)
+        assertTrue(summary.totalCriticalAlertsCount >= 6)
+
+        assertTrue(com.example.gate.matchesDeliveryQuickFilter(base, com.example.gate.GateDeliveryQuickFilter.URGENT, now))
+        assertTrue(com.example.gate.matchesDeliveryQuickFilter(soonDelivery, com.example.gate.GateDeliveryQuickFilter.CUT_OFF, now))
+        assertTrue(com.example.gate.matchesDeliveryQuickFilter(base, com.example.gate.GateDeliveryQuickFilter.NO_SLOT, now))
+        assertFalse(com.example.gate.matchesDeliveryQuickFilter(soonDelivery, com.example.gate.GateDeliveryQuickFilter.NO_SLOT, now))
+
+        assertTrue(com.example.gate.parseGateDateStrict("   ") is com.example.gate.GateDateParseResult.Empty)
+        assertTrue(com.example.gate.parseGateDateStrict("24.05.2026 14:30") is com.example.gate.GateDateParseResult.Valid)
+        assertTrue(com.example.gate.parseGateDateStrict("99.99.2026") is com.example.gate.GateDateParseResult.Invalid)
+    }
 }
+

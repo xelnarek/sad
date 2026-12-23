@@ -250,6 +250,12 @@ internal fun GateImportDevanningHeroCard(
             }
         }
 
+        val devanningAlertEval = remember(delivery) { evaluateDeliveryAlerts(delivery) }
+        GateDeliverySignalBadgesRow(
+            evaluation = devanningAlertEval,
+            delivery = delivery
+        )
+
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
