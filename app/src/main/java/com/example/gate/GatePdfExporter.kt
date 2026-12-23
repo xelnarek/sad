@@ -298,7 +298,10 @@ object GatePdfExporter {
         } catch (_: Throwable) {
             deliveries.take(40).forEach { d ->
                 val sla = computeDeliveryTimeliness(d, now)
-                collectedLines += "${d.kind.name} ${d.reference} | Booking:${d.bookingRef} | ${d.actualUnits}/${d.plannedUnits} | ${d.alley} | ${sla.label}"
+                val prio = if (d.priority != GateDeliveryPriority.NORMAL) " | ${d.priority.shortLabel}" else ""
+                val cont = d.formatContainerLabel().takeIf { it.isNotBlank() }?.let { " | $it" }.orEmpty()
+                val cutOff = computeDeliveryCutOffStatus(d, now).takeIf { it.severity != GateCutOffSeverity.NONE }?.let { " | ${it.label}" }.orEmpty()
+                collectedLines += "${d.kind.name} ${d.reference}$prio$cont$cutOff | Booking:${d.bookingRef} | ${d.actualUnits}/${d.plannedUnits} | ${d.alley} | ${sla.label}"
             }
             agingUnits.take(30).forEach { (u, age) ->
                 collectedLines += "ALERT ${u.externalCode}: ${age.label}"

@@ -198,20 +198,20 @@ internal fun GateDeliveriesTab(
         modeFilteredDeliveries.filter { deliveryWorkSegment(it) == workSegment }
     }
 
-    val quickFilterCounts = remember(segmentDeliveries) {
-        val now = System.currentTimeMillis()
+    val nowMillis = rememberGateMinuteTickerMillis()
+
+    val quickFilterCounts = remember(segmentDeliveries, nowMillis) {
         GateDeliveryQuickFilter.entries.associateWith { filter ->
-            segmentDeliveries.count { matchesDeliveryQuickFilter(it, filter, now) }
+            segmentDeliveries.count { matchesDeliveryQuickFilter(it, filter, nowMillis) }
         }
     }
 
-    val segmentAlertSummary = remember(segmentDeliveries) {
-        val now = System.currentTimeMillis()
+    val segmentAlertSummary = remember(segmentDeliveries, nowMillis) {
         var critical = 0
         var warning = 0
         segmentDeliveries.forEach { d ->
             if (d.isDemoOrTest()) return@forEach
-            val eval = evaluateDeliveryAlerts(d, now)
+            val eval = evaluateDeliveryAlerts(d, nowMillis)
             when (eval.worstSeverity) {
                 GateAlertSeverity.CRITICAL -> critical++
                 GateAlertSeverity.WARNING -> warning++
@@ -226,10 +226,10 @@ internal fun GateDeliveriesTab(
         searchText,
         selectedPrincipal,
         filterDayOffset,
-        quickAlertFilter
+        quickAlertFilter,
+        nowMillis
     ) {
         val q = searchText.trim()
-        val now = System.currentTimeMillis()
         val targetDayMillis = filterDayOffset?.let { offset ->
             Calendar.getInstance(Locale.forLanguageTag("pl-PL")).apply {
                 add(Calendar.DAY_OF_YEAR, offset)
@@ -239,7 +239,7 @@ internal fun GateDeliveriesTab(
             val party = (d.principal.ifBlank { d.supplier }).trim()
             val matchesPrincipal = selectedPrincipal == null || party.equals(selectedPrincipal, ignoreCase = true)
             val matchesDay = targetDayMillis == null || isSameLocalDay(d.plannedAt ?: d.arrivedAt ?: d.createdAt, targetDayMillis)
-            val matchesQuick = matchesDeliveryQuickFilter(d, quickAlertFilter, now)
+            val matchesQuick = matchesDeliveryQuickFilter(d, quickAlertFilter, nowMillis)
             val matchesQuery = q.isBlank() ||
                 d.reference.contains(q, ignoreCase = true) ||
                 d.bookingRef.contains(q, ignoreCase = true) ||
@@ -253,7 +253,7 @@ internal fun GateDeliveriesTab(
             matchesPrincipal && matchesDay && matchesQuick && matchesQuery
         }.sortedWith(
             compareByDescending<GateDelivery> { d ->
-                val eval = evaluateDeliveryAlerts(d, now)
+                val eval = evaluateDeliveryAlerts(d, nowMillis)
                 when {
                     d.closedAt == null && (d.priority == GateDeliveryPriority.URGENT || eval.cutOff.severity == GateCutOffSeverity.OVERDUE) -> 4
                     d.closedAt == null && eval.timeliness.status == GateSlaStatus.OVERDUE_WAITING -> 3
@@ -862,7 +862,8 @@ private fun GateDeliverySegmentCard(
     onDeleteDelivery: () -> Unit
 ) {
     val segment = deliveryWorkSegment(delivery)
-    val alertEval = remember(delivery) { evaluateDeliveryAlerts(delivery) }
+    val nowMillis = rememberGateMinuteTickerMillis()
+    val alertEval = remember(delivery, nowMillis) { evaluateDeliveryAlerts(delivery, nowMillis) }
     val sla = alertEval.timeliness
     val weightSummary = remember(delivery, deliveryUnits) { computeDeliveryCumulativeWeight(delivery, deliveryUnits) }
     val (statusText, statusColor) = when {

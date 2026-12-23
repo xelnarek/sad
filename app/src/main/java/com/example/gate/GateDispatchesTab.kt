@@ -173,8 +173,9 @@ internal fun GateDispatchesTab(
         allUnits.mapNotNull { u -> u.dispatchId?.takeIf(String::isNotBlank)?.let { it to u } }
             .groupBy({ it.first }, { it.second })
     }
-    val assignedShipmentsDb = remember(deliveries, allUnits, dispatches) {
-        computeAssignedShipmentsDatabase(deliveries, allUnits, dispatches, System.currentTimeMillis())
+    val nowMillis = rememberGateMinuteTickerMillis()
+    val assignedShipmentsDb = remember(deliveries, allUnits, dispatches, nowMillis) {
+        computeAssignedShipmentsDatabase(deliveries, allUnits, dispatches, nowMillis)
     }
     val trimmedQuery = searchQuery.trim()
     val unassignedStagingBatches = remember(assignedShipmentsDb, trimmedQuery) {
@@ -1331,9 +1332,10 @@ private fun GateCreateDispatchDialog(
                                     )
                                 }
                             }
+                            val dialogNowMillis = rememberGateMinuteTickerMillis()
                             delUnits.take(10).forEach { unit ->
                                 val picked = unit.externalCode in selectedCodesSet
-                                val age = remember(unit) { computeStagingAge(unit) }
+                                val age = remember(unit, dialogNowMillis) { computeStagingAge(unit, dialogNowMillis) }
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()

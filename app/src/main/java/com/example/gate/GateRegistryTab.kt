@@ -70,6 +70,7 @@ internal fun GateRegistryTab(
     onExportPdf: () -> Unit
 ) {
     val deliveryMap = remember(deliveries) { deliveries.associateBy { it.id } }
+    val nowMillis = rememberGateMinuteTickerMillis()
     var pendingDeleteUnit by remember { mutableStateOf<GateUnit?>(null) }
     var showWipeAllDialog by remember { mutableStateOf(false) }
 
@@ -328,8 +329,8 @@ internal fun GateRegistryTab(
                         val delivery = deliveryMap[unit.deliveryId]
                         val deliveryPhotos = photosByDelivery[unit.deliveryId].orEmpty()
                         val leadPhoto = deliveryPhotos.firstOrNull()
-                        val stagingAge = remember(unit) { computeStagingAge(unit) }
-                        val deliverySla = remember(delivery) { delivery?.let { computeDeliveryTimeliness(it) } }
+                        val stagingAge = remember(unit, nowMillis) { computeStagingAge(unit, nowMillis) }
+                        val deliverySla = remember(delivery, nowMillis) { delivery?.let { computeDeliveryTimeliness(it, nowMillis) } }
                         val locLabel = unit.location.ifBlank { delivery?.alley.orEmpty() }.ifBlank { "—" }
 
                         Row(

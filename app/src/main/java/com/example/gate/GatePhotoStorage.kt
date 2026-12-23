@@ -13,12 +13,14 @@ import java.util.UUID
 
 private const val GATE_PHOTOS_SUBDIR = "gate/photos"
 private const val GATE_CAMERA_CACHE_SUBDIR = "gate_camera"
-private const val MAX_PHOTO_DIMENSION_PX = 1280
-private const val PHOTO_JPEG_QUALITY = 82
+private const val MAX_PHOTO_DIMENSION_PX = 1600
+private const val PHOTO_JPEG_QUALITY = 88
+private const val MAX_BASE64_RAW_BYTES = 680 * 1024
+private const val MAX_BASE64_DIMENSION_PX = 1280
 
 /**
- * Copies, normalizes EXIF orientation, scales down to max 1280px, and compresses
- * a user-selected or system-camera captured image into JPEG inside app-private
+ * Copies, normalizes EXIF orientation, scales down to max 1600px, and compresses
+ * a user-selected or system-camera captured image into high-clarity JPEG inside app-private
  * storage (`filesDir/gate/photos/`).
  */
 fun copyGatePhotoToPrivateStorage(context: Context, uri: Uri): String? {
@@ -115,19 +117,59 @@ fun readGatePhotoBase64(context: Context, relativePath: String): String? {
     val file = resolveGatePhotoFile(context, relativePath) ?: return null
     return runCatching {
         val bytes = file.readBytes()
-        if (bytes.isNotEmpty() && bytes.size <= 700 * 1024) {
-            android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
-        } else if (bytes.size > 700 * 1024) {
-            val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
-            val compressedBytes = try {
-                val stream = java.io.ByteArrayOutputStream()
-                bmp.compress(Bitmap.CompressFormat.JPEG, 70, stream)
-                stream.toByteArray()
-            } finally {
-                if (!bmp.isRecycled) bmp.recycle()
+        if (bytes.isEmpty()) return null
+        if (bytes.size <= MAX_BASE64_RAW_BYTES) {
+            return android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
+        }
+
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+
+        var sampleSize = 1
+        while ((bounds.outWidth / sampleSize) > MAX_BASE64_DIMENSION_PX ||
+            (bounds.outHeight / sampleSize) > MAX_BASE64_DIMENSION_PX
+        ) {
+            sampleSize *= 2
+        }
+
+        val decodeOptions = BitmapFactory.Options().apply {
+            inSampleSize = sampleSize
+            inPreferredConfig = Bitmap.Config.RGB_565
+        }
+        var current = try {
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOptions)
+        } catch (_: OutOfMemoryError) {
+            null
+        } ?: return null
+
+        try {
+            val stream = java.io.ByteArrayOutputStream()
+            for (quality in intArrayOf(78, 66, 54, 42)) {
+                stream.reset()
+                current.compress(Bitmap.CompressFormat.JPEG, quality, stream)
+                if (stream.size() <= MAX_BASE64_RAW_BYTES) {
+                    return android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.NO_WRAP)
+                }
             }
-            android.util.Base64.encodeToString(compressedBytes, android.util.Base64.NO_WRAP)
-        } else null
+            val reducedW = (current.width * 0.72f).toInt().coerceAtLeast(320)
+            val reducedH = (current.height * 0.72f).toInt().coerceAtLeast(320)
+            val scaled = Bitmap.createScaledBitmap(current, reducedW, reducedH, true)
+            if (scaled !== current) {
+                current.recycle()
+                current = scaled
+            }
+            stream.reset()
+            current.compress(Bitmap.CompressFormat.JPEG, 52, stream)
+            val finalBytes = stream.toByteArray()
+            if (finalBytes.size <= MAX_BASE64_RAW_BYTES) {
+                android.util.Base64.encodeToString(finalBytes, android.util.Base64.NO_WRAP)
+            } else {
+                null
+            }
+        } finally {
+            if (!current.isRecycled) current.recycle()
+        }
     }.getOrNull()
 }
 
@@ -161,12 +203,16 @@ private fun decodeOrientedAndScaledBitmap(context: Context, uri: Uri, maxDim: In
         inSampleSize = sampleSize
         inPreferredConfig = Bitmap.Config.ARGB_8888
     }
-    val decoded = context.contentResolver.openInputStream(uri)?.use { stream ->
-        BitmapFactory.decodeStream(stream, null, decodeOptions)
+    val decoded = try {
+        context.contentResolver.openInputStream(uri)?.use { stream ->
+            BitmapFactory.decodeStream(stream, null, decodeOptions)
+        }
+    } catch (_: OutOfMemoryError) {
+        null
     } ?: return null
 
     val oriented = applyExifOrientation(decoded, orientation)
-    if (oriented !== decoded) decoded.recycle()
+    if (oriented !== decoded && !decoded.isRecycled) decoded.recycle()
 
     val maxActual = maxOf(oriented.width, oriented.height)
     if (maxActual <= maxDim) return oriented
@@ -174,8 +220,12 @@ private fun decodeOrientedAndScaledBitmap(context: Context, uri: Uri, maxDim: In
     val scale = maxDim.toFloat() / maxActual.toFloat()
     val targetW = (oriented.width * scale).toInt().coerceAtLeast(1)
     val targetH = (oriented.height * scale).toInt().coerceAtLeast(1)
-    val scaled = Bitmap.createScaledBitmap(oriented, targetW, targetH, true)
-    if (scaled !== oriented) oriented.recycle()
+    val scaled = try {
+        Bitmap.createScaledBitmap(oriented, targetW, targetH, true)
+    } catch (_: OutOfMemoryError) {
+        oriented
+    }
+    if (scaled !== oriented && !oriented.isRecycled) oriented.recycle()
     return scaled
 }
 

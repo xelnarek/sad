@@ -265,7 +265,7 @@ object BarcodeEncoder {
         val result = mutableListOf<Int>()
         val full = "*$data*"
         full.forEachIndexed { idx, ch ->
-            val pat = code39Patterns[ch] ?: code39Patterns['-']!!
+            val pat = code39Patterns[ch] ?: code39Patterns['-'] ?: "111221211"
             pat.forEach { w -> result.add(w - '0') }
             if (idx < full.lastIndex) {
                 result.add(1) // inter-character narrow gap

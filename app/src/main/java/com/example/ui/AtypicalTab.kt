@@ -54,6 +54,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -63,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import com.example.data.AtypicalRecord
 import com.example.data.SnapshotHealthState
 import com.example.data.formatRelativeAgeShort
@@ -819,10 +822,22 @@ private fun T1DocumentCard(
                             )
                         }
                         if (record.photoUri.isNotBlank()) {
+                            val context = LocalContext.current
+                            val photoRequest = remember(record.photoUri, context) {
+                                ImageRequest.Builder(context)
+                                    .data(Uri.parse(record.photoUri))
+                                    .crossfade(160)
+                                    .build()
+                            }
                             AsyncImage(
-                                model = Uri.parse(record.photoUri),
+                                model = photoRequest,
                                 contentDescription = "Zdjęcie paczki ${record.id}",
-                                modifier = Modifier.size(76.dp).clip(RoundedCornerShape(8.dp))
+                                contentScale = ContentScale.Crop,
+                                filterQuality = FilterQuality.High,
+                                modifier = Modifier
+                                    .size(76.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .border(1.dp, BorderDark, RoundedCornerShape(8.dp))
                             )
                         }
                         Row(

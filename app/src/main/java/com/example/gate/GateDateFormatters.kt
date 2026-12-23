@@ -1,8 +1,27 @@
 package com.example.gate
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+
+@Composable
+internal fun rememberGateMinuteTickerMillis(): Long {
+    var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(60_000L)
+            nowMillis = System.currentTimeMillis()
+        }
+    }
+    return nowMillis
+}
 
 private val gateDateTimeThreadLocal = ThreadLocal.withInitial {
     SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault())

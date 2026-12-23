@@ -57,6 +57,7 @@ import com.example.ui.theme.BorderLight
 import com.example.ui.theme.ChromePlatinum
 import com.example.ui.theme.ChromeSilver
 import com.example.ui.theme.SteelAccent
+import com.example.ui.theme.SteelOnAccent
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.MicroStatusError
 import com.example.ui.theme.MicroStatusLive
@@ -230,13 +231,13 @@ fun CustomBarcodeBuilderPanel(
                             .weight(1f)
                             .heightIn(min = 48.dp)
                             .clip(RoundedCornerShape(8.dp))
-                            .background(if (sel) ChromePlatinum else SurfaceDark)
-                            .border(1.dp, if (sel) ChromePlatinum else BorderDark, RoundedCornerShape(8.dp))
+                            .background(if (sel) SteelAccent else SurfaceDark)
+                            .border(1.dp, if (sel) SteelAccent else BorderDark, RoundedCornerShape(8.dp))
                             .clickable { updateDesign { it.copy(density = dens) } }
                             .padding(vertical = 6.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(dens.label, color = if (sel) OnNeonInk else TextSecondary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text(dens.label, color = if (sel) SteelOnAccent else TextSecondary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -407,14 +408,15 @@ fun BlockPropertiesEditor(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
+                                    .heightIn(min = 48.dp)
                                     .clip(RoundedCornerShape(8.dp))
-                                    .background(if (sel) ChromePlatinum else SurfaceDark)
-                                    .border(1.dp, if (sel) ChromePlatinum else BorderDark, RoundedCornerShape(8.dp))
+                                    .background(if (sel) SteelAccent else SurfaceDark)
+                                    .border(1.dp, if (sel) SteelAccent else BorderDark, RoundedCornerShape(8.dp))
                                     .clickable { onUpdateBlock(block.copy(bannerStyle = bs)) }
                                     .padding(vertical = 6.dp),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(bs.label, color = if (sel) OnNeonInk else TextSecondary, fontSize = 9.5.sp, fontWeight = FontWeight.Bold)
+                                Text(bs.label, color = if (sel) SteelOnAccent else TextSecondary, fontSize = 9.5.sp, fontWeight = FontWeight.Bold)
                             }
                         }
                     }

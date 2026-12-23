@@ -78,7 +78,8 @@ internal fun GateImportDevanningHeroCard(
     val pct = (targetRatio * 100f).toInt().coerceIn(0, 100)
     val primaryPhoto = remember(deliveryPhotos) { deliveryPhotos.firstOrNull() }
     val segment = deliveryWorkSegment(delivery)
-    val sla = remember(delivery) { computeDeliveryTimeliness(delivery) }
+    val nowMillis = rememberGateMinuteTickerMillis()
+    val sla = remember(delivery, nowMillis) { computeDeliveryTimeliness(delivery, nowMillis) }
     val statusText = when {
         delivery.reportSentAt != null -> "RAPORT 100%"
         delivery.closedAt != null -> "ZAKOŃCZONE"
@@ -250,7 +251,7 @@ internal fun GateImportDevanningHeroCard(
             }
         }
 
-        val devanningAlertEval = remember(delivery) { evaluateDeliveryAlerts(delivery) }
+        val devanningAlertEval = remember(delivery, nowMillis) { evaluateDeliveryAlerts(delivery, nowMillis) }
         GateDeliverySignalBadgesRow(
             evaluation = devanningAlertEval,
             delivery = delivery

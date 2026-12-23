@@ -202,10 +202,14 @@ test("KapiKluska Global CFS export dossier: Booking, File/HBL, ADR UN, C.I.R., A
     })
   );
 
-  // Second operator sends 100% admin report and relocates delivery
+  // Second operator sends 100% admin report, updates container/priority/CUT-OFF, and relocates delivery
   await assertSucceeds(
     bobDb.collection("gate_deliveries").doc("del-cfs-1").update({
       alley: "EXP-KONTENER",
+      priority: "URGENT",
+      containerType: "40'HC",
+      containerNumber: "MSCU1234567",
+      cutOffAt: nowMs + 7200000,
       reportSentAt: nowMs + 1500,
       reportSentBy: "Piotr Goździecki",
       updatedAt: nowMs + 1500,
@@ -218,6 +222,16 @@ test("KapiKluska Global CFS export dossier: Booking, File/HBL, ADR UN, C.I.R., A
   await assertFails(
     bobDb.collection("gate_deliveries").doc("del-cfs-1").update({
       isVerifiedGhost: true,
+      updatedAt: nowMs + 2000,
+      updatedByUid: BOB_UID,
+      serverUpdatedAt: new Date(Date.now() - 1000),
+    })
+  );
+
+  // Reject invalid priority enum
+  await assertFails(
+    bobDb.collection("gate_deliveries").doc("del-cfs-1").update({
+      priority: "CRITICAL_INVALID",
       updatedAt: nowMs + 2000,
       updatedByUid: BOB_UID,
       serverUpdatedAt: new Date(Date.now() - 1000),

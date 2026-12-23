@@ -125,11 +125,11 @@ internal fun GateTransportTab(
         }
     }
 
-    val nowMillis = System.currentTimeMillis()
-    val forecastSlots = remember(deliveries, dispatches, forecastDayOffset) {
+    val nowMillis = rememberGateMinuteTickerMillis()
+    val forecastSlots = remember(deliveries, dispatches, forecastDayOffset, nowMillis) {
         computeForecastSlots(forecastDayOffset, deliveries, dispatches, nowMillis)
     }
-    val nearestFreeSlot = remember(deliveries, dispatches) {
+    val nearestFreeSlot = remember(deliveries, dispatches, nowMillis) {
         findNearestFreeSlot(deliveries, dispatches, nowMillis)
     }
 

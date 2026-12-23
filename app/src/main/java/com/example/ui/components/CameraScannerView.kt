@@ -91,6 +91,8 @@ import com.example.ui.theme.ScannerViewfinderBorder
 import com.example.ui.theme.ScannerViewfinderHudBg
 import com.example.ui.theme.ScannerViewfinderLaser
 import com.example.ui.theme.ScannerViewfinderText
+import com.example.ui.theme.SteelAccent
+import com.example.ui.theme.SteelOnAccent
 import com.example.ui.theme.SurfaceDark
 import com.example.ui.theme.SurfaceInput
 import com.example.ui.theme.TextMuted
@@ -513,12 +515,12 @@ fun CameraScannerView(
                     listOf(1000L, 2000L, 3000L, 4000L, 5000L).forEach { delayVal ->
                         val selected = scanDelayMs == delayVal
                         val chipBg by animateColorAsState(
-                            targetValue = if (selected) ChromePlatinum else Color.Transparent,
+                            targetValue = if (selected) SteelAccent else Color.Transparent,
                             animationSpec = tween(180),
                             label = "cameraDelayBg"
                         )
                         val chipBorder by animateColorAsState(
-                            targetValue = if (selected) ChromePlatinum else Color.Transparent,
+                            targetValue = if (selected) SteelAccent else Color.Transparent,
                             animationSpec = tween(180),
                             label = "cameraDelayBorder"
                         )
@@ -535,7 +537,7 @@ fun CameraScannerView(
                         ) {
                             Text(
                                 text = "${delayVal / 1000}s",
-                                color = if (selected) OnNeonInk else TextSecondary,
+                                color = if (selected) SteelOnAccent else TextSecondary,
                                 fontFamily = JetBrainsMonoFontFamily,
                                 fontSize = 10.5.sp,
                                 fontWeight = FontWeight.Bold

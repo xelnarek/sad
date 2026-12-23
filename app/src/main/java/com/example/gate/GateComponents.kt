@@ -56,6 +56,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -71,6 +72,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import com.example.ui.components.CameraScannerView
 import com.example.ui.components.HudReticleCornerOverlay
 import com.example.ui.components.pulseGlowBorder
@@ -78,6 +80,8 @@ import com.example.ui.components.pulseLoading
 import com.example.ui.components.tactilePressScale
 import com.example.ui.components.uhdGlassSurface
 import com.example.ui.theme.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -451,8 +455,14 @@ internal fun GatePhotoThumbnail(
     onClick: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
-    val localFile = remember(photo?.id, photo?.relativePath) {
-        photo?.let { resolveGatePhotoFile(context, it.relativePath) }
+    val localFile by produceState<File?>(initialValue = null, photo?.id, photo?.relativePath) {
+        value = if (photo == null) {
+            null
+        } else {
+            withContext(Dispatchers.IO) {
+                resolveGatePhotoFile(context, photo.relativePath)
+            }
+        }
     }
     Box(
         modifier = modifier
@@ -463,10 +473,17 @@ internal fun GatePhotoThumbnail(
         contentAlignment = Alignment.Center
     ) {
         if (localFile != null) {
+            val imageRequest = remember(localFile, context) {
+                ImageRequest.Builder(context)
+                    .data(localFile)
+                    .crossfade(160)
+                    .build()
+            }
             AsyncImage(
-                model = localFile,
+                model = imageRequest,
                 contentDescription = photo?.displayName ?: "Miniaturka zdjęcia",
                 contentScale = ContentScale.Crop,
+                filterQuality = FilterQuality.High,
                 modifier = Modifier.fillMaxSize()
             )
         } else {
@@ -776,14 +793,22 @@ internal fun GatePhotoPreviewDialog(
 ) {
     val context = LocalContext.current
     var resolvedFile by remember(photo.id, photo.relativePath) {
-        mutableStateOf(resolveGatePhotoFile(context, photo.relativePath))
+        mutableStateOf<File?>(null)
     }
+    var checkedLocal by remember(photo.id, photo.relativePath) { mutableStateOf(false) }
     var downloading by remember(photo.id) { mutableStateOf(false) }
 
-    LaunchedEffect(photo.id, resolvedFile) {
-        if (resolvedFile == null && onEnsureLocalFile != null) {
+    LaunchedEffect(photo.id, photo.relativePath) {
+        val local = withContext(Dispatchers.IO) {
+            resolveGatePhotoFile(context, photo.relativePath)
+        }
+        resolvedFile = local
+        checkedLocal = true
+        if (local == null && onEnsureLocalFile != null) {
             downloading = true
-            resolvedFile = onEnsureLocalFile(photo)
+            resolvedFile = withContext(Dispatchers.IO) {
+                onEnsureLocalFile(photo)
+            }
             downloading = false
         }
     }
@@ -833,10 +858,17 @@ internal fun GatePhotoPreviewDialog(
                     }
                 }
                 if (resolvedFile != null) {
+                    val previewRequest = remember(resolvedFile, context) {
+                        ImageRequest.Builder(context)
+                            .data(resolvedFile)
+                            .crossfade(160)
+                            .build()
+                    }
                     AsyncImage(
-                        model = resolvedFile,
+                        model = previewRequest,
                         contentDescription = photo.displayName,
                         contentScale = ContentScale.Fit,
+                        filterQuality = FilterQuality.High,
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 200.dp, max = 420.dp)
@@ -960,7 +992,8 @@ internal fun GateUnitTraceDialog(
     onOpenDelivery: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val stagingAge = remember(trace.unit) { computeStagingAge(trace.unit) }
+    val nowMillis = rememberGateMinuteTickerMillis()
+    val stagingAge = remember(trace.unit, nowMillis) { computeStagingAge(trace.unit, nowMillis) }
 
     Dialog(
         onDismissRequest = onDismiss,

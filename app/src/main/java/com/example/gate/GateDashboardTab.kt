@@ -142,11 +142,13 @@ internal fun GateDashboardTab(
     onQuickCreateDelivery: () -> Unit = { onOpenDeliveriesSegment(GateDeliveryModeFilter.ALL, GateWorkSegment.PENDING) },
     onOpenTransports: () -> Unit = { onSelectTab(GateTab.TRANSPORT) }
 ) {
-    val summary = remember(deliveries, allUnits, dispatches) {
+    val nowMillis = rememberGateMinuteTickerMillis()
+    val summary = remember(deliveries, allUnits, dispatches, nowMillis) {
         computeGlobalDashboardSummary(
             deliveries = deliveries,
             allUnits = allUnits,
-            dispatches = dispatches
+            dispatches = dispatches,
+            nowMillis = nowMillis
         )
     }
 

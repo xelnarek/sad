@@ -241,6 +241,7 @@ internal fun GateDeliveryDossierModal(
                             }
                         }
                     }
+                    val nowMillis = rememberGateMinuteTickerMillis()
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -249,7 +250,7 @@ internal fun GateDeliveryDossierModal(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Czas: ${formatHandlingDuration(delivery.arrivedAt ?: delivery.createdAt, delivery.closedAt)} • Strefa: ${delivery.alley}",
+                            text = "Czas: ${formatHandlingDuration(delivery.arrivedAt ?: delivery.createdAt, delivery.closedAt, nowMillis)} • Strefa: ${delivery.alley}",
                             color = TextSecondary,
                             fontFamily = JetBrainsMonoFontFamily,
                             fontSize = 10.5.sp,
@@ -260,7 +261,7 @@ internal fun GateDeliveryDossierModal(
                         Spacer(Modifier.width(8.dp))
                         GateStatusBadge(text = statusText, color = accent)
                     }
-                    val dossierAlertEval = remember(delivery) { evaluateDeliveryAlerts(delivery) }
+                    val dossierAlertEval = remember(delivery, nowMillis) { evaluateDeliveryAlerts(delivery, nowMillis) }
                     GateDeliverySignalBadgesRow(
                         evaluation = dossierAlertEval,
                         delivery = delivery,

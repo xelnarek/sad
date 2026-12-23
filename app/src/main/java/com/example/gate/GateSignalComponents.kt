@@ -41,6 +41,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -246,6 +247,7 @@ internal fun GateQuickAlertFilterRow(
         GateDeliveryQuickFilter.entries.forEach { filter ->
             val count = counts[filter] ?: 0
             val selected = selectedFilter == filter
+            val isMutedEmpty = !selected && count == 0 && filter != GateDeliveryQuickFilter.ALL
             val labelText = if (filter == GateDeliveryQuickFilter.ALL) filter.label else "${filter.label} ($count)"
             FilterChip(
                 selected = selected,
@@ -262,6 +264,7 @@ internal fun GateQuickAlertFilterRow(
                 border = gateMonochromeChipBorder(selected),
                 modifier = Modifier
                     .heightIn(min = 48.dp)
+                    .alpha(if (isMutedEmpty) 0.58f else 1f)
                     .testTag("gate_quick_filter_${filter.name.lowercase()}")
             )
         }
